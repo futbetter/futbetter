@@ -22,6 +22,44 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "de-bruyne-chooses-psv-over-paris-fc",
+    title: "De Bruyne chooses PSV over Paris FC, reports say",
+    subtitle: "The midfielder is close to leaving Napoli. The clubs have not announced a deal yet.",
+    category: "Rumours",
+    publishAt: "2026-12-30T19:26:00Z",
+    cover: "/players/de-bruyne.jpg",
+    tags: ["Rumours", "Napoli", "Serie A"],
+    body: `Kevin De Bruyne wants to join PSV Eindhoven and not Paris FC, transfer reporter Sacha Tavolieri says. Paris FC made a late attempt to sign him, but it did not change his mind, Goal writes. Neither Napoli nor PSV has confirmed the move.
+
+## The contract
+
+Italian reporter Nicolo Schira says the deal would run until 2028, with an option for one more year. The 35-year-old's contract with Napoli ends in the summer.
+
+## The price
+
+The numbers are different in each report. Goal speaks of a package of about 6 million euros. The Italian site Calciomercato wrote earlier that PSV offered 3 million, plus 2 million if they win the Dutch league.
+
+## Why PSV
+
+One reason is family: Eindhoven is close to Belgium. De Bruyne has not trained with Napoli since the Christmas break, according to Goal.${source(["Goal", "https://www.goal.com/en/news/psv-race-kevin-de-bruyne-napoli-exit-eredivisie-paris-fc-transfer-attempt-/blt056f19156b8d8cf1"], ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/kevin-bruyne-psv-french-journalist-173004266.html"])}`,
+  },
+  {
+    slug: "mario-hermoso-new-roma-contract-2028",
+    title: "Roma keep Hermoso with a new contract until 2028",
+    subtitle: "The club confirmed it on Wednesday. The defender had been linked with Inter.",
+    category: "Serie A",
+    publishAt: "2026-12-30T19:25:00Z",
+    cover: "/players/roma.jpg",
+    tags: ["AS Roma", "Serie A"],
+    body: `Mario Hermoso stays at Roma. The club announced on Wednesday that the Spanish defender has a new contract until 2028, with an option for one more year.
+
+His old deal was due to end this summer, and there was talk of a free move to Inter. That is now over.
+
+Hermoso, 31, came to Rome in 2024. He has played 68 matches for the club and scored nine goals. One of them came in the 2-2 draw at Paris Saint-Germain in the Champions League in November.
+
+Roma are fourth in Serie A with 33 points from 16 matches. Their next game is at home to Frosinone on Saturday.${source(["AS Roma", "https://www.asroma.com/it/notizie/76428/mario-hermoso-rinnova-il-contratto"], ["Goal", "https://www.goal.com/en/news/mario-hermoso-new-roma-contract-2028-end-free-transfer-talk-inter-gasperini/blt7ff28ccd1637c38e"])}`,
+  },
+  {
     slug: "jude-bellingham-real-madrid-new-contract-2032",
     title: "Bellingham has signed a new Real Madrid deal, AS reports",
     subtitle: "The Spanish newspaper says it runs until 2032. The club has not announced it yet.",
