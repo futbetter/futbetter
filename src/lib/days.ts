@@ -1,14 +1,18 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 
-/** Vercel tells us the visitor's time zone, so "today" is their today. */
+/** So "today" is the visitor's today: what their device told us, or else what Vercel makes of their address. */
 export async function visitorTimeZone() {
-  const zone = (await headers()).get("x-vercel-ip-timezone");
-  if (!zone) return "UTC";
+  const own = (await cookies()).get("tz")?.value;
+  return (own && known(own)) || known((await headers()).get("x-vercel-ip-timezone")) || "UTC";
+}
+
+function known(zone: string | null) {
+  if (!zone) return null;
   try {
     new Intl.DateTimeFormat("en", { timeZone: zone });
     return zone;
   } catch {
-    return "UTC";
+    return null;
   }
 }
 
@@ -38,4 +42,27 @@ export function startOfDay(day: string, timeZone: string) {
   };
   const guess = utc - offset(utc);
   return new Date(utc - offset(guess)); // second pass covers clock changes
+}
+
+const format = (day: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+
+export const shortDate = (day: string) => format(day, { day: "numeric", month: "short" });
+
+export function dayTitle(day: string, today: string) {
+  if (day === today) return "Today";
+  if (day === addDays(today, 1)) return "Tomorrow";
+  if (day === addDays(today, -1)) return "Yesterday";
+  return format(day, { weekday: "short" });
+}
+
+/** Days around today for the day strip. A chosen day outside them moves the strip there. */
+export function dayRange(today: string, chosen: string, from: number, to: number) {
+  const inside = chosen >= addDays(today, from) && chosen <= addDays(today, to);
+  const start = inside ? addDays(today, from) : addDays(chosen, from);
+  return Array.from({ length: to - from + 1 }, (_, i) => addDays(start, i)).map((day) => ({
+    day,
+    title: dayTitle(day, today),
+    date: shortDate(day),
+  }));
 }
