@@ -29,6 +29,7 @@ import { groundPhoto } from "@/lib/photos";
 import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
 import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site";
 
 const EVENT_ICON: Record<string, string> = {
   GOAL: "⚽",
@@ -37,8 +38,6 @@ const EVENT_ICON: Record<string, string> = {
   RED_CARD: "🟥",
   VAR: "📺",
 };
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
 
 export async function generateMetadata({
   params,

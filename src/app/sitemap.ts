@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { articles, matches, teams, competitions } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
+import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

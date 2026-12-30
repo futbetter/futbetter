@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { getArticleBySlug, incrementArticleView } from "@/lib/queries";
 import { shareTags } from "@/lib/share";
 import { ArticleView } from "@/components/ArticleView";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
   params,

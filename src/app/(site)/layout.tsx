@@ -8,8 +8,7 @@ import { Providers } from "@/components/Providers";
 import { getSiteSettings } from "@/lib/settings";
 import { shareTags } from "@/lib/share";
 import { refreshFeed } from "@/lib/feed/sync";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
+import { SITE_URL } from "@/lib/site";
 
 // FutBetter is entirely database-driven (live votes, sessions, admin-edited
 // content), so we render everything dynamically rather than attempting
@@ -38,6 +37,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" data-scroll-behavior="smooth" className="h-full antialiased">
+      <head>
+        {/* Google Search Console checks this again and again: removing it ends the owner's access.
+            Written here and not in the metadata, which can be sent after the head. */}
+        <meta name="google-site-verification" content="kx27JbyFCH0VbOMbRPYgz1B7nLSpMbp9p6Tdvx26A8k" />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>
           <VisitTracker />

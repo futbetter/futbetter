@@ -12,8 +12,7 @@ import { PhotoCredit } from "@/components/PhotoCredit";
 import { findRow, getLeague } from "@/lib/feed/details";
 import { groundPhoto } from "@/lib/photos";
 import { LiveRefresher } from "@/components/LiveRefresher";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
+import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
   params,

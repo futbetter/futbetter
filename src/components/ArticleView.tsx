@@ -8,8 +8,7 @@ import { formatKickoff, isVotingLocked } from "@/lib/utils";
 import { coverCredits } from "@/lib/photos";
 import { AdSlot } from "./AdSlot";
 import { PhotoCredit } from "./PhotoCredit";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
+import { SITE_URL } from "@/lib/site";
 
 interface ArticleViewProps {
   article: {
