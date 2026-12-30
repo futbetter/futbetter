@@ -1,14 +1,14 @@
-import { and, asc, eq, gte, inArray, isNull, lte, notInArray, or, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, lte, notInArray, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { competitions, feedLinks, feedMatches, feedState, matchEvents, matches, teams } from "@/lib/db/schema";
 import { finishMatch } from "@/lib/results";
 import { toSlug } from "@/lib/utils";
 import { fetchLeagueTeams, fetchMatch, fetchTeamMatches, type FeedIncident, type FeedMatch, fetchScorers, fetchTables } from "./api";
-import { saveDetails, saveLeague } from "./details";
+import { saveDetails, saveForecast, saveLeague } from "./details";
 import { COMPETITIONS, LEAGUES, TEAM_OVERRIDES } from "./config";
 import { updateStakeBanner } from "@/lib/stake";
 import { writeNews } from "./news";
-import { makePredictor } from "./predict";
+import { makePredictor, MODEL_NOTE } from "./predict";
 import { createTables, isSetUp, publishContent } from "./setup";
 import { PREPARED_NEWS } from "@/content/news";
 import { PREDICTIONS } from "@/content/predictions";
@@ -258,18 +258,19 @@ async function predict(league: string, played: FeedMatch[], found: FeedMatch[]) 
   const name = (slug: string, fallback: string) => TEAM_OVERRIDES[slug]?.name ?? fallback;
   await eachLimited(found, 3, async (m) => {
     if (m.competition_slug !== league || m.status !== "upcoming") return;
-    const values = forecast(m.home_slug, m.away_slug, name(m.home_slug, m.home), name(m.away_slug, m.away));
-    if (!values) return;
-    await db
-      .update(matches)
-      .set(values)
-      .where(
-        and(
-          inArray(matches.id, db.select({ id: feedMatches.matchId }).from(feedMatches).where(eq(feedMatches.externalId, m.externalId))),
-          eq(matches.status, "SCHEDULED"),
-          isNull(matches.predictionWinner)
-        )
-      );
+    const [match] = await db
+      .select({ id: matches.id, slug: matches.slug, winner: matches.predictionWinner, why: matches.predictionReasoning })
+      .from(matches)
+      .innerJoin(feedMatches, eq(feedMatches.matchId, matches.id))
+      .where(and(eq(feedMatches.externalId, m.externalId), eq(matches.status, "SCHEDULED")));
+    if (!match) return;
+    const ours = PREDICTIONS.find((p) => p.match === match.slug);
+    const result = forecast(m.home_slug, m.away_slug, name(m.home_slug, m.home), name(m.away_slug, m.away), ours?.chances);
+    if (!result) return;
+    const first = await saveForecast(match.id, result.forecast);
+    // The text and the percentages come from the same run. A pick written by hand stays.
+    if (match.winner && !(first && match.why?.endsWith(MODEL_NOTE))) return;
+    await db.update(matches).set(result.text).where(eq(matches.id, match.id));
   });
 }
 
@@ -414,6 +415,9 @@ export async function refreshFeed() {
     if (!(await isSetUp())) await createTables();
     if (await claim("live", MINUTE)) await syncLive();
     if (await claim("tables", HOUR)) await syncTables();
+    // Once: load the leagues again now, so that the matches we already have get a full forecast.
+    if (await claim("forecasts:1", 3650 * DAY))
+      await db.update(feedState).set({ ranAt: new Date(start - LEAGUE_EVERY) }).where(inArray(feedState.key, LEAGUES.filter((l) => l.type === "league").map((l) => l.slug)));
     if (!(await nextLeague()) && (await claim("news", 5 * MINUTE))) await writeNews(); // only once every league is loaded
     if (!(await claim("league", 3 * MINUTE))) return; // one visitor's request does the loading
     do {

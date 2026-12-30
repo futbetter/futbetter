@@ -12,9 +12,11 @@ import {
 } from "@/lib/db/schema";
 import { eq, desc, asc, and, gt, gte, lt, ne, sql, or, inArray, notInArray, ilike } from "drizzle-orm";
 import { shouldCount } from "@/lib/counting";
+import { getForecasts } from "@/lib/feed/details";
+import { allTips, choosePicks } from "@/lib/tips";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
 import { MATCH_WINDOW_MS } from "@/lib/utils";
-import { BIG_CLUBS } from "@/lib/feed/config";
+import { BIG_CLUBS, LEAGUES } from "@/lib/feed/config";
 
 /** Still to come or being played now; old matches nobody closed are left out. */
 const isCurrent = () =>
@@ -145,6 +147,34 @@ export async function getArticles(opts: {
     offset,
     with: { author: true },
   });
+}
+
+/** Low-risk and high-risk picks on the next matches of the top leagues. */
+export async function getPicks(each = 3) {
+  const top = LEAGUES.slice(0, 6).map((l) => l.local);
+  const list = await db.query.matches.findMany({
+    where: and(
+      eq(matches.status, "SCHEDULED"),
+      gt(matches.kickoffAt, new Date()),
+      lt(matches.kickoffAt, new Date(Date.now() + 8 * 24 * 60 * 60 * 1000)),
+      inArray(matches.competitionId, db.select({ id: competitions.id }).from(competitions).where(inArray(competitions.slug, top)))
+    ),
+    with: { homeTeam: true, awayTeam: true, competition: true },
+    orderBy: [asc(matches.kickoffAt), asc(matches.slug)],
+    limit: 80,
+  });
+  const forecasts = await getForecasts(list.map((m) => m.id));
+  const known = list.flatMap((match) => {
+    const f = forecasts.get(match.id);
+    // A pick changed by hand in the admin no longer fits these percentages.
+    const winner = f && (["HOME", "DRAW", "AWAY"] as const)[f.chances.indexOf(Math.max(...f.chances))];
+    return f && winner === match.predictionWinner ? [{ match, tips: allTips(f, match.homeTeam.name, match.awayTeam.name) }] : [];
+  });
+  if (!known.length) return [];
+  // The next day with football, or more days when that is only a few matches.
+  const until = known[0].match.kickoffAt.getTime() + 24 * 60 * 60 * 1000;
+  const next = known.filter((k) => k.match.kickoffAt.getTime() <= until);
+  return choosePicks(next.length >= 2 * each ? next : known.slice(0, 2 * each + 4), each);
 }
 
 /** Articles about any of these teams, newest first. */

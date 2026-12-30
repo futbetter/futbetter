@@ -110,7 +110,7 @@ export function VoteWidget({
       </div>
 
       <div className="mt-3 flex items-center justify-between text-xs text-muted">
-        <span>{tally.total.toLocaleString()} votes</span>
+        <span>{tally.total.toLocaleString()} {tally.total === 1 ? "vote" : "votes"}</span>
         {locked && <span className="font-semibold text-amber-400">Voting locked</span>}
       </div>
 

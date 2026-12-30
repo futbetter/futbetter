@@ -40,8 +40,20 @@ export type TableRow = {
   zone: string | null;
 };
 export type Scorer = { name: string; team: string; teamSlug: string; goals: number; assists: number | null; matches: number | null };
+/** What the model thinks of a match, in percent. Saved once, before kick-off, so it can be checked afterwards. */
+export type Forecast = {
+  /** Home win, draw, away win. */
+  chances: [number, number, number];
+  over15: number;
+  over25: number;
+  over35: number;
+  both: number;
+  /** The most likely score that fits the result we expect: home, away, percent. */
+  score: [number, number, number];
+};
 export type LeagueData = { groups: { name: string; rows: TableRow[] }[]; scorers: Scorer[] };
 
+const forecastKey = (id: string) => `forecast:${id}`;
 const matchKey = (id: string) => `match:${id}`;
 const leagueKey = (slug: string) => `league:${slug}`;
 
@@ -54,6 +66,12 @@ async function save(key: string, data: MatchDetails | LeagueData) {
 export const saveDetails = (matchId: string, d: MatchDetails) => save(matchKey(matchId), d);
 export const saveLeague = (slug: string, d: LeagueData) => save(leagueKey(slug), d);
 
+/** True only the first time: a forecast never changes once it is out. */
+export async function saveForecast(matchId: string, data: Forecast) {
+  const rows = await db.insert(feedDetails).values({ key: forecastKey(matchId), data }).onConflictDoNothing().returning({ key: feedDetails.key });
+  return rows.length > 0;
+}
+
 /** Empty until the feed has loaded them, and never breaks a page. */
 async function read<T>(key: string): Promise<T | null> {
   try {
@@ -65,6 +83,18 @@ async function read<T>(key: string): Promise<T | null> {
 }
 export const getMatchDetails = (matchId: string) => read<MatchDetails>(matchKey(matchId));
 export const getLeague = (slug: string | null | undefined) => (slug ? read<LeagueData>(leagueKey(slug)) : Promise.resolve(null));
+
+export const getForecast = (matchId: string) => read<Forecast>(forecastKey(matchId));
+
+export async function getForecasts(matchIds: string[]) {
+  if (!matchIds.length) return new Map<string, Forecast>();
+  try {
+    const rows = await db.select().from(feedDetails).where(inArray(feedDetails.key, matchIds.map(forecastKey)));
+    return new Map(rows.map((r) => [r.key.slice("forecast:".length), r.data as Forecast]));
+  } catch {
+    return new Map<string, Forecast>();
+  }
+}
 
 export async function getManyDetails(matchIds: string[]) {
   if (!matchIds.length) return new Map<string, MatchDetails>();

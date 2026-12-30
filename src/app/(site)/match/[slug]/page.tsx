@@ -21,8 +21,10 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { LeagueTable } from "@/components/LeagueTable";
 import { Lineups, MatchStats, Timeline } from "@/components/MatchDetails";
+import { TipList } from "@/components/Tips";
+import { matchTips } from "@/lib/tips";
 import { matchStory, tableStory } from "@/lib/analysis";
-import { findRow, getLeague, getMatchDetails } from "@/lib/feed/details";
+import { findRow, getLeague, getForecast, getMatchDetails } from "@/lib/feed/details";
 import { groundPhoto } from "@/lib/photos";
 import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
@@ -68,7 +70,7 @@ export default async function MatchPage({
   const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
-  const [tally, watchProviders, matchArticles, minutes, details, league, teamNews] = await Promise.all([
+  const [tally, watchProviders, matchArticles, minutes, details, league, teamNews, forecast] = await Promise.all([
     getVoteTally(match.id),
     getWatchProviders(match.id),
     getRelatedArticlesForMatch(match.id),
@@ -76,6 +78,7 @@ export default async function MatchPage({
     getMatchDetails(match.id),
     getLeague(match.competition?.slug),
     getTeamNews([match.homeTeam.name, match.awayTeam.name], 6),
+    getForecast(match.id),
   ]);
   const relatedArticles = [...matchArticles, ...teamNews.filter((a) => !matchArticles.some((b) => b.id === a.id))].slice(0, 4);
 
@@ -398,7 +401,14 @@ export default async function MatchPage({
             expertName={match.expertName}
             expertWinner={match.expertWinner}
             expertConfidence={match.expertConfidence}
-          />
+          >
+            {forecast && (
+              <TipList
+                tips={matchTips(forecast, match.homeTeam.name, match.awayTeam.name)}
+                score={finished && match.homeScore !== null && match.awayScore !== null ? [match.homeScore, match.awayScore] : null}
+              />
+            )}
+          </PredictionBox>
           <AdSlot code="AD_MATCH_SIDEBAR" />
         </div>
       </div>

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getFeaturedMatch, getUpcomingMatches, getRecentResults, getArticles, getTrendingArticles } from "@/lib/queries";
+import { getFeaturedMatch, getUpcomingMatches, getRecentResults, getArticles, getTrendingArticles, getPicks } from "@/lib/queries";
 import { getVoteTally } from "@/lib/actions/votes";
 import { MatchCard } from "@/components/MatchCard";
 import { ArticleCard } from "@/components/ArticleCard";
-import { PredictionBox } from "@/components/PredictionBox";
+import { PickCards } from "@/components/Tips";
+import { StakeBanner } from "@/components/StakeBanner";
 import { VoteWidget } from "@/components/VoteWidget";
 import { TeamBadge } from "@/components/TeamBadge";
 import { Countdown } from "@/components/Countdown";
@@ -18,7 +19,7 @@ import { DEALS, RUMOURS, YOUTUBE_URL } from "@/lib/nav";
 
 export default async function HomePage() {
   const featured = await getFeaturedMatch();
-  const [upcoming, results, analysis, news, transfers, trending, tally] = await Promise.all([
+  const [upcoming, results, analysis, news, transfers, trending, tally, picks] = await Promise.all([
     getUpcomingMatches(6, featured?.id),
     getRecentResults(3),
     getArticles({ type: "ANALYSIS", limit: 3 }),
@@ -26,6 +27,7 @@ export default async function HomePage() {
     getArticles({ category: [DEALS, RUMOURS], limit: 3 }),
     getTrendingArticles(5),
     featured ? getVoteTally(featured.id) : null,
+    getPicks(3),
   ]);
   const live = featured?.status === "LIVE";
 
@@ -119,6 +121,13 @@ export default async function HomePage() {
         </section>
       )}
 
+      {picks.length > 0 && (
+        <section className="mb-12">
+          <SectionHeader title="Predictions: low and high risk" />
+          <PickCards picks={picks} />
+        </section>
+      )}
+
       <ArticleSection title="News" href="/news" articles={news} />
 
       <ArticleSection title="Transfers and rumours" href="/transfers" articles={transfers} />
@@ -142,25 +151,6 @@ export default async function HomePage() {
       <ArticleSection title="Analysis" href="/analysis" articles={analysis} />
 
       <div className="grid items-start gap-8 lg:grid-cols-2">
-        {featured && tally && (
-          <section>
-            <SectionHeader title="Match prediction" />
-            <PredictionBox
-              homeTeamName={featured.homeTeam.name}
-              awayTeamName={featured.awayTeam.name}
-              tally={tally}
-              predictionWinner={featured.predictionWinner}
-              predictionConfidence={featured.predictionConfidence}
-              predictionScoreHome={featured.predictionScoreHome}
-              predictionScoreAway={featured.predictionScoreAway}
-              predictionReasoning={featured.predictionReasoning}
-              predictionKeyFactors={featured.predictionKeyFactors}
-              expertName={featured.expertName}
-              expertWinner={featured.expertWinner}
-              expertConfidence={featured.expertConfidence}
-            />
-          </section>
-        )}
         {trending.length > 0 && (
           <section>
             <SectionHeader title="Most read" />
@@ -179,6 +169,7 @@ export default async function HomePage() {
             </ol>
           </section>
         )}
+        <StakeBanner />
       </div>
 
       <AdSlot code="AD_HOME_SIDEBAR" className="mt-10" />

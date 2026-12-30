@@ -15,6 +15,8 @@ interface PredictionBoxProps {
   expertName?: string | null;
   expertWinner?: "HOME" | "DRAW" | "AWAY" | null;
   expertConfidence?: number | null;
+  /** Shown under our prediction. */
+  children?: React.ReactNode;
 }
 
 function winnerLabel(
@@ -41,6 +43,7 @@ export function PredictionBox({
   expertName,
   expertWinner,
   expertConfidence,
+  children,
 }: PredictionBoxProps) {
   return (
     <div className="space-y-4">
@@ -54,7 +57,7 @@ export function PredictionBox({
             <PctRow label="Draw" pct={tally.drawPct} barColor="bg-accent-draw" />
             <PctRow label={awayTeamName} pct={tally.awayPct} barColor="bg-accent-away" />
           </div>
-          <p className="mt-2 text-[11px] text-muted">{tally.total.toLocaleString()} votes</p>
+          <p className="mt-2 text-[11px] text-muted">{tally.total.toLocaleString()} {tally.total === 1 ? "vote" : "votes"}</p>
         </div>
       )}
 
@@ -108,6 +111,8 @@ export function PredictionBox({
           <p className="text-sm font-bold">{winnerLabel(expertWinner, homeTeamName, awayTeamName)}</p>
         </div>
       )}
+
+      {children}
 
       <StakeBanner />
     </div>
