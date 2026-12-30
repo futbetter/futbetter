@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLiveMinutes, getMatchesBetween, getUpcomingMatches } from "@/lib/queries";
 import { addDays, dayIn, dayRange, dayTitle, isDay, shortDate, startOfDay, visitorTimeZone } from "@/lib/days";
-import { isAwaitingResult, isKickedOff } from "@/lib/utils";
+import { refreshTimes } from "@/lib/utils";
 import { DayStrip } from "@/components/DayStrip";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { isLive, MatchList } from "@/components/MatchList";
@@ -34,7 +34,7 @@ export default async function MatchesPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <LiveRefresher active={all.some((m) => isKickedOff(m.kickoffAt) && ["SCHEDULED", "LIVE"].includes(m.status) && !isAwaitingResult(m))} />
+      <LiveRefresher {...refreshTimes(all)} />
       <h1 className="mb-4 text-3xl font-black">Live scores</h1>
 
       <DayStrip

@@ -12,7 +12,7 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { Headlines } from "@/components/Headlines";
 import { AdSlot } from "@/components/AdSlot";
-import { isKickedOff, isVotingLocked } from "@/lib/utils";
+import { isVotingLocked, refreshTimes } from "@/lib/utils";
 import { DEALS, RUMOURS, YOUTUBE_URL } from "@/lib/nav";
 
 export default async function HomePage() {
@@ -32,7 +32,7 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <LiveRefresher active={live || upcoming.some((m) => isKickedOff(m.kickoffAt))} />
+      <LiveRefresher {...refreshTimes(featured ? [featured, ...upcoming] : upcoming)} />
 
       <section className="mb-10">
         <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-4xl">

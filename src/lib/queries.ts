@@ -40,7 +40,7 @@ export async function getFeaturedMatch() {
   });
   if (match) return match;
 
-  // otherwise the biggest match of the next day with football
+  // otherwise the biggest match being played, or the biggest of the next day with football
   const soon = await db.query.matches.findMany({
     where: isCurrent(),
     with: {
@@ -55,7 +55,7 @@ export async function getFeaturedMatch() {
   if (!soon.length) return null;
   const until = soon[0].kickoffAt.getTime() + 18 * 60 * 60 * 1000;
   const size = (m: (typeof soon)[number]) => Number(BIG_CLUBS.has(m.homeTeam.slug)) + Number(BIG_CLUBS.has(m.awayTeam.slug));
-  return soon.filter((m) => m.kickoffAt.getTime() <= until).sort((a, b) => size(b) - size(a))[0];
+  return soon.filter((m) => m.kickoffAt.getTime() <= until).sort((a, b) => Number(b.status === "LIVE") - Number(a.status === "LIVE") || size(b) - size(a))[0];
 }
 
 /** The biggest matches of the next day with football, live ones first. One page can ask for them more than once. */

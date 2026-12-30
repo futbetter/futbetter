@@ -12,6 +12,7 @@ import { PhotoCredit } from "@/components/PhotoCredit";
 import { findRow, getLeague } from "@/lib/feed/details";
 import { groundPhoto } from "@/lib/photos";
 import { LiveRefresher } from "@/components/LiveRefresher";
+import { refreshTimes } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
@@ -46,11 +47,10 @@ export default async function TeamPage({
   const start = row ? Math.max(0, Math.min(all.indexOf(row) - 2, all.length - 5)) : 0;
   const upcoming = matches.filter((m) => m.status === "SCHEDULED" || m.status === "LIVE").reverse().slice(0, 6);
   const results = matches.filter((m) => m.status === "FINISHED").slice(0, 6);
-  const hasLive = matches.some((m) => m.status === "LIVE");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <LiveRefresher active={hasLive} />
+      <LiveRefresher {...refreshTimes(matches)} />
       <div className="card mb-8 flex items-center gap-4 p-4 sm:p-6">
         <TeamBadge name={team.name} logoUrl={team.logoUrl} color={team.primaryColor} size={72} />
         <div>

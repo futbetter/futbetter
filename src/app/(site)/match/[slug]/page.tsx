@@ -28,7 +28,7 @@ import { findRow, getLeague, getForecast, getMatchDetails } from "@/lib/feed/det
 import { groundPhoto } from "@/lib/photos";
 import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
-import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
+import { isAwaitingResult, isVotingLocked, refreshTimes } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site";
 
 const EVENT_ICON: Record<string, string> = {
@@ -121,7 +121,7 @@ export default async function MatchPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <LiveRefresher active={live || (match.status === "SCHEDULED" && isKickedOff(match.kickoffAt) && !awaiting)} />
+      <LiveRefresher {...refreshTimes([match])} />
 
       <nav className="mb-4 text-xs text-muted">
         <Link href="/matches" className="hover:text-brand">Live scores</Link> /{" "}
