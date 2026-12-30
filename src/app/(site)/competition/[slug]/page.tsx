@@ -8,6 +8,7 @@ import { LeagueTable } from "@/components/LeagueTable";
 import { TopScorers } from "@/components/TopScorers";
 import { getLeague } from "@/lib/feed/details";
 import { LiveRefresher } from "@/components/LiveRefresher";
+import { refreshTimes } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site";
 
 export async function generateMetadata({
@@ -37,11 +38,10 @@ export default async function CompetitionPage({
   const [matches, league] = await Promise.all([getMatchesForCompetition(competition.id), getLeague(slug)]);
   const upcoming = matches.filter((m) => m.status !== "FINISHED").slice(0, 12);
   const finished = matches.filter((m) => m.status === "FINISHED").reverse().slice(0, 12); // newest first
-  const hasLive = matches.some((m) => m.status === "LIVE");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <LiveRefresher active={hasLive} />
+      <LiveRefresher {...refreshTimes(matches)} />
       <div className="card mb-8 flex items-center gap-4 p-4 sm:p-6">
         <TeamBadge name={competition.name} logoUrl={competition.logoUrl} size={64} />
         <div>

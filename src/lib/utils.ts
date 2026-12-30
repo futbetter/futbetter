@@ -68,3 +68,13 @@ export function isAwaitingResult(match: { status: string; kickoffAt: Date | stri
     Date.now() - new Date(match.kickoffAt).getTime() > MATCH_WINDOW_MS
   );
 }
+
+/** For <LiveRefresher>: refresh now if a match is on, otherwise from the next kick-off. */
+export function refreshTimes(list: { status: string; kickoffAt: Date | string }[]) {
+  const open = list.filter((m) => (m.status === "SCHEDULED" || m.status === "LIVE") && !isAwaitingResult(m));
+  const next = open.filter((m) => !isKickedOff(m.kickoffAt)).map((m) => new Date(m.kickoffAt).getTime());
+  return {
+    active: open.some((m) => m.status === "LIVE" || isKickedOff(m.kickoffAt)),
+    startsAt: next.length ? new Date(Math.min(...next)).toISOString() : undefined,
+  };
+}
