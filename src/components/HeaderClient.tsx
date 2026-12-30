@@ -84,7 +84,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
               target="_blank"
               rel="noopener sponsored"
               onClick={() => setOpen(false)}
-              className="btn-angled btn-stake my-1 w-full"
+              className="btn-angled-outline btn-stake my-1 w-full"
             >
               BET ON STAKE ↗
             </a>

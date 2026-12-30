@@ -30,11 +30,11 @@ function Chance({ pct, risk }: { pct: number; risk: Risk }) {
 
 const WARNING = "The percentage is how likely our simple model thinks it is. It does not know about injuries, and low risk does not mean safe.";
 
-/** Picks from several matches, for the home page. */
-export function PickCards({ picks }: { picks: Awaited<ReturnType<typeof getPicks>> }) {
+/** Picks from several matches, for the home and About pages. */
+export function PickCards({ picks, columns = "sm:grid-cols-2 lg:grid-cols-3" }: { picks: Awaited<ReturnType<typeof getPicks>>; columns?: string }) {
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-4 ${columns}`}>
         {picks.map(({ match: m, tip }) => (
           <Link key={`${m.id}-${tip.id}`} href={`/match/${m.slug}`} className={`group block rounded-xl border border-l-4 border-border bg-surface p-4 transition hover:bg-surface-2 ${LOOK[tip.risk].border}`}>
             <div className="flex items-center justify-between gap-3">

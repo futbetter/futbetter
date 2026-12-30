@@ -82,7 +82,7 @@ export default async function HomePage() {
                   href="https://stake.com/?c=bo4ixMU7"
                   target="_blank"
                   rel="noopener sponsored"
-                  className={`btn-angled btn-stake ${hasAnalysis ? "" : "min-[375px]:col-span-2"}`}
+                  className={`btn-angled-outline btn-stake ${hasAnalysis ? "" : "min-[375px]:col-span-2"}`}
                 >
                   Bet on Stake ↗
                 </a>

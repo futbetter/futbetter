@@ -12,24 +12,21 @@ export const DEFAULT_PAGES: DefaultPage[] = [
   {
     slug: "about",
     title: "About FutBetter",
-    seoDescription: "FutBetter is a football media platform combining news, analysis, predictions and community voting.",
-    contentMarkdown: `FutBetter is a football analytics, news and predictions platform built for fans who want more than just the score.
+    seoDescription: "Live scores, football news, transfers, match previews and predictions with a risk label, for ten leagues.",
+    // The site shows a designed page (AboutView) until this text is changed in the admin.
+    contentMarkdown: `FutBetter is a football website and a YouTube channel. We follow ten leagues, from the Champions League to Georgia's Erovnuli Liga.
 
-We combine breaking football news, in-depth tactical analysis, data-informed match predictions and a live community voting system so you can see what thousands of other fans think before kick-off.
+## What you find here
 
-## What we do
+- **Live scores and results**, by day.
+- **News, transfers and rumours**, with a link to the source.
+- **Match previews and reports**, with statistics.
+- **Predictions** from a simple model, each with a percentage and a risk label.
+- **Tables and top scorers** of every league we follow.
 
-- **News** — breaking transfers, club news and national team updates across every major league.
-- **Analysis** — tactical previews, form guides, head-to-head records and key player breakdowns.
-- **Predictions** — FutBetter's own editorial prediction for every major match, alongside expert picks where available.
-- **Community Voting** — cast your prediction on any match and see how the FutBetter community is leaning.
-- **Rankings** — track your own prediction accuracy and climb the leaderboard.
+## Who pays for this
 
-## Our principle
-
-FutBetter is built around football audience, quality content and genuine community engagement first. Commercial partnerships — advertising, sponsorships and affiliate campaigns — are layered on top of that foundation, never the other way around.
-
-Got feedback or a partnership enquiry? Reach us at the contact details below.`,
+Advertising does. The Stake banners and links on this site are adverts, and we may earn a commission if you sign up through one. Betting is only for adults, and you can lose your money.`,
   },
   {
     slug: "privacy",

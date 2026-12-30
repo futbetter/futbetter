@@ -151,7 +151,7 @@ export default async function MatchPage({
               href="https://stake.com/?c=bo4ixMU7"
               target="_blank"
               rel="noopener sponsored"
-              className="btn-angled btn-stake"
+              className="btn-angled-outline btn-stake"
             >
               Bet This Match on Stake ↗
             </a>

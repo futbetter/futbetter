@@ -468,10 +468,13 @@ body {
 .btn-angled-outline:hover::before {
   border-color: var(--brand);
 }
-.btn-stake {
-  background: #00e701;
-  color: #05080a;
+/* Links to Stake: the navy of their site, with a light edge. */
+.btn-stake::before {
+  background: linear-gradient(90deg, #1a3b55, #0f212e);
+  border-color: rgb(255 255 255 / 0.6);
 }
+.btn-stake:hover { color: #fff; }
+.btn-stake:hover::before { border-color: #fff; background: #234c6c; }
 
 /* The Stake banner: sized by the slot it is in, not by the screen. */
 .stake-ad { container-type: inline-size; }
@@ -609,4 +612,82 @@ a:hover .stake-strip-btn { filter: brightness(1.12); }
 }
 @media (prefers-reduced-motion: reduce) {
   .stake-strip-slide { transform: none; transition: none; }
+}
+
+/* ============================================================
+   ABOUT PAGE — a pitch whose own markings hold the three parts of a match:
+   penalty box, centre circle, penalty box. It stands upright on a phone.
+   ============================================================ */
+.pitch {
+  --line: rgb(255 255 255 / 0.5);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  max-width: 30rem;
+  margin-inline: auto;
+  border: 2px solid var(--line);
+  outline: 10px solid #0c4a29;
+  outline-offset: 0;
+  background: repeating-linear-gradient(to bottom, #0c4a29 0 64px, #0f5530 64px 128px);
+  color: #fff;
+  text-align: center;
+}
+.pitch h2 { font-size: 1.5rem; line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+.pitch p { margin-top: 0.6rem; line-height: 1.45; text-wrap: balance; }
+.pitch a { display: inline-block; margin-top: 0.35rem; padding-block: 0.6rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.pitch a:hover { color: var(--gold); }
+.pitch-box { position: relative; width: 84%; padding: 24px 18px 18px; border: 2px solid var(--line); border-top: 0; }
+.pitch-box-end { border-top: 2px solid var(--line); border-bottom: 0; }
+.pitch-box::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50px);
+  top: 100%;
+  width: 100px;
+  height: 24px;
+  border: 2px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 50px 50px / 0 0 24px 24px;
+}
+.pitch-box-end::after { top: auto; bottom: 100%; border: 2px solid var(--line); border-bottom: 0; border-radius: 50px 50px 0 0 / 24px 24px 0 0; }
+.pitch-circle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(84%, 19rem);
+  aspect-ratio: 1;
+  padding: 0 11%;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+/* The halfway line, on both sides of the circle. */
+.pitch-circle::before,
+.pitch-circle::after { content: ""; position: absolute; background: var(--line); top: calc(50% - 1px); width: 50vw; height: 2px; }
+.pitch-circle::before { right: 100%; }
+.pitch-circle::after { left: 100%; }
+.pitch { overflow: hidden; }
+
+@media (min-width: 1024px) {
+  .pitch {
+    grid-template-columns: minmax(0, 1fr) 21rem minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    max-width: none;
+    height: 27rem;
+    background: repeating-linear-gradient(to right, #0c4a29 0 8.333%, #0f5530 8.333% 16.667%);
+    text-align: left;
+  }
+  .pitch h2 { font-size: 1.75rem; }
+  .pitch p { text-wrap: pretty; }
+  .pitch-box { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 100%; height: 19rem; padding: 0 28px; border: 2px solid var(--line); border-left: 0; }
+  .pitch-box-end { border: 2px solid var(--line); border-right: 0; }
+  .pitch-box::after { left: 100%; top: calc(50% - 60px); width: 28px; height: 120px; border: 2px solid var(--line); border-left: 0; border-radius: 0 28px 28px 0 / 0 60px 60px 0; }
+  .pitch-box-end::after { left: auto; right: 100%; bottom: auto; border: 2px solid var(--line); border-right: 0; border-radius: 28px 0 0 28px / 60px 0 0 60px; }
+  .pitch-circle { width: 21rem; padding: 0 44px; text-align: center; }
+  .pitch-circle::before, .pitch-circle::after { left: calc(50% - 1px); right: auto; width: 2px; height: 20rem; }
+  .pitch-circle::before { top: auto; bottom: 100%; }
+  .pitch-circle::after { top: 100%; }
 }
