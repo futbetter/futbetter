@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { VisitTracker } from "@/components/VisitTracker";
 import { Providers } from "@/components/Providers";
 import { getSiteSettings } from "@/lib/settings";
+import { shareTags } from "@/lib/share";
 import { refreshFeed } from "@/lib/feed/sync";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
@@ -27,16 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "FutBetter is a football media platform with news, tactical analysis, FutBetter predictions, and community voting on every major match.",
-    openGraph: {
-      type: "website",
-      siteName: settings.siteName,
-      title: `${settings.siteName} — ${settings.slogan}`,
-      description: settings.heroText,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${settings.siteName} — ${settings.slogan}`,
-    },
+    ...shareTags({ title: `${settings.siteName} — ${settings.slogan}`, description: settings.heroText, path: "" }),
     robots: { index: true, follow: true },
   };
 }

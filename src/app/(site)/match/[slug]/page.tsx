@@ -19,6 +19,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { groundPhoto } from "@/lib/photos";
+import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
 import { KickoffTime } from "@/components/KickoffTime";
 import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
@@ -49,7 +50,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `${SITE_URL}/match/${slug}` },
-    openGraph: { title, description, type: "website" },
+    ...shareTags({ title, description, path: `/match/${slug}`, image: groundPhoto(match.homeTeam.slug)?.src }),
   };
 }
 

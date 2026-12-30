@@ -117,17 +117,17 @@ export function PredictionBox({
             <span className="flex h-5 w-5 items-center justify-center rounded bg-[#00e701] text-[11px] font-black text-black">
               S
             </span>
-            Official Betting Partner
+            Advertisement
           </div>
           <span className="text-xs font-bold text-[#00e701] transition-transform group-hover:translate-x-0.5">
             Bet Now ↗
           </span>
         </div>
         <p className="mt-2 text-sm font-bold">
-          Back your prediction on Stake
+          Bet on this match at Stake
         </p>
         <p className="text-xs text-muted">
-          Best odds, live betting &amp; instant crypto/fiat payouts
+          18+. Please gamble responsibly.
         </p>
       </a>
     </div>

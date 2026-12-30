@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getArticleBySlug, incrementArticleView } from "@/lib/queries";
+import { shareTags } from "@/lib/share";
 import { ArticleView } from "@/components/ArticleView";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
@@ -21,12 +22,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `${SITE_URL}/news/${slug}` },
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      images: article.socialImage || article.coverImage ? [article.socialImage || article.coverImage!] : undefined,
-    },
+    ...shareTags({ title, description, path: `/news/${slug}`, image: article.socialImage || article.coverImage, article: true }),
   };
 }
 
