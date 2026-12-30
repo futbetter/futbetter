@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PillLink } from "@/components/PillLink";
+import { SectionTitle } from "@/components/SectionTitle";
 import Link from "next/link";
 import { Trophy, Flame } from "lucide-react";
 import { getLeaderboard, getStreakLeaderboard } from "@/lib/queries";
@@ -23,15 +25,15 @@ export default async function RankingsPage({ searchParams }: { searchParams: Pro
       <h1 className="mb-4 text-3xl font-black">Tables</h1>
       <nav aria-label="Leagues" className="mb-6 flex flex-wrap gap-2">
         {LEAGUES.map((l) => (
-          <Link key={l.local} href={`/rankings?league=${l.local}`} aria-current={l === chosen ? "page" : undefined} className={`tag transition ${l === chosen ? "tag-brand" : "hover:border-brand/50 hover:text-brand"}`}>
+          <PillLink key={l.local} href={`/rankings?league=${l.local}`} active={l === chosen}>
             {l.name}
-          </Link>
+          </PillLink>
         ))}
       </nav>
       {league ? (
         <div className="mb-14 grid items-start gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <h2 className="text-xl font-black">{chosen.name}</h2>
+            <SectionTitle>{chosen.name}</SectionTitle>
             {league.groups.map((g) => (
               <div key={g.name}>
                 {g.name && <h3 className="mb-2 font-bold">{g.name}</h3>}
@@ -45,7 +47,7 @@ export default async function RankingsPage({ searchParams }: { searchParams: Pro
         <p className="mb-14 rounded-xl border border-border bg-surface p-6 text-muted">This table is being loaded. Please come back in a minute.</p>
       )}
 
-      <h2 className="mb-2 text-2xl font-black">Best predictors</h2>
+      <SectionTitle>Best predictors</SectionTitle>
       <p className="mb-8 text-sm text-muted">
         Vote on matches and see how often you are right. You need at least 5 predictions to appear here.
       </p>

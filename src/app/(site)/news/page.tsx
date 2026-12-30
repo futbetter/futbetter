@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PillLink } from "@/components/PillLink";
 import { getArticles } from "@/lib/queries";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Headlines } from "@/components/Headlines";
@@ -37,9 +38,9 @@ export default async function NewsPage({
       <p className="mb-6 text-sm text-muted">Breaking football news, transfers and club updates.</p>
 
       <div className="mb-6 flex flex-wrap gap-2">
-        <CategoryPill label="All" active={!category} href="/news" />
+        <PillLink active={!category} href="/news">All</PillLink>
         {CATEGORIES.map((c) => (
-          <CategoryPill key={c} label={c} active={category === c} href={`/news?category=${encodeURIComponent(c)}`} />
+          <PillLink key={c} active={category === c} href={`/news?category=${encodeURIComponent(c)}`}>{c}</PillLink>
         ))}
       </div>
 
@@ -54,18 +55,5 @@ export default async function NewsPage({
 
       {!category && <Headlines limit={8} className="mt-12" />}
     </div>
-  );
-}
-
-function CategoryPill({ label, href, active }: { label: string; href: string; active: boolean }) {
-  return (
-    <a
-      href={href}
-      className={`tag transition ${
-        active ? "tag-brand" : "hover:border-brand/50 hover:text-brand"
-      }`}
-    >
-      {label}
-    </a>
   );
 }

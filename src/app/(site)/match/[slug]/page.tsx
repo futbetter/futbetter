@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MapPin, ShieldAlert, Users2 } from "lucide-react";
+import { ShieldAlert, Users2 } from "lucide-react";
 import {
   getMatchBySlug,
   getWatchProviders,
@@ -10,11 +10,11 @@ import {
   getTeamNews,
 } from "@/lib/queries";
 import { getVoteTally } from "@/lib/actions/votes";
-import { TeamBadge } from "@/components/TeamBadge";
 import { VoteWidget } from "@/components/VoteWidget";
 import { PredictionBox } from "@/components/PredictionBox";
 import { Countdown } from "@/components/Countdown";
-import { LiveScore } from "@/components/LiveScore";
+import { Scoreboard } from "@/components/Scoreboard";
+import { SectionTitle } from "@/components/SectionTitle";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -28,7 +28,6 @@ import { findRow, getLeague, getForecast, getMatchDetails } from "@/lib/feed/det
 import { groundPhoto } from "@/lib/photos";
 import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
-import { KickoffTime } from "@/components/KickoffTime";
 import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
 
 const EVENT_ICON: Record<string, string> = {
@@ -132,8 +131,8 @@ export default async function MatchPage({
 
       <div className={`card pitch-texture relative overflow-hidden ${live ? "live-border" : "glow-brand"}`}>
         <span className={`corner-wedge ${live ? "is-live" : ""}`} />
-        <div className="p-6 pt-8">
-          <div className="mb-4 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gold">
+        <div className="p-4 pt-8 sm:p-6 sm:pt-8">
+          <div className="mb-5 flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-gold">
             <span>{match.competition?.name ?? "Football"}</span>
             {awaiting ? (
               <span className="text-muted">Result not added yet</span>
@@ -142,44 +141,9 @@ export default async function MatchPage({
             )}
           </div>
 
-          <div className="grid grid-cols-3 items-center gap-4">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <TeamBadge name={match.homeTeam.name} logoUrl={match.homeTeam.logoUrl} color={match.homeTeam.primaryColor} size={80} />
-              <Link href={`/team/${match.homeTeam.slug}`} className="font-bold transition hover:text-brand">
-                {match.homeTeam.name}
-              </Link>
-            </div>
-            <div className="text-center">
-              {live || finished ? (
-                <LiveScore
-                  status={match.status}
-                  homeScore={match.homeScore}
-                  awayScore={match.awayScore}
-                  homeTeamName={match.homeTeam.name}
-                  awayTeamName={match.awayTeam.name}
-                  latestEvent={match.events?.[0] ?? null}
-                  size="lg"
-                />
-              ) : (
-                <span className="text-2xl font-black text-muted">vs</span>
-              )}
-              <p className="mt-2 text-sm font-semibold"><KickoffTime date={match.kickoffAt.toISOString()} /></p>
-              {match.venue && (
-                <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted">
-                  <MapPin size={12} /> {match.venue}
-                </p>
-              )}
-              {details?.referee && <p className="mt-1 text-xs text-muted">Referee: {details.referee}</p>}
-            </div>
-            <div className="flex flex-col items-center gap-3 text-center">
-              <TeamBadge name={match.awayTeam.name} logoUrl={match.awayTeam.logoUrl} color={match.awayTeam.primaryColor} size={80} />
-              <Link href={`/team/${match.awayTeam.slug}`} className="font-bold transition hover:text-brand">
-                {match.awayTeam.name}
-              </Link>
-            </div>
-          </div>
+          <Scoreboard match={match} showScore={live || finished} referee={details?.referee} />
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4 md:flex-row md:items-center md:justify-between">
             <ShareButtons
               url={`${SITE_URL}/match/${slug}`}
               title={`${match.homeTeam.name} vs ${match.awayTeam.name} — FutBetter Prediction`}
@@ -188,7 +152,7 @@ export default async function MatchPage({
               href="https://stake.com/?c=bo4ixMU7"
               target="_blank"
               rel="noopener sponsored"
-              className="btn-angled !bg-[#00e701] !text-black hover:!brightness-110"
+              className="btn-angled btn-stake"
             >
               Bet This Match on Stake ↗
             </a>
@@ -229,9 +193,7 @@ export default async function MatchPage({
         <div className="space-y-8 lg:col-span-2">
           {(story.length > 0 || (outcome && match.predictionWinner)) && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> {finished ? "Match analysis" : "Before the match"}
-              </h2>
+              <SectionTitle>{finished ? "Match analysis" : "Before the match"}</SectionTitle>
               {story.length > 0 && <p className="leading-relaxed">{story.join(" ")}</p>}
               {outcome && match.predictionWinner && (
                 <p className="mt-3 text-sm text-muted">
@@ -244,17 +206,13 @@ export default async function MatchPage({
           )}
           {stats && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> Statistics
-              </h2>
+              <SectionTitle>Statistics</SectionTitle>
               <MatchStats stats={stats} home={match.homeTeam.name} away={match.awayTeam.name} />
             </section>
           )}
           {incidents && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> {live && <span className="live-dot" />} Match timeline
-              </h2>
+              <SectionTitle>{live && <span className="live-dot" />} Match timeline</SectionTitle>
               <Timeline incidents={incidents} halfTime={details!.halfTime} />
             </section>
           )}
@@ -269,39 +227,26 @@ export default async function MatchPage({
           )}
           {details?.lineups && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> {details.lineups.confirmed || finished ? "Line-ups" : "Expected line-ups"}
-              </h2>
+              <SectionTitle>{details.lineups.confirmed || finished ? "Line-ups" : "Expected line-ups"}</SectionTitle>
               <Lineups lineups={details.lineups} home={match.homeTeam.name} away={match.awayTeam.name} />
             </section>
           )}
           {rows.length === 2 && (
             <section>
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <h2 className="flex items-center gap-2 text-xl font-black">
-                  <span className="section-bar" /> In the table now
-                </h2>
-                <Link href={`/rankings?league=${match.competition!.slug}`} className="text-sm font-semibold text-brand hover:underline">
-                  Full table
-                </Link>
-              </div>
+              <SectionTitle href={`/rankings?league=${match.competition!.slug}`} linkLabel="Full table">In the table now</SectionTitle>
               <LeagueTable rows={rows} />
             </section>
           )}
           {match.preview && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> Match Preview
-              </h2>
+              <SectionTitle>Match Preview</SectionTitle>
               <p className="text-sm leading-relaxed text-muted">{match.preview}</p>
             </section>
           )}
 
           {(match.homeForm || match.awayForm || match.h2hNotes) && (
             <section id="analysis">
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> {match.h2hNotes ? "Form and head-to-head" : "Form"}
-              </h2>
+              <SectionTitle>{match.h2hNotes ? "Form and head-to-head" : "Form"}</SectionTitle>
               <div className="grid gap-4 sm:grid-cols-2">
                 {match.homeForm && (
                   <FormCard label={match.homeTeam.name} form={match.homeForm} />
@@ -318,9 +263,7 @@ export default async function MatchPage({
 
           {match.predictionFullAnalysis && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" style={{ background: "linear-gradient(180deg, var(--gold), var(--gold-dark))" }} /> Full Analysis
-              </h2>
+              <SectionTitle>Full Analysis</SectionTitle>
               <div className="prose-fb">
                 {match.predictionFullAnalysis.split("\n").map((p, i) => (
                   <p key={i}>{p}</p>
@@ -344,9 +287,7 @@ export default async function MatchPage({
 
           {watchProviders.length > 0 && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> Where to Watch
-              </h2>
+              <SectionTitle>Where to Watch</SectionTitle>
               <div className="space-y-2">
                 {watchProviders.map((p) => (
                   <a
@@ -372,9 +313,7 @@ export default async function MatchPage({
 
           {relatedArticles.length > 0 && (
             <section>
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> Related News
-              </h2>
+              <SectionTitle>Related News</SectionTitle>
               <div className="grid gap-4 sm:grid-cols-2">
                 {relatedArticles.map((a) => (
                   <ArticleCard key={a.id} article={{ ...a, publishAt: a.publishAt?.toString() }} />

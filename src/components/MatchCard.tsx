@@ -40,7 +40,7 @@ export function MatchCard({ match }: { match: MatchCardData }) {
         {live && <span className="tag tag-live shrink-0">● LIVE</span>}
       </div>
 
-      <div className="grid grid-cols-3 items-center gap-2 text-center">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-center">
         <TeamCol team={match.homeTeam} />
 
         <div className="flex flex-col items-center gap-1">
@@ -55,14 +55,12 @@ export function MatchCard({ match }: { match: MatchCardData }) {
             />
           ) : (
             <>
-              <span className="text-sm font-bold text-muted">
+              <span className="text-lg font-black leading-tight">
                 <KickoffTime date={kickoff.toISOString()} timeOnly />
               </span>
-              {awaiting ? (
-                <span className="text-xs font-semibold text-muted">Result not added yet</span>
-              ) : (
-                <Countdown target={kickoff.toISOString()} />
-              )}
+              <span className="text-[11px] text-muted">
+                <KickoffTime date={kickoff.toISOString()} dateOnly />
+              </span>
             </>
           )}
         </div>
@@ -70,16 +68,24 @@ export function MatchCard({ match }: { match: MatchCardData }) {
         <TeamCol team={match.awayTeam} />
       </div>
 
-      <div className="flex items-center justify-between border-t border-border pt-3">
-        <span className="text-[11px] text-muted"><KickoffTime date={kickoff.toISOString()} /></span>
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
+        <span className="text-xs text-muted">
+          {finished || live ? (
+            <KickoffTime date={kickoff.toISOString()} />
+          ) : awaiting ? (
+            "Result not added yet"
+          ) : (
+            <Countdown target={kickoff.toISOString()} />
+          )}
+        </span>
         <span
-          className={`tag transition ${
+          className={`tag shrink-0 transition ${
             finished || isKickedOff(kickoff)
               ? "text-muted group-hover:text-brand"
               : "tag-brand"
           }`}
         >
-          {finished ? "View result" : isKickedOff(kickoff) ? "View match" : "Preview and vote →"}
+          {finished ? "View result" : isKickedOff(kickoff) ? "View match" : "Preview & vote"}
         </span>
       </div>
     </Link>
@@ -88,9 +94,9 @@ export function MatchCard({ match }: { match: MatchCardData }) {
 
 function TeamCol({ team }: { team: MatchCardData["homeTeam"] }) {
   return (
-    <div className="flex flex-col items-center gap-1.5">
+    <div className="flex flex-col items-center gap-1.5 self-start">
       <TeamBadge name={team.name} logoUrl={team.logoUrl} color={team.primaryColor} size={36} />
-      <span className="line-clamp-1 text-[11px] font-semibold">{team.name}</span>
+      <span className="text-xs font-semibold leading-tight">{team.name}</span>
     </div>
   );
 }

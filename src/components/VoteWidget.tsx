@@ -172,7 +172,7 @@ function VoteOption({
       ) : (
         <TeamBadge name={label} logoUrl={logoUrl} color={color} size={40} />
       )}
-      <span className="line-clamp-1 text-[11px] font-semibold">{label}</span>
+      <span className="flex flex-1 items-center text-[11px] font-semibold leading-tight">{label}</span>
       {showResults ? (
         <>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">

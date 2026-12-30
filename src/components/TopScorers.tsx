@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { SectionTitle } from "@/components/SectionTitle";
 import type { Scorer } from "@/lib/feed/details";
 
 export function TopScorers({ scorers }: { scorers: Scorer[] }) {
   if (!scorers.length) return null;
   return (
     <section>
-      <h2 className="mb-4 text-xl font-black">Top scorers</h2>
+      <SectionTitle>Top scorers</SectionTitle>
       <ol className="overflow-hidden rounded-xl border border-border bg-surface">
         {scorers.map((s, i) => (
           <li key={`${s.name}-${s.teamSlug}`} className="flex items-center gap-3 border-b border-border px-4 py-2.5 text-sm last:border-0">

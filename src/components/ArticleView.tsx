@@ -58,8 +58,8 @@ export async function ArticleView({ article }: ArticleViewProps) {
         {article.category}
       </span>
 
-      <h1 className="mb-3 text-3xl font-black leading-tight sm:text-4xl">{article.title}</h1>
-      {article.subtitle && <p className="mb-4 text-lg text-muted">{article.subtitle}</p>}
+      <h1 className="mb-3 text-2xl font-black leading-tight sm:text-4xl">{article.title}</h1>
+      {article.subtitle && <p className="mb-4 text-base text-muted sm:text-lg">{article.subtitle}</p>}
 
       <div className="mb-6 flex items-center justify-between text-xs text-muted">
         <span>
