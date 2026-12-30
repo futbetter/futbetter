@@ -22,6 +22,41 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "lamine-yamal-back-training-barcelona-espanyol-derby",
+    title: "Lamine Yamal trains again before the Barcelona derby",
+    subtitle: "He has been out for almost a month. Barcelona visit Espanyol on Saturday.",
+    category: "La Liga",
+    publishAt: "2026-12-30T08:27:00Z",
+    cover: "/players/yamal.jpg",
+    tags: ["Barcelona", "La Liga"],
+    body: `Lamine Yamal is back with the Barcelona squad. The winger trained with the team on Tuesday, almost a month after he hurt his hamstring against Atletico Madrid on 2 December.
+
+Barcelona play Espanyol away on Saturday, 2 January. Yamal could be available, but we do not know yet how long he can play.
+
+## Joan Garcia and his mask
+
+Goalkeeper Joan Garcia trained with a protective mask. He broke his nose against Real Sociedad when he ran into his teammate Pau Cubarsi. The doctors still have to say if he can play on Saturday.
+
+## Still out
+
+- **Andreas Christensen** has a new muscle problem and will miss the derby. There is no return date.
+- **Frenkie de Jong** did not train. The target for him is the match against Osasuna on 10 January.${source(["Goal", "https://www.goal.com/en-za/news/barcelona-duo-return-major-boost-for-flick-s-side-ahead-of-the-derby/bltd362bdef98d9fc77"], ["Barca Universal", "https://barcauniversal.com/barcelona-receive-double-injury-boost-ahead-of-espanyol-clash-veteran-duo-still-absent/"])}`,
+  },
+  {
+    slug: "de-bruyne-napoli-paris-fc-psv-january",
+    title: "De Bruyne could leave Napoli: Paris FC and PSV want him",
+    subtitle: "Foot Mercato says Paris FC have joined the race. No club has confirmed it.",
+    category: "Rumours",
+    publishAt: "2026-12-30T08:26:00Z",
+    cover: "/players/de-bruyne.jpg",
+    tags: ["Rumours", "Napoli", "Serie A"],
+    body: `Kevin De Bruyne may leave Napoli in January. The French site Foot Mercato reports that Paris FC have held talks with the 35-year-old midfielder and that he is open to the move. None of the clubs has confirmed this.
+
+PSV Eindhoven were the favourites until now, but their talks with Napoli have slowed down. Football Italia writes that Napoli want 7 million euros. PSV are said to have offered 5 million plus bonuses.
+
+De Bruyne has played 13 Serie A matches this season, with four goals and two assists. According to the reports, he wants to play further forward than he does now.${source(["Football Italia", "https://football-italia.net/report-de-bruyne-eager-paris-fc-psv-napoli/"], ["Get French Football News", "https://www.getfootballnewsfrance.com/2026/kevin-de-bruyne-holds-talks-to-join-paris-fc/"])}`,
+  },
+  {
     slug: "donnarumma-dropped-rulli-man-city-goalkeeper-tottenham",
     title: "Donnarumma or Rulli? Maresca will not say who starts next",
     subtitle: "Manchester City dropped their number one at Everton, and his replacement kept a clean sheet.",

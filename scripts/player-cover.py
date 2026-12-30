@@ -45,22 +45,25 @@ def crest(img, slug, x, y, r):
     img.alpha_composite(disc, (x - r, y - r))
 
 
-def player(img, path, center, session, height=690):
+def player(img, path, center, session, height=690, fill=None):
     from rembg import remove
 
     cut = remove(Image.open(path).convert("RGB"), session=session)
     cut = cut.crop(cut.getbbox())
     k = min(height / cut.height, 640 / cut.width)
+    if fill:
+        k = 760 / cut.width
     cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
     alpha = cut.getchannel("A").filter(ImageFilter.MinFilter(3))
     cut.putalpha(alpha)
-    x, y = center - cut.width // 2, H - cut.height
+    x, y = (W - cut.width + 20, 30) if fill else (center - cut.width // 2, H - cut.height)
     shadow = Image.new("RGBA", img.size)
     shadow.paste(Image.new("RGBA", cut.size, (0, 0, 0, 170)), (x + 10, y + 10), alpha)
-    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(22)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     layer = Image.new("RGBA", img.size)
     layer.paste(cut, (x, y), cut)
-    img.alpha_composite(layer)
+    for part in (shadow, layer):
+        img.alpha_composite(Image.composite(part, Image.new("RGBA", img.size), fill) if fill else part)
 
 
 def main():
@@ -69,6 +72,7 @@ def main():
     a.add_argument("--colors", nargs=2, required=True)
     a.add_argument("--crests", nargs="*", default=[])
     a.add_argument("--players", nargs="*", default=[])
+    a.add_argument("--fill", action="store_true", help="one player whose arms the photo cuts off: fills the right-hand panel")
     o = a.parse_args()
     one = len(o.players) == 1
     img = background(*o.colors, *((720, 560) if one else (740, 540)))
@@ -77,7 +81,8 @@ def main():
 
         session = new_session("birefnet-general-lite")
         for path, center in zip(o.players, [930] if one else [330, 960]):
-            player(img, path, center, session)
+            fill = panel([(720, 0), (W, 0), (W, H), (560, H)]) if one and o.fill else None
+            player(img, path, center, session, fill=fill)
     if not o.players:
         for slug, x in zip(o.crests, [640] if len(o.crests) == 1 else [400, 880]):
             crest(img, slug, x, 360, 160)

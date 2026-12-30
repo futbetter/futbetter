@@ -5,7 +5,6 @@ import { getVoteTally } from "@/lib/actions/votes";
 import { MatchCard } from "@/components/MatchCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PickCards } from "@/components/Tips";
-import { StakeBanner } from "@/components/StakeBanner";
 import { VoteWidget } from "@/components/VoteWidget";
 import { Countdown } from "@/components/Countdown";
 import { Scoreboard } from "@/components/Scoreboard";
@@ -129,27 +128,24 @@ export default async function HomePage() {
 
       <ArticleSection title="Analysis" href="/analysis" articles={analysis} />
 
-      <div className="grid items-start gap-8 lg:grid-cols-2">
-        {trending.length > 0 && (
-          <section>
-            <SectionTitle>Most read</SectionTitle>
-            <ol className="card space-y-3 p-4">
-              {trending.map((a, i) => (
-                <li key={a.id}>
-                  <Link
-                    href={`/${a.type === "NEWS" ? "news" : "analysis"}/${a.slug}`}
-                    className="flex gap-3 text-sm hover:text-brand"
-                  >
-                    <span className="font-black text-muted">{i + 1}</span>
-                    <span className="line-clamp-2">{a.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        <StakeBanner />
-      </div>
+      {trending.length > 0 && (
+        <section>
+          <SectionTitle>Most read</SectionTitle>
+          <ol className="card grid gap-x-10 gap-y-3 p-4 lg:grid-cols-2">
+            {trending.map((a, i) => (
+              <li key={a.id}>
+                <Link
+                  href={`/${a.type === "NEWS" ? "news" : "analysis"}/${a.slug}`}
+                  className="flex gap-3 text-sm hover:text-brand"
+                >
+                  <span className="font-black text-muted">{i + 1}</span>
+                  <span className="line-clamp-2">{a.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <AdSlot code="AD_HOME_SIDEBAR" className="mt-10" />
 

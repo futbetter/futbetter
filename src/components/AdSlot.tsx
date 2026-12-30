@@ -8,13 +8,23 @@ export async function AdSlot({ code, className }: { code: string; className?: st
 
   const clickHref = `/api/ads/${ad.id}/click`;
 
+  // Our own banner is a strip with the matches of the day. One changed by hand is shown as it is.
+  if (ad.html === BANNER)
+    return (
+      <a
+        href={clickHref}
+        target="_blank"
+        rel="noreferrer sponsored"
+        className={`block overflow-hidden rounded-xl border border-border ${className ?? ""}`}
+      >
+        <StakeAd />
+      </a>
+    );
+
   return (
     <div className={`overflow-hidden rounded-xl border border-border bg-surface-2 ${className ?? ""}`}>
       <a href={clickHref} target="_blank" rel="noreferrer sponsored" className="block">
-        {/* Our own banner adds the matches of the day. One changed by hand is shown as it is. */}
-        {ad.html === BANNER ? (
-          <StakeAd />
-        ) : ad.html ? (
+        {ad.html ? (
           <div dangerouslySetInnerHTML={{ __html: ad.html }} />
         ) : (
           <>
