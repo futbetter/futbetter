@@ -6,6 +6,7 @@ import { useState } from "react";
 import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
+  BarChart3,
   Newspaper,
   CalendarDays,
   Shield,
@@ -26,6 +27,7 @@ import { ROLE_LABELS, type Role } from "@/lib/roles";
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/admin/visitors", label: "Visitors", icon: BarChart3 },
   { href: "/admin/articles", label: "Articles", icon: Newspaper },
   { href: "/admin/matches", label: "Matches", icon: CalendarDays },
   { href: "/admin/teams", label: "Teams", icon: Shield },

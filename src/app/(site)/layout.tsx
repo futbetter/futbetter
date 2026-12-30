@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { VisitTracker } from "@/components/VisitTracker";
 import { Providers } from "@/components/Providers";
 import { getSiteSettings } from "@/lib/settings";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <Providers>
+          <VisitTracker />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

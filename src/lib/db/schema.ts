@@ -432,6 +432,27 @@ export const auditLogs = pgTable("audit_logs", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// ---------- PAGE VISITS (admin "Visitors" page) ----------
+// No IP address or cookie is stored: visitorKey is a hash that changes every
+// day, so anonymous people can be counted but not followed from day to day.
+export const pageVisits = pgTable(
+  "page_visits",
+  {
+    id: text("id").primaryKey().default(sql`gen_random_uuid()`),
+    visitorKey: text("visitor_key").notNull(),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    path: text("path").notNull(),
+    source: text("source"),
+    country: text("country"),
+    device: text("device").notNull().default("desktop"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("page_visits_created_idx").on(t.createdAt),
+    index("page_visits_user_idx").on(t.userId, t.createdAt),
+  ]
+);
+
 // ---------- RELATIONS ----------
 export const matchesRelations = relations(matches, ({ one, many }) => ({
   homeTeam: one(teams, { fields: [matches.homeTeamId], references: [teams.id] }),
