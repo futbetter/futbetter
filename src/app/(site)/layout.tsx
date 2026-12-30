@@ -15,7 +15,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
 // static generation.
 export const dynamic = "force-dynamic";
 // Room for the score update that runs after the page is sent.
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();

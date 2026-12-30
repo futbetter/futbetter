@@ -5,6 +5,7 @@ import { finishMatch } from "@/lib/results";
 import { toSlug } from "@/lib/utils";
 import { fetchLeagueTeams, fetchMatch, fetchTeamMatches, type FeedIncident, type FeedMatch } from "./api";
 import { COMPETITIONS, LEAGUES, TEAM_OVERRIDES } from "./config";
+import { writeNews } from "./news";
 import { makePredictor } from "./predict";
 import { createTables, isSetUp, publishContent } from "./setup";
 import { PREPARED_NEWS } from "@/content/news";
@@ -234,15 +235,15 @@ export async function syncLeague(league: string) {
     }
   });
 
-  for (const m of found.values()) await saveMatch(m);
+  await eachLimited([...found.values()], 3, saveMatch);
 
-  for (const [team, value] of form) {
+  await eachLimited([...form], 3, async ([team, value]) => {
     const id = value && (await findLink("team", team));
-    if (!id) continue;
+    if (!id) return;
     const next = gte(matches.kickoffAt, new Date());
     await db.update(matches).set({ homeForm: value }).where(and(eq(matches.homeTeamId, id), next));
     await db.update(matches).set({ awayForm: value }).where(and(eq(matches.awayTeamId, id), next));
-  }
+  });
   if (config.type === "league" && !failed) await predict(league, [...played.values()], [...found.values()]);
   return { teams: rows.length, matches: found.size, failed };
 }
@@ -253,10 +254,10 @@ async function predict(league: string, played: FeedMatch[], found: FeedMatch[]) 
     played.map((m) => ({ home: m.home_slug, away: m.away_slug, homeGoals: m.home_score!, awayGoals: m.away_score! }))
   );
   const name = (slug: string, fallback: string) => TEAM_OVERRIDES[slug]?.name ?? fallback;
-  for (const m of found) {
-    if (m.competition_slug !== league || m.status !== "upcoming") continue;
+  await eachLimited(found, 3, async (m) => {
+    if (m.competition_slug !== league || m.status !== "upcoming") return;
     const values = forecast(m.home_slug, m.away_slug, name(m.home_slug, m.home), name(m.away_slug, m.away));
-    if (!values) continue;
+    if (!values) return;
     await db
       .update(matches)
       .set(values)
@@ -267,7 +268,7 @@ async function predict(league: string, played: FeedMatch[], found: FeedMatch[]) 
           isNull(matches.predictionWinner)
         )
       );
-  }
+  });
 }
 
 function eventType(i: FeedIncident) {
@@ -368,13 +369,17 @@ export async function refreshFeed() {
     const start = Date.now();
     if (!(await isSetUp())) await createTables();
     if (await claim("live", MINUTE)) await syncLive();
-    if (!(await claim("league", MINUTE))) return; // one visitor's request does the loading
+    if (!(await nextLeague()) && (await claim("news", 5 * MINUTE))) await writeNews(); // only once every league is loaded
+    if (!(await claim("league", 3 * MINUTE))) return; // one visitor's request does the loading
     do {
       const league = await nextLeague();
-      if (!league) break;
+      if (!league) {
+        await publishNewContent();
+        break;
+      }
       await loadLeague(league);
-    } while (Date.now() - start < 25_000);
-    await publishNewContent();
+      await publishNewContent();
+    } while (Date.now() - start < 120_000);
   } catch (e) {
     console.error("[feed] refresh skipped:", e);
   }
