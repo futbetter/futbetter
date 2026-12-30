@@ -467,13 +467,28 @@ a:hover .stake-ad-ball { transform: rotate(14deg) scale(1.04); }
 }
 a:hover .stake-ad-btn { filter: brightness(1.12); }
 .stake-ad-note { margin-top: 14px; font-size: 12px; color: #b1bad3; }
+/* With the matches of the day, the ball moves behind them. */
+.stake-ad-games .stake-ad-text { flex: 1; min-width: 0; max-width: none; }
+.stake-ad-games .stake-ad-title em { display: block; }
+.stake-ad-games .stake-ad-btn { grid-area: auto; margin: 18px 0 0; }
+.stake-ad-games .stake-ad-ball { right: 40%; width: 240px; margin-top: -120px; }
+.stake-ad-list { position: relative; display: grid; gap: 8px; width: 40%; flex: none; padding: 20px 24px 20px 0; }
+.stake-ad-head { font-size: 13px; font-weight: 700; color: #d5dceb; }
+.stake-ad-game { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; background: rgb(8 22 33 / 0.86); }
+.stake-ad-crests { display: flex; flex: none; gap: 4px; }
+.stake-ad-names { display: grid; min-width: 0; font-size: 12px; line-height: 1.35; color: #b1bad3; }
+.stake-ad-names b { font-size: 14px; color: #fff; }
+.stake-ad-names i { font-style: normal; font-weight: 700; color: #00e701; }
 @container (max-width: 760px) {
   .stake-ad-text { max-width: none; width: 100%; padding: 20px; }
   .stake-ad-title { font-size: 30px; max-width: 62%; }
   .stake-ad-title em { display: block; }
   .stake-ad-sub { max-width: 60%; font-size: 14px; line-height: 1.35; }
   .stake-ad-btn { grid-area: auto; justify-self: stretch; margin: 18px 0 0; padding: 14px; text-align: center; }
-  .stake-ad-ball { width: 200px; right: -44px; top: 8px; margin: 0; }
+  .stake-ad-ball, .stake-ad-games .stake-ad-ball { width: 200px; right: -44px; top: 8px; margin: 0; }
+  .stake-ad-games .stake-ad-in { display: block; }
+  .stake-ad-games .stake-ad-btn { margin: 18px 0 0; }
+  .stake-ad-list { width: auto; padding: 0 20px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stake-ad-ball { transition: none; }

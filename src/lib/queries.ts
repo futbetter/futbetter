@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { db } from "@/lib/db";
 import {
   matches,
@@ -16,7 +17,7 @@ import { getForecasts } from "@/lib/feed/details";
 import { allTips, choosePicks } from "@/lib/tips";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
 import { MATCH_WINDOW_MS } from "@/lib/utils";
-import { BIG_CLUBS, LEAGUES } from "@/lib/feed/config";
+import { BIG_CLUBS, competitionRank, LEAGUES } from "@/lib/feed/config";
 
 /** Still to come or being played now; old matches nobody closed are left out. */
 const isCurrent = () =>
@@ -56,6 +57,24 @@ export async function getFeaturedMatch() {
   const size = (m: (typeof soon)[number]) => Number(BIG_CLUBS.has(m.homeTeam.slug)) + Number(BIG_CLUBS.has(m.awayTeam.slug));
   return soon.filter((m) => m.kickoffAt.getTime() <= until).sort((a, b) => size(b) - size(a))[0];
 }
+
+/** The biggest matches of the next day with football, live ones first. One page can ask for them more than once. */
+export const getTopMatches = cache(async (limit: number) => {
+  const soon = await db.query.matches.findMany({
+    where: isCurrent(),
+    with: { homeTeam: true, awayTeam: true, competition: true },
+    orderBy: [asc(matches.kickoffAt), asc(matches.slug)],
+    limit: 120,
+  });
+  if (!soon.length) return [];
+  const until = soon[0].kickoffAt.getTime() + 18 * 60 * 60 * 1000;
+  const size = (m: (typeof soon)[number]) => Number(BIG_CLUBS.has(m.homeTeam.slug)) + Number(BIG_CLUBS.has(m.awayTeam.slug));
+  return soon
+    .filter((m) => m.kickoffAt.getTime() <= until)
+    .sort((a, b) => size(b) - size(a) || competitionRank(a.competition?.slug) - competitionRank(b.competition?.slug))
+    .slice(0, limit)
+    .sort((a, b) => Number(b.status === "LIVE") - Number(a.status === "LIVE") || a.kickoffAt.getTime() - b.kickoffAt.getTime());
+});
 
 export async function getUpcomingMatches(limit = 8, excludeId?: string) {
   return db.query.matches.findMany({

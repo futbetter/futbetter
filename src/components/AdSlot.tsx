@@ -1,4 +1,6 @@
 import { getActiveAd } from "@/lib/ads";
+import { BANNER } from "@/lib/stake-banner";
+import { StakeAd } from "./StakeBanner";
 
 export async function AdSlot({ code, className }: { code: string; className?: string }) {
   const ad = await getActiveAd(code);
@@ -9,7 +11,10 @@ export async function AdSlot({ code, className }: { code: string; className?: st
   return (
     <div className={`overflow-hidden rounded-xl border border-border bg-surface-2 ${className ?? ""}`}>
       <a href={clickHref} target="_blank" rel="noreferrer sponsored" className="block">
-        {ad.html ? (
+        {/* Our own banner adds the matches of the day. One changed by hand is shown as it is. */}
+        {ad.html === BANNER ? (
+          <StakeAd />
+        ) : ad.html ? (
           <div dangerouslySetInnerHTML={{ __html: ad.html }} />
         ) : (
           <>
