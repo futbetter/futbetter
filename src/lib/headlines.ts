@@ -1,6 +1,6 @@
 import "server-only";
 
-export type Headline = { title: string; url: string; at: string };
+export type Headline = { title: string; url: string; id: number };
 
 const FEED = "https://www.espn.com/espn/rss/soccer/news";
 const FRESH_MS = 5 * 60_000; // the feed itself is renewed every five minutes
@@ -20,12 +20,10 @@ export function parseHeadlines(xml: string): Headline[] {
     .flatMap((item) => {
       const title = field(item, "title");
       const url = field(item, "link");
-      const at = new Date(field(item, "pubDate"));
-      return title && title.length < 300 && url.startsWith("https://www.espn.com/") && !Number.isNaN(at.getTime())
-        ? [{ title, url, at: at.toISOString() }]
-        : [];
+      const id = Number(url.match(/\/id\/(\d+)/)?.[1]);
+      return title && title.length < 300 && url.startsWith("https://www.espn.com/") && id ? [{ title, url, id }] : [];
     })
-    .sort((a, b) => b.at.localeCompare(a.at));
+    .sort((a, b) => b.id - a.id); // the dates in the feed change on every update, the story numbers only grow
 }
 
 /**
@@ -49,12 +47,5 @@ export async function getHeadlines(limit: number) {
     })();
     await loading;
   }
-  return saved.list.slice(0, limit).map((h) => ({ ...h, ago: ago(h.at) }));
-}
-
-function ago(date: string) {
-  const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(date)) / 60_000));
-  if (minutes < 1) return "now";
-  if (minutes < 60) return `${minutes} min`;
-  return minutes < 1440 ? `${Math.floor(minutes / 60)} h` : `${Math.floor(minutes / 1440)} d`;
+  return saved.list.slice(0, limit);
 }
