@@ -1,1 +1,154 @@
-{}
+{
+  "ac-milan": {
+    "src": "/photos/ac-milan.jpg",
+    "what": "San Siro, 2025",
+    "artist": "Zakarie Faibis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Siro_Stadium_17.jpg"
+  },
+  "arsenal": {
+    "src": "/photos/arsenal.jpg",
+    "what": "Emirates Stadium, 2006",
+    "artist": "Murphyweb",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_Interior_June_2006_1.jpg"
+  },
+  "bournemouth-afc": {
+    "src": "/photos/bournemouth-afc.jpg",
+    "what": "Bournemouth line up at home to West Ham",
+    "artist": "Egghead06",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bournemouth_v_West_Ham_2023_line_up.jpeg"
+  },
+  "chelsea": {
+    "src": "/photos/chelsea.jpg",
+    "what": "Stamford Bridge, 2017",
+    "artist": "Richard Humphrey",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_Stamford_Bridge_Stadium_-_Chelsea_v_Peterborough_-_geograph.org.uk_-_5253336.jpg"
+  },
+  "coventry-city": {
+    "src": "/photos/coventry-city.jpg",
+    "what": "Coventry Building Society Arena, 2022",
+    "artist": "Stephen McKay",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Coventry_Building_Society_Arena_-_geograph.org.uk_-_7345977.jpg"
+  },
+  "everton": {
+    "src": "/photos/everton.jpg",
+    "what": "Hill Dickinson Stadium, 2026",
+    "artist": "Tomsk Toffee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hill_Dickinson_Stadium_2026_2.jpg"
+  },
+  "fulham": {
+    "src": "/photos/fulham.jpg",
+    "what": "Craven Cottage, 2018",
+    "artist": "EL Loko",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Craven_Cottage_stadium_view.jpg"
+  },
+  "inter-milan": {
+    "src": "/photos/ac-milan.jpg",
+    "what": "San Siro, 2025",
+    "artist": "Zakarie Faibis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Siro_Stadium_17.jpg"
+  },
+  "ipswich-town": {
+    "src": "/photos/ipswich-town.jpg",
+    "what": "Portman Road, 2015",
+    "artist": "James Cracknell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ipswich_Town_vs_Norwich_City,_Championship_Play-Off_Semi-Final_1st_Leg,_at_Portman_Road_Stadium_on_9th_May_2015_02.jpg"
+  },
+  "leeds-united": {
+    "src": "/photos/leeds-united.jpg",
+    "what": "Elland Road, 2015",
+    "artist": "dom fellowes",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Elland_Road_Stadium_Leeds.jpg"
+  },
+  "liverpool": {
+    "src": "/photos/liverpool.jpg",
+    "what": "Anfield, 2019",
+    "artist": "Christine Matthews",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Anfield_Football_Stadium_-_geograph.org.uk_-_6297559.jpg"
+  },
+  "manchester-city": {
+    "src": "/photos/manchester-city.jpg",
+    "what": "Etihad Stadium, 2023",
+    "artist": "Paul Collins",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Etihad_Stadium_West_Stand_-_geograph.org.uk_-_7381641.jpg"
+  },
+  "manchester-united": {
+    "src": "/photos/manchester-united.jpg",
+    "what": "Old Trafford, 2021",
+    "artist": "Daniel from Glasgow, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_Trafford_Stadium_Tour_(51402008611).jpg"
+  },
+  "newcastle-united": {
+    "src": "/photos/newcastle-united.jpg",
+    "what": "St James' Park, 2020",
+    "artist": "Steve Daniels",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Milburn_Stand_and_Leazes_Stand_in_St_James%27_Park_-_geograph.org.uk_-_6381301.jpg"
+  },
+  "nottingham-forest": {
+    "src": "/photos/nottingham-forest.jpg",
+    "what": "City Ground, 2018",
+    "artist": "Stephen Rogerson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_City_Ground_-_geograph.org.uk_-_5886942.jpg"
+  },
+  "paris-saint-germain": {
+    "src": "/photos/paris-saint-germain.jpg",
+    "what": "Parc des Princes, 2026",
+    "artist": "Zakarie Faibis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Parc_des_Princes_depuis_le_parcage_visiteurs_19.jpg"
+  },
+  "real-madrid": {
+    "src": "/photos/real-madrid.jpg",
+    "what": "Santiago Bernabéu, 2014",
+    "artist": "Little Savage",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Santiago_Bernab%C3%A9u_Stadium,_September_2014_01.jpg"
+  },
+  "sunderland": {
+    "src": "/photos/sunderland.jpg",
+    "what": "Stadium of Light, 2019",
+    "artist": "Steve Daniels",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_East_Stand_at_the_Stadium_of_Light_-_geograph.org.uk_-_6233871.jpg"
+  },
+  "tottenham-hotspur": {
+    "src": "/photos/tottenham-hotspur.jpg",
+    "what": "Tottenham Hotspur Stadium, 2020",
+    "artist": "Hzh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:South_stand_of_Tottenham_Hotspur_Stadium,_December_2020.jpg"
+  }
+}
