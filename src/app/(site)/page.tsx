@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getFeaturedMatch, getUpcomingMatches, getRecentResults, getArticles } from "@/lib/queries";
+import { getFeaturedMatch, getUpcomingMatches, getRecentResults, getArticles, getTrendingArticles } from "@/lib/queries";
 import { getVoteTally } from "@/lib/actions/votes";
 import { MatchCard } from "@/components/MatchCard";
 import { ArticleCard } from "@/components/ArticleCard";
+import { PredictionBox } from "@/components/PredictionBox";
 import { VoteWidget } from "@/components/VoteWidget";
 import { TeamBadge } from "@/components/TeamBadge";
 import { Countdown } from "@/components/Countdown";
@@ -16,11 +17,12 @@ import { YOUTUBE_URL } from "@/lib/nav";
 
 export default async function HomePage() {
   const featured = await getFeaturedMatch();
-  const [upcoming, results, analysis, news, tally] = await Promise.all([
+  const [upcoming, results, analysis, news, trending, tally] = await Promise.all([
     getUpcomingMatches(6, featured?.id),
     getRecentResults(3),
     getArticles({ type: "ANALYSIS", limit: 3 }),
     getArticles({ type: "NEWS", limit: 3 }),
+    getTrendingArticles(5),
     featured ? getVoteTally(featured.id) : null,
   ]);
   const live = featured?.status === "LIVE";
@@ -50,6 +52,8 @@ export default async function HomePage() {
           </a>
         </div>
       </section>
+
+      <AdSlot code="AD_HOME_TOP" className="mb-10" />
 
       {featured && tally && (
         <section className="mb-12">
@@ -87,6 +91,11 @@ export default async function HomePage() {
                 <Link href={`/match/${featured.slug}`} className="btn-angled">
                   Open the match <ArrowRight size={15} />
                 </Link>
+                {(featured.homeForm || featured.awayForm || featured.h2hNotes) && (
+                  <Link href={`/match/${featured.slug}#analysis`} className="btn-angled-outline">
+                    Read analysis
+                  </Link>
+                )}
                 <a
                   href="https://stake.com/?c=bo4ixMU7"
                   target="_blank"
@@ -110,8 +119,6 @@ export default async function HomePage() {
 
       <ArticleSection title="News" href="/news" articles={news} />
 
-      <AdSlot code="AD_HOME_TOP" className="mb-12" />
-
       {upcoming.length > 0 && (
         <section className="mb-12">
           <SectionHeader title="Upcoming matches" href="/matches" />
@@ -128,10 +135,49 @@ export default async function HomePage() {
 
       <AdSlot code="AD_HOME_MIDDLE" className="mb-12" />
 
-
       <ArticleSection title="Analysis" href="/analysis" articles={analysis} />
 
-      <AdSlot code="AD_HOME_SIDEBAR" />
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        {featured && tally && (
+          <section>
+            <SectionHeader title="Match prediction" />
+            <PredictionBox
+              homeTeamName={featured.homeTeam.name}
+              awayTeamName={featured.awayTeam.name}
+              tally={tally}
+              predictionWinner={featured.predictionWinner}
+              predictionConfidence={featured.predictionConfidence}
+              predictionScoreHome={featured.predictionScoreHome}
+              predictionScoreAway={featured.predictionScoreAway}
+              predictionReasoning={featured.predictionReasoning}
+              predictionKeyFactors={featured.predictionKeyFactors}
+              expertName={featured.expertName}
+              expertWinner={featured.expertWinner}
+              expertConfidence={featured.expertConfidence}
+            />
+          </section>
+        )}
+        {trending.length > 0 && (
+          <section>
+            <SectionHeader title="Most read" />
+            <ol className="card space-y-3 p-4">
+              {trending.map((a, i) => (
+                <li key={a.id}>
+                  <Link
+                    href={`/${a.type === "NEWS" ? "news" : "analysis"}/${a.slug}`}
+                    className="flex gap-3 text-sm hover:text-brand"
+                  >
+                    <span className="font-black text-muted">{i + 1}</span>
+                    <span className="line-clamp-2">{a.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </div>
+
+      <AdSlot code="AD_HOME_SIDEBAR" className="mt-10" />
     </div>
   );
 }

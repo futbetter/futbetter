@@ -7,7 +7,7 @@ import { MAIN_NAV, isNavActive } from "@/lib/nav";
 export function MainNav() {
   const pathname = usePathname();
   return (
-    <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+    <nav className="hidden items-center gap-4 md:flex lg:gap-6" aria-label="Main">
       {MAIN_NAV.map((item) => {
         const active = isNavActive(pathname, item);
         return (

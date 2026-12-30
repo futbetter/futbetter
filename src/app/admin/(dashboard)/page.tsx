@@ -41,12 +41,21 @@ export default async function AdminDashboardPage() {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-black">Dashboard</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/admin/matches/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-black hover:bg-brand-dark">
             <Plus size={16} /> New match
           </Link>
           <Link href="/admin/articles/new" className="flex items-center gap-1.5 rounded-lg border border-border-strong px-4 py-2 text-sm font-bold hover:bg-surface">
             <Plus size={16} /> New article
+          </Link>
+          <Link href="/admin/articles/new?type=ANALYSIS" className="flex items-center gap-1.5 rounded-lg border border-border-strong px-4 py-2 text-sm font-bold hover:bg-surface">
+            <Plus size={16} /> New analysis
+          </Link>
+          <Link href="/admin/ads/new" className="flex items-center gap-1.5 rounded-lg border border-border-strong px-4 py-2 text-sm font-bold hover:bg-surface">
+            <Plus size={16} /> New ad
+          </Link>
+          <Link href="/admin/partners/new" className="flex items-center gap-1.5 rounded-lg border border-border-strong px-4 py-2 text-sm font-bold hover:bg-surface">
+            <Plus size={16} /> New partner
           </Link>
         </div>
       </div>
@@ -77,6 +86,15 @@ export default async function AdminDashboardPage() {
           <Tile href="/admin/visitors" label="Visitors, last 7 days" value={week ?? "–"} />
           <Tile href="/admin/users" label="Registered fans" value={stats.members} note={`${stats.newMembers} new in 7 days`} />
           <Tile href="/admin/matches" label="Votes" value={stats.votes} />
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="mb-3 font-bold">Content</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Tile href="/admin/articles" label="Articles" value={stats.articles} />
+          <Tile href="/admin/matches" label="Matches" value={stats.matches} />
+          <Tile href="/admin/users" label="Correct predictions" value={stats.accuracy === null ? "–" : `${stats.accuracy}%`} note="All fans together" />
         </div>
       </section>
 

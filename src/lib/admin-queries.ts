@@ -16,7 +16,7 @@ const count = sql<number>`count(*)::int`;
 
 export async function getDashboardStats() {
   const weekAgo = new Date(Date.now() - 7 * 86_400_000);
-  const [[u], [newUsers], [v], [ads], [partners], [pending], [open], [latest]] = await Promise.all([
+  const [[u], [newUsers], [v], [ads], [partners], [pending], [open], [latest], [a], [m], [guesses]] = await Promise.all([
     db.select({ n: count }).from(users).where(eq(users.role, "USER")),
     db.select({ n: count }).from(users).where(and(eq(users.role, "USER"), gte(users.createdAt, weekAgo))),
     db.select({ n: count }).from(votes),
@@ -35,9 +35,20 @@ export async function getDashboardStats() {
       .where(and(eq(articles.status, "PUBLISHED"), isNotNull(articles.publishAt)))
       .orderBy(desc(articles.publishAt))
       .limit(1),
+    db.select({ n: count }).from(articles),
+    db.select({ n: count }).from(matches),
+    db
+      .select({
+        correct: sql<number>`coalesce(sum(${users.correctPredictions}),0)::int`,
+        total: sql<number>`coalesce(sum(${users.totalPredictions}),0)::int`,
+      })
+      .from(users),
   ]);
 
   return {
+    articles: a.n,
+    matches: m.n,
+    accuracy: guesses.total > 0 ? Math.round((guesses.correct / guesses.total) * 100) : null,
     members: u.n,
     newMembers: newUsers.n,
     votes: v.n,
