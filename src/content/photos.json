@@ -7,6 +7,14 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:San_Siro_Stadium_17.jpg"
   },
+  "afc-ajax": {
+    "src": "/photos/afc-ajax.jpg",
+    "what": "Johan Cruijff ArenA, 2019",
+    "artist": "Daniel from Glasgow, United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_ArenA_Tour_(47277770932).jpg"
+  },
   "arsenal": {
     "src": "/photos/arsenal.jpg",
     "what": "Emirates Stadium, 2006",
@@ -15,6 +23,46 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Emirates_Stadium_Interior_June_2006_1.jpg"
   },
+  "as-roma": {
+    "src": "/photos/as-roma.jpg",
+    "what": "Stadio Olimpico, 2024",
+    "artist": "Zakarie Faibis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_Lazio_Rome-Venezia_FC_30.jpg"
+  },
+  "atalanta": {
+    "src": "/photos/atalanta.jpg",
+    "what": "Gewiss Stadium, 2018",
+    "artist": "Vincenzo.togni",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Gewiss_Stadium_in_2018.jpg"
+  },
+  "atletico-madrid": {
+    "src": "/photos/atletico-madrid.jpg",
+    "what": "Metropolitano Stadium, 2017",
+    "artist": "Event",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wanda_Metropolitano_inside.jpg"
+  },
+  "barcelona": {
+    "src": "/photos/barcelona.jpg",
+    "what": "Camp Nou, 2014",
+    "artist": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2014._Camp_Nou._M%C3%A9s_que_un_club._Barcelona_B40.jpg"
+  },
+  "borussia-dortmund": {
+    "src": "/photos/borussia-dortmund.jpg",
+    "what": "Westfalenstadion",
+    "artist": "Sebastian “sebrem” B…",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_Florian_on_Westfalenstadion_-_panoramio.jpg"
+  },
   "bournemouth-afc": {
     "src": "/photos/bournemouth-afc.jpg",
     "what": "Bournemouth line up at home to West Ham",
@@ -22,6 +70,14 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Bournemouth_v_West_Ham_2023_line_up.jpeg"
+  },
+  "brentford": {
+    "src": "/photos/brentford.jpg",
+    "what": "Gtech Community Stadium, 2023",
+    "artist": "AndyScott",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brentford_Gtech_Community_Stadium.jpg"
   },
   "chelsea": {
     "src": "/photos/chelsea.jpg",
@@ -55,6 +111,14 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Craven_Cottage_stadium_view.jpg"
   },
+  "hull-city": {
+    "src": "/photos/hull-city.jpg",
+    "what": "KCOM Stadium, now the MKM Stadium, 2018",
+    "artist": "Kai Connell",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KCOM_Stadium.jpg"
+  },
   "inter-milan": {
     "src": "/photos/ac-milan.jpg",
     "what": "San Siro, 2025",
@@ -70,6 +134,22 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ipswich_Town_vs_Norwich_City,_Championship_Play-Off_Semi-Final_1st_Leg,_at_Portman_Road_Stadium_on_9th_May_2015_02.jpg"
+  },
+  "juventus": {
+    "src": "/photos/juventus.jpg",
+    "what": "Juventus Stadium, 2011",
+    "artist": "Roberto Gearfil Lombardi",
+    "license": "CC BY-SA 3.0 it",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/it/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Inside_Juventus_Stadium.jpg"
+  },
+  "lazio": {
+    "src": "/photos/as-roma.jpg",
+    "what": "Stadio Olimpico, 2024",
+    "artist": "Zakarie Faibis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_Lazio_Rome-Venezia_FC_30.jpg"
   },
   "leeds-united": {
     "src": "/photos/leeds-united.jpg",
@@ -102,6 +182,14 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Old_Trafford_Stadium_Tour_(51402008611).jpg"
+  },
+  "napoli": {
+    "src": "/photos/napoli.jpg",
+    "what": "Stadio San Paolo, now Stadio Diego Armando Maradona",
+    "artist": "Mister No",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Stadio_San_Paolo_(Napoli_vs_Club_Brugge)_-_panoramio_(4).jpg"
   },
   "newcastle-united": {
     "src": "/photos/newcastle-united.jpg",
