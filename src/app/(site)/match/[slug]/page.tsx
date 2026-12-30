@@ -7,6 +7,7 @@ import {
   getWatchProviders,
   getLiveMinutes,
   getRelatedArticlesForMatch,
+  getTeamNews,
 } from "@/lib/queries";
 import { getVoteTally } from "@/lib/actions/votes";
 import { TeamBadge } from "@/components/TeamBadge";
@@ -18,6 +19,10 @@ import { LiveRefresher } from "@/components/LiveRefresher";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoCredit } from "@/components/PhotoCredit";
+import { LeagueTable } from "@/components/LeagueTable";
+import { Lineups, MatchStats, Timeline } from "@/components/MatchDetails";
+import { matchStory, tableStory } from "@/lib/analysis";
+import { findRow, getLeague, getMatchDetails } from "@/lib/feed/details";
 import { groundPhoto } from "@/lib/photos";
 import { shareTags } from "@/lib/share";
 import { AdSlot } from "@/components/AdSlot";
@@ -63,18 +68,34 @@ export default async function MatchPage({
   const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
-  const [tally, watchProviders, relatedArticles, minutes] = await Promise.all([
+  const [tally, watchProviders, matchArticles, minutes, details, league, teamNews] = await Promise.all([
     getVoteTally(match.id),
     getWatchProviders(match.id),
     getRelatedArticlesForMatch(match.id),
     getLiveMinutes(),
+    getMatchDetails(match.id),
+    getLeague(match.competition?.slug),
+    getTeamNews([match.homeTeam.name, match.awayTeam.name], 6),
   ]);
+  const relatedArticles = [...matchArticles, ...teamNews.filter((a) => !matchArticles.some((b) => b.id === a.id))].slice(0, 4);
 
   const ground = groundPhoto(match.homeTeam.slug);
   const locked = isVotingLocked(match.votingLocked, match.kickoffAt);
   const finished = match.status === "FINISHED";
   const awaiting = isAwaitingResult(match);
   const live = match.status === "LIVE" && !awaiting;
+  const rows = [findRow(league, match.homeTeam.slug), findRow(league, match.awayTeam.slug)].flatMap((r) => r ?? []).sort((a, b) => a.pos - b.pos);
+  const homeRow = rows.find((r) => r.slug === match.homeTeam.slug);
+  const awayRow = rows.find((r) => r.slug === match.awayTeam.slug);
+  const story =
+    finished && details && match.homeScore !== null && match.awayScore !== null
+      ? matchStory(match.homeTeam.name, match.awayTeam.name, match.homeScore, match.awayScore, details)
+      : !finished && !live && homeRow && awayRow
+        ? tableStory(homeRow, awayRow)
+        : [];
+  const outcome = !finished || match.homeScore === null || match.awayScore === null ? null : match.homeScore > match.awayScore ? "HOME" : match.homeScore < match.awayScore ? "AWAY" : "DRAW";
+  const stats = (live || finished) && details?.stats.some((s) => s.home + s.away > 0) ? details.stats : null;
+  const incidents = details?.incidents.length ? details.incidents : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -145,6 +166,7 @@ export default async function MatchPage({
                   <MapPin size={12} /> {match.venue}
                 </p>
               )}
+              {details?.referee && <p className="mt-1 text-xs text-muted">Referee: {details.referee}</p>}
             </div>
             <div className="flex flex-col items-center gap-3 text-center">
               <TeamBadge name={match.awayTeam.name} logoUrl={match.awayTeam.logoUrl} color={match.awayTeam.primaryColor} size={80} />
@@ -171,7 +193,7 @@ export default async function MatchPage({
         </div>
       </div>
 
-      {match.events && match.events.length > 0 && (
+      {!incidents && match.events && match.events.length > 0 && (
         <section className="mt-6 card p-5">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted">
             {live && <span className="live-dot" />} Match Timeline
@@ -202,6 +224,37 @@ export default async function MatchPage({
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
+          {(story.length > 0 || (outcome && match.predictionWinner)) && (
+            <section>
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
+                <span className="section-bar" /> {finished ? "Match analysis" : "Before the match"}
+              </h2>
+              {story.length > 0 && <p className="leading-relaxed">{story.join(" ")}</p>}
+              {outcome && match.predictionWinner && (
+                <p className="mt-3 text-sm text-muted">
+                  Our prediction was {match.predictionWinner === "DRAW" ? "a draw" : `a ${match.predictionWinner === "HOME" ? match.homeTeam.name : match.awayTeam.name} win`}
+                  {match.predictionConfidence != null && ` (${match.predictionConfidence}%)`}. We got it{" "}
+                  <strong className={outcome === match.predictionWinner ? "text-brand" : "text-live"}>{outcome === match.predictionWinner ? "right" : "wrong"}</strong>.
+                </p>
+              )}
+            </section>
+          )}
+          {stats && (
+            <section>
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
+                <span className="section-bar" /> Statistics
+              </h2>
+              <MatchStats stats={stats} home={match.homeTeam.name} away={match.awayTeam.name} />
+            </section>
+          )}
+          {incidents && (
+            <section>
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
+                <span className="section-bar" /> {live && <span className="live-dot" />} Match timeline
+              </h2>
+              <Timeline incidents={incidents} halfTime={details!.halfTime} />
+            </section>
+          )}
           {ground && (
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -210,6 +263,27 @@ export default async function MatchPage({
                 <PhotoCredit photo={ground} />
               </figcaption>
             </figure>
+          )}
+          {details?.lineups && (
+            <section>
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
+                <span className="section-bar" /> {details.lineups.confirmed || finished ? "Line-ups" : "Expected line-ups"}
+              </h2>
+              <Lineups lineups={details.lineups} home={match.homeTeam.name} away={match.awayTeam.name} />
+            </section>
+          )}
+          {rows.length === 2 && (
+            <section>
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <h2 className="flex items-center gap-2 text-xl font-black">
+                  <span className="section-bar" /> In the table now
+                </h2>
+                <Link href={`/rankings?league=${match.competition!.slug}`} className="text-sm font-semibold text-brand hover:underline">
+                  Full table
+                </Link>
+              </div>
+              <LeagueTable rows={rows} />
+            </section>
           )}
           {match.preview && (
             <section>
@@ -223,7 +297,7 @@ export default async function MatchPage({
           {(match.homeForm || match.awayForm || match.h2hNotes) && (
             <section id="analysis">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-black">
-                <span className="section-bar" /> Form &amp; Head-to-Head
+                <span className="section-bar" /> {match.h2hNotes ? "Form and head-to-head" : "Form"}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {match.homeForm && (
@@ -308,13 +382,9 @@ export default async function MatchPage({
         </div>
 
         <div className="space-y-6">
-          <VoteWidget
-            matchId={match.id}
-            homeTeam={match.homeTeam}
-            awayTeam={match.awayTeam}
-            initialTally={tally}
-            locked={locked}
-          />
+          {(!locked || tally.total > 0) && (
+            <VoteWidget matchId={match.id} homeTeam={match.homeTeam} awayTeam={match.awayTeam} initialTally={tally} locked={locked} />
+          )}
           <PredictionBox
             homeTeamName={match.homeTeam.name}
             awayTeamName={match.awayTeam.name}

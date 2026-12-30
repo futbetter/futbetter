@@ -6,7 +6,7 @@ export const MAIN_NAV = [
   { href: "/transfers", label: "Transfers", also: [] },
   { href: "/analysis", label: "Analysis", also: [] },
   { href: "/results", label: "Results", also: [] },
-  { href: "/rankings", label: "Rankings", also: ["/profile"] },
+  { href: "/rankings", label: "Tables", also: ["/profile"] },
   { href: "/about", label: "About", also: [] },
 ];
 

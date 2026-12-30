@@ -1,4 +1,5 @@
 import { TrendingUp, Users } from "lucide-react";
+import { StakeBanner } from "./StakeBanner";
 import type { VoteTally } from "@/lib/actions/votes";
 
 interface PredictionBoxProps {
@@ -43,17 +44,19 @@ export function PredictionBox({
 }: PredictionBoxProps) {
   return (
     <div className="space-y-4">
-      <div className="card p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
-          <Users size={14} /> Community Prediction
+      {tally.total > 0 && (
+        <div className="card p-4">
+          <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted">
+            <Users size={14} /> Community Prediction
+          </div>
+          <div className="space-y-2 text-sm">
+            <PctRow label={homeTeamName} pct={tally.homePct} barColor="bg-brand" />
+            <PctRow label="Draw" pct={tally.drawPct} barColor="bg-accent-draw" />
+            <PctRow label={awayTeamName} pct={tally.awayPct} barColor="bg-accent-away" />
+          </div>
+          <p className="mt-2 text-[11px] text-muted">{tally.total.toLocaleString()} votes</p>
         </div>
-        <div className="space-y-2 text-sm">
-          <PctRow label={homeTeamName} pct={tally.homePct} barColor="bg-brand" />
-          <PctRow label="Draw" pct={tally.drawPct} barColor="bg-accent-draw" />
-          <PctRow label={awayTeamName} pct={tally.awayPct} barColor="bg-accent-away" />
-        </div>
-        <p className="mt-2 text-[11px] text-muted">{tally.total.toLocaleString()} votes</p>
-      </div>
+      )}
 
       {predictionWinner && (
         <div className="card relative overflow-hidden glow-gold border-gold/40">
@@ -106,30 +109,7 @@ export function PredictionBox({
         </div>
       )}
 
-      <a
-        href="https://stake.com/?c=bo4ixMU7"
-        target="_blank"
-        rel="noopener sponsored"
-        className="card card-hover group block border-[#00e701]/30 p-4 transition hover:border-[#00e701]"
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#00e701]">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-[#00e701] text-[11px] font-black text-black">
-              S
-            </span>
-            Advertisement
-          </div>
-          <span className="text-xs font-bold text-[#00e701] transition-transform group-hover:translate-x-0.5">
-            Bet Now ↗
-          </span>
-        </div>
-        <p className="mt-2 text-sm font-bold">
-          Bet on this match at Stake
-        </p>
-        <p className="text-xs text-muted">
-          18+. Please gamble responsibly.
-        </p>
-      </a>
+      <StakeBanner />
     </div>
   );
 }

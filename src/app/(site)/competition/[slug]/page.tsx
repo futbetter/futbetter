@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { getCompetitionBySlug, getMatchesForCompetition } from "@/lib/queries";
 import { MatchCard } from "@/components/MatchCard";
 import { TeamBadge } from "@/components/TeamBadge";
+import { LeagueTable } from "@/components/LeagueTable";
+import { TopScorers } from "@/components/TopScorers";
+import { getLeague } from "@/lib/feed/details";
 import { LiveRefresher } from "@/components/LiveRefresher";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
@@ -31,9 +34,9 @@ export default async function CompetitionPage({
   const competition = await getCompetitionBySlug(slug);
   if (!competition) notFound();
 
-  const matches = await getMatchesForCompetition(competition.id);
-  const upcoming = matches.filter((m) => m.status !== "FINISHED");
-  const finished = matches.filter((m) => m.status === "FINISHED");
+  const [matches, league] = await Promise.all([getMatchesForCompetition(competition.id), getLeague(slug)]);
+  const upcoming = matches.filter((m) => m.status !== "FINISHED").slice(0, 12);
+  const finished = matches.filter((m) => m.status === "FINISHED").reverse().slice(0, 12); // newest first
   const hasLive = matches.some((m) => m.status === "LIVE");
 
   return (
@@ -48,6 +51,21 @@ export default async function CompetitionPage({
       </div>
 
       {competition.description && <p className="mb-8 text-sm text-muted">{competition.description}</p>}
+
+      {league && (
+        <div className="mb-10 grid items-start gap-8 lg:grid-cols-3">
+          <div className="space-y-6 lg:col-span-2">
+            <h2 className="text-xl font-black">Table</h2>
+            {league.groups.map((g) => (
+              <div key={g.name}>
+                {g.name && <h3 className="mb-2 font-bold">{g.name}</h3>}
+                <LeagueTable rows={g.rows} />
+              </div>
+            ))}
+          </div>
+          <TopScorers scorers={league.scorers} />
+        </div>
+      )}
 
       <h2 className="mb-4 text-lg font-bold">Fixtures</h2>
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

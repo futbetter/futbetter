@@ -10,7 +10,7 @@ import {
   pages,
   feedMatches,
 } from "@/lib/db/schema";
-import { eq, desc, asc, and, gt, gte, lt, ne, sql, or, inArray, notInArray } from "drizzle-orm";
+import { eq, desc, asc, and, gt, gte, lt, ne, sql, or, inArray, notInArray, ilike } from "drizzle-orm";
 import { shouldCount } from "@/lib/counting";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
 import { MATCH_WINDOW_MS } from "@/lib/utils";
@@ -144,6 +144,18 @@ export async function getArticles(opts: {
     limit,
     offset,
     with: { author: true },
+  });
+}
+
+/** Articles about any of these teams, newest first. */
+export async function getTeamNews(names: string[], limit = 4) {
+  return db.query.articles.findMany({
+    where: and(
+      eq(articles.status, "PUBLISHED"),
+      or(...names.flatMap((n) => [sql`${articles.tags} @> ${JSON.stringify([n])}::jsonb`, ilike(articles.title, `%${n}%`)]))
+    ),
+    orderBy: [desc(articles.publishAt), desc(articles.createdAt)],
+    limit,
   });
 }
 

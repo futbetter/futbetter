@@ -82,7 +82,7 @@ export function LiveScore({
 
       <span
         className={`score-num rounded-lg px-2 py-0.5 transition ${
-          big ? "text-4xl" : "text-xl"
+          big ? "text-4xl whitespace-nowrap" : "text-xl"
         } ${flashing ? "goal-flash goal-pop" : ""}`}
       >
         {homeScore} – {awayScore}

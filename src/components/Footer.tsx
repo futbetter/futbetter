@@ -14,7 +14,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/analysis", label: "Analysis" },
       { href: "/matches", label: "Matches" },
       { href: "/results", label: "Results" },
-      { href: "/rankings", label: "Rankings" },
+      { href: "/rankings", label: "Tables" },
     ],
   },
   {

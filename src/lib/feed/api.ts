@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Incident, Lineup, MatchDetails, Stat } from "./details";
 
 const API = "https://sportscore.com/api/widget";
 
@@ -36,12 +37,41 @@ const incidentSchema = z.object({
   side: z.enum(["home", "away"]),
   player: z.string().nullish(),
   is_goal: z.boolean().nullish(),
+  is_card: z.boolean().nullish(),
+  is_sub: z.boolean().nullish(),
+  player_in: z.string().nullish(),
+  player_out: z.string().nullish(),
   home_score: score,
   away_score: score,
 });
 export type FeedIncident = z.infer<typeof incidentSchema>;
 
-const rowSchema = z.object({ team: z.string().min(1).max(120), team_slug: slug, team_logo: logo });
+const count = z.coerce.number().int().min(0).max(1000).catch(0);
+const rowSchema = z.object({
+  team: z.string().min(1).max(120),
+  team_slug: slug,
+  team_logo: logo,
+  pos: count,
+  p: count,
+  w: count,
+  d: count,
+  l: count,
+  gf: count,
+  ga: count,
+  pts: z.coerce.number().int().min(-100).max(1000).catch(0),
+  form: z.string().regex(/^[WDL]*$/).catch(""),
+  promo_name: z.string().max(80).nullish(),
+});
+const scorerSchema = z.object({
+  player: z.string().min(1).max(120),
+  team: z.string().max(120),
+  team_slug: slug,
+  goals: count,
+  assists: z.number().int().nullish(),
+  matches: z.number().int().nullish(),
+});
+const statSchema = z.object({ label: z.string().min(1).max(40), home: z.number(), away: z.number(), suffix: z.string().max(3).catch("") });
+const playerSchema = z.object({ name: z.string().min(1).max(120), number: z.number().int().nullish() });
 
 // The free service refuses callers who ask too fast, so requests start at least this far apart.
 const GAP_MS = 200;
@@ -76,10 +106,19 @@ function withId(m: z.infer<typeof matchSchema>): FeedMatch | null {
   return /^[a-z0-9]{6,40}$/.test(externalId) ? { ...m, externalId } : null;
 }
 
-export async function fetchLeagueTeams(league: string) {
+export async function fetchTables(league: string) {
   const data = await get("standings", { slug: league });
-  const tables = Array.isArray(data.tables) ? (data.tables as { rows?: unknown }[]) : [];
-  return tables.flatMap((t) => keepValid(rowSchema, t.rows));
+  const tables = Array.isArray(data.tables) ? (data.tables as { group?: unknown; rows?: unknown }[]) : [];
+  return tables.map((t) => ({ name: typeof t.group === "string" ? t.group.slice(0, 60) : "", rows: keepValid(rowSchema, t.rows) }));
+}
+
+export async function fetchLeagueTeams(league: string) {
+  return (await fetchTables(league)).flatMap((t) => t.rows);
+}
+
+export async function fetchScorers(league: string) {
+  const data = await get("topscorers", { slug: league, limit: "10" });
+  return keepValid(scorerSchema, data.scorers);
 }
 
 export async function fetchTeamMatches(team: string, limit = 16) {
@@ -96,5 +135,38 @@ export async function fetchMatch(externalId: string) {
     match: parsed.data,
     venue: typeof raw?.venue === "string" && raw.venue ? raw.venue.slice(0, 120) : null,
     incidents: keepValid(incidentSchema, raw?.incidents),
+    details: detailsOf(raw ?? {}),
+  };
+}
+
+const text = (v: unknown, max = 80) => (typeof v === "string" && v ? v.slice(0, max) : null);
+
+function kindOf(i: FeedIncident): Incident["kind"] | null {
+  if (i.is_sub) return "sub";
+  if (/red/i.test(i.type)) return "red"; // also a second yellow
+  if (/yellow/i.test(i.type)) return "yellow";
+  if (!i.is_goal) return null;
+  return /own/i.test(i.type) ? "own goal" : /penalty/i.test(i.type) ? "penalty" : "goal";
+}
+
+function detailsOf(raw: Record<string, unknown>): MatchDetails {
+  const halfTime = [score.safeParse(raw.home_ht_score).data ?? null, score.safeParse(raw.away_ht_score).data ?? null];
+  const l = raw.lineups as Record<string, unknown> | null | undefined;
+  const lineup = (side: "home" | "away"): Lineup => {
+    const list = (key: string) => keepValid(playerSchema, l?.[`${side}_${key}`]).map((p) => ({ name: p.name, number: p.number ?? null }));
+    return { formation: text(l?.[`${side}_formation`], 20), xi: list("xi"), subs: list("subs") };
+  };
+  const home = lineup("home");
+  const away = lineup("away");
+  return {
+    referee: text(raw.referee),
+    round: text(raw.round),
+    halfTime: halfTime[0] !== null && halfTime[1] !== null ? [halfTime[0], halfTime[1]] : null,
+    incidents: keepValid(incidentSchema, raw.incidents).flatMap((i) => {
+      const kind = kindOf(i);
+      return kind ? [{ minute: i.time, kind, side: i.side, player: text(i.player), playerIn: text(i.player_in), playerOut: text(i.player_out) }] : [];
+    }),
+    stats: keepValid(statSchema, raw.stats) as Stat[],
+    lineups: home.xi.length === 11 && away.xi.length === 11 ? { confirmed: l?.confirmed === true, home, away } : null,
   };
 }

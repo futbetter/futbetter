@@ -1,8 +1,10 @@
-import { and, asc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { articles, competitions, feedMatches, matches } from "@/lib/db/schema";
 import { matchCover } from "@/lib/photos";
+import { matchStory, tableStory } from "@/lib/analysis";
 import { BIG_CLUBS, LEAGUES } from "./config";
+import { findRow, getLeague, getManyDetails, type LeagueData, type MatchDetails } from "./details";
 
 const HOUR = 3_600_000;
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -38,7 +40,37 @@ function story(m: Match) {
   };
 }
 
-function report(m: Match) {
+/** The main numbers as a list, for articles. */
+function numbers(m: Match, d: MatchDetails) {
+  const shown = ["Ball Possession", "Shots on Target", "Shots off Target", "Corners", "Yellow Cards"];
+  const list = d.stats.filter((s) => shown.includes(s.label) && s.home + s.away > 0);
+  return list.map((s) => `- **${s.label}:** ${m.homeTeam.name} ${s.home}${s.suffix}, ${m.awayTeam.name} ${s.away}${s.suffix}`);
+}
+
+/** Form, table and forecast of a coming match. */
+function matchPreview(m: Match, league: LeagueData) {
+  const h = findRow(league, m.homeTeam.slug);
+  const a = findRow(league, m.awayTeam.slug);
+  if (!h?.p || !a?.p || !m.predictionReasoning) return null;
+  const form = (r: typeof h) => `- **${r.name}:** ${[...r.form].join(" ")}`;
+  const names = `${m.homeTeam.name} v ${m.awayTeam.name}`;
+  return {
+    title: `${names}: form, table and our prediction`,
+    subtitle: `${m.competition?.name ?? "Football"}, ${longDay(m.kickoffAt)}, ${time(m.kickoffAt)} GMT${m.venue ? `, ${m.venue}` : ""}.`,
+    body: [
+      tableStory(h, a).join(" "),
+      h.form && a.form ? `## Last five league games\n\n${form(h)}\n${form(a)}\n\nW is a win, D a draw and L a defeat.` : "",
+      `## Our prediction\n\n${m.predictionReasoning}`,
+      m.predictionKeyFactors?.length ? m.predictionKeyFactors.map((f) => `- ${f}`).join("\n") : "",
+      `[Vote for who will win and follow the match](/match/${m.slug})`,
+      "*Written automatically from match data. Source: [SportScore](https://sportscore.com/)*",
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+  };
+}
+
+function report(m: Match, d: MatchDetails | undefined) {
   const h = m.homeScore!;
   const a = m.awayScore!;
   const [winner, loser] = h > a ? [m.homeTeam.name, m.awayTeam.name] : [m.awayTeam.name, m.homeTeam.name];
@@ -54,6 +86,7 @@ function report(m: Match) {
     body: [
       `Full time: **${score(m)}**.`,
       s.complete && s.goals.length ? `## Goals\n\n${s.goals.join("\n")}` : h + a === 0 ? "There were no goals." : "",
+      d?.stats.length ? `## How the match went\n\n${matchStory(m.homeTeam.name, m.awayTeam.name, h, a, d).join(" ")}\n\n${numbers(m, d).join("\n")}` : "",
       s.reds.length ? `## Red cards\n\n${s.reds.join("\n")}` : "",
       m.predictionWinner
         ? `## Our prediction\n\nWe ${right ? "got this one right" : "got this one wrong"}: our pick was ${m.predictionWinner === "DRAW" ? "a draw" : m.predictionWinner === "HOME" ? m.homeTeam.name : m.awayTeam.name}${m.predictionConfidence ? ` (${m.predictionConfidence}%)` : ""}.`
@@ -84,12 +117,15 @@ function preview(name: string, date: Date, list: Match[]) {
   };
 }
 
+const LATE_NUMBERS = sql`(${articles.slug} like 'report-%' and ${articles.updatedAt} <= ${articles.createdAt} and ${articles.contentMarkdown} not like '%## How the match went%' and excluded.content_markdown like '%## How the match went%')`;
+
 /**
  * Match reports of big clubs and a "today" article for the main leagues,
  * written from the feed. Each is published once, so changes made in the admin stay.
  */
 export async function writeNews(now = new Date()) {
-  const list = await load(new Date(now.getTime() - 30 * HOUR), new Date(now.getTime() + 24 * HOUR));
+  const list = await load(new Date(now.getTime() - 30 * HOUR), new Date(now.getTime() + 36 * HOUR));
+  const details = await getManyDetails(list.map((m) => m.id));
   type New = typeof articles.$inferInsert;
   const fresh: New[] = [];
   const base = { type: "NEWS" as const, status: "PUBLISHED" as const };
@@ -100,7 +136,7 @@ export async function writeNews(now = new Date()) {
     const ended = new Date(m.kickoffAt.getTime() + 2 * HOUR);
     // Goals can arrive a little after the final score. After three hours we publish without them.
     if (!s.complete && now.getTime() - ended.getTime() < HOUR) continue;
-    const r = report(m);
+    const r = report(m, details.get(m.id));
     fresh.push({
       ...base,
       slug: `report-${m.slug}`,
@@ -112,13 +148,34 @@ export async function writeNews(now = new Date()) {
       tags: [m.homeTeam.name, m.awayTeam.name, "Match report"],
       publishAt: ended < now ? ended : now,
       relatedMatchId: m.id,
-      coverImage: matchCover(m.homeTeam.slug),
+      coverImage: matchCover(m.homeTeam.slug, m.awayTeam.slug),
     });
   }
 
   for (const league of LEAGUES.slice(0, 6)) {
+    const next = list.filter((m) => m.competition?.slug === league.local && m.status === "SCHEDULED" && m.kickoffAt > now && isBig(m));
+    const table = next.length ? await getLeague(league.local) : null;
+    for (const m of table ? next : []) {
+      const p = matchPreview(m, table!);
+      if (!p) continue;
+      fresh.push({
+        ...base,
+        type: "ANALYSIS",
+        slug: `preview-${m.slug}`,
+        title: p.title,
+        subtitle: p.subtitle,
+        seoDescription: p.subtitle,
+        contentMarkdown: p.body,
+        category: league.name,
+        tags: [m.homeTeam.name, m.awayTeam.name, "Predictions"],
+        publishAt: now,
+        relatedMatchId: m.id,
+        coverImage: matchCover(m.homeTeam.slug, m.awayTeam.slug),
+      });
+    }
     const today = list.filter((m) => m.competition?.slug === league.local && m.status === "SCHEDULED" && day(m.kickoffAt) === day(now) && m.kickoffAt > now);
     if (!today.length) continue;
+    const star = today.find(isBig) ?? today[0];
     const p = preview(league.name, now, today);
     fresh.push({
       ...base,
@@ -130,8 +187,8 @@ export async function writeNews(now = new Date()) {
       category: league.name,
       tags: [league.name, "Predictions"],
       publishAt: now,
-      relatedMatchId: (today.find(isBig) ?? today[0]).id,
-      coverImage: matchCover((today.find(isBig) ?? today[0]).homeTeam.slug),
+      relatedMatchId: star.id,
+      coverImage: matchCover(star.homeTeam.slug, star.awayTeam.slug),
       relatedCompetitionId: (await db.select({ id: competitions.id }).from(competitions).where(eq(competitions.slug, league.local)))[0]?.id,
     });
   }
@@ -139,8 +196,9 @@ export async function writeNews(now = new Date()) {
   if (!fresh.length) return 0;
   const added = await db.insert(articles).values(fresh).onConflictDoUpdate({
     target: articles.slug,
-    set: { coverImage: sql`excluded.cover_image` }, // only fills in a missing photo, the text stays as it is
-    setWhere: isNull(articles.coverImage),
+    // Fills in a missing photo, and adds the numbers to a report that came out before them. Edited articles stay as they are.
+    set: { coverImage: sql`coalesce(${articles.coverImage}, excluded.cover_image)`, contentMarkdown: sql`case when ${LATE_NUMBERS} then excluded.content_markdown else ${articles.contentMarkdown} end` },
+    setWhere: or(and(isNull(articles.coverImage), sql`excluded.cover_image is not null`), LATE_NUMBERS),
   }).returning({ id: articles.id });
   return added.length;
 }

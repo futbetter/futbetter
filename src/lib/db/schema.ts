@@ -535,3 +535,10 @@ export const feedState = pgTable("feed_state", {
   key: text("key").primaryKey(),
   ranAt: timestamp("ran_at", { withTimezone: true }).notNull(),
 });
+
+/** Match statistics, line-ups and league tables, as shown on the site. Keys: match:<id>, league:<slug>. */
+export const feedDetails = pgTable("feed_details", {
+  key: text("key").primaryKey(),
+  data: jsonb("data").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Globe } from "lucide-react";
-import { getTeamBySlug, getMatchesForTeam, getArticles } from "@/lib/queries";
+import { getTeamBySlug, getMatchesForTeam, getTeamNews } from "@/lib/queries";
 import { TeamBadge } from "@/components/TeamBadge";
 import { MatchCard } from "@/components/MatchCard";
 import { ArticleCard } from "@/components/ArticleCard";
+import { LeagueTable } from "@/components/LeagueTable";
+import { PhotoCredit } from "@/components/PhotoCredit";
+import { findRow, getLeague } from "@/lib/feed/details";
+import { groundPhoto } from "@/lib/photos";
 import { LiveRefresher } from "@/components/LiveRefresher";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
@@ -34,11 +38,14 @@ export default async function TeamPage({
   const team = await getTeamBySlug(slug);
   if (!team) notFound();
 
-  const matches = await getMatchesForTeam(team.id);
-  const upcoming = matches.filter((m) => m.status !== "FINISHED").slice(0, 6);
+  const [matches, relatedNews, league] = await Promise.all([getMatchesForTeam(team.id), getTeamNews([team.name], 6), getLeague(team.competition?.slug)]);
+  const ground = groundPhoto(team.slug);
+  const row = findRow(league, team.slug);
+  const all = league?.groups.find((g) => g.rows.some((r) => r.slug === team.slug))?.rows ?? [];
+  // Two places above and two below, always five rows.
+  const start = row ? Math.max(0, Math.min(all.indexOf(row) - 2, all.length - 5)) : 0;
+  const upcoming = matches.filter((m) => m.status === "SCHEDULED" || m.status === "LIVE").reverse().slice(0, 6);
   const results = matches.filter((m) => m.status === "FINISHED").slice(0, 6);
-  const news = await getArticles({ limit: 4 });
-  const relatedNews = news.filter((a) => a.relatedTeamId === team.id);
   const hasLive = matches.some((m) => m.status === "LIVE");
 
   return (
@@ -66,6 +73,31 @@ export default async function TeamPage({
 
       {team.description && <p className="mb-8 text-sm leading-relaxed text-muted">{team.description}</p>}
 
+      {(row || ground) && (
+        <section className="mb-10 grid items-start gap-6 lg:grid-cols-2">
+          {row && (
+            <div>
+              <div className="mb-4 flex items-center justify-between gap-4">
+                <h2 className="text-lg font-bold">{team.competition!.name} table</h2>
+                <Link href={`/rankings?league=${team.competition!.slug}`} className="text-sm font-semibold text-brand hover:underline">
+                  Full table
+                </Link>
+              </div>
+              <LeagueTable rows={all.slice(start, start + 5)} highlight={[team.slug]} />
+            </div>
+          )}
+          {ground && (
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ground.src} alt={ground.what} className="aspect-video w-full rounded-xl object-cover" />
+              <figcaption className="mt-2">
+                <PhotoCredit photo={ground} />
+              </figcaption>
+            </figure>
+          )}
+        </section>
+      )}
+
       {upcoming.length > 0 && (
         <section className="mb-10">
           <h2 className="mb-4 text-lg font-bold">Upcoming Fixtures</h2>
@@ -91,7 +123,7 @@ export default async function TeamPage({
       {relatedNews.length > 0 && (
         <section>
           <h2 className="mb-4 text-lg font-bold">Related News</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedNews.map((a) => (
               <ArticleCard key={a.id} article={{ ...a, publishAt: a.publishAt?.toString() }} />
             ))}

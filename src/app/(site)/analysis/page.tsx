@@ -5,7 +5,7 @@ import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title: "Match Analysis",
-  description: "In-depth tactical previews, head-to-head stats and FutBetter predictions for the biggest matches.",
+  description: "Form, league position and FutBetter predictions for the biggest football matches.",
 };
 
 export default async function AnalysisPage() {
@@ -15,7 +15,7 @@ export default async function AnalysisPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="mb-2 text-3xl font-black">Analysis</h1>
       <p className="mb-6 text-sm text-muted">
-        Tactical previews, form guides, key players and FutBetter&apos;s predicted outcome for every big match.
+        Form, league position and our prediction for the big matches.
       </p>
 
       <AdSlot code="AD_ARTICLE_TOP" className="mb-6" />

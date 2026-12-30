@@ -3,7 +3,8 @@ import { db } from "@/lib/db";
 import { competitions, feedLinks, feedMatches, feedState, matchEvents, matches, teams } from "@/lib/db/schema";
 import { finishMatch } from "@/lib/results";
 import { toSlug } from "@/lib/utils";
-import { fetchLeagueTeams, fetchMatch, fetchTeamMatches, type FeedIncident, type FeedMatch } from "./api";
+import { fetchLeagueTeams, fetchMatch, fetchTeamMatches, type FeedIncident, type FeedMatch, fetchScorers, fetchTables } from "./api";
+import { saveDetails, saveLeague } from "./details";
 import { COMPETITIONS, LEAGUES, TEAM_OVERRIDES } from "./config";
 import { updateStakeBanner } from "@/lib/stake";
 import { writeNews } from "./news";
@@ -337,7 +338,18 @@ export async function syncLive() {
     .where(
       or(
         and(inArray(matches.status, ["SCHEDULED", "LIVE"]), gte(matches.kickoffAt, at(-5 * HOUR)), lte(matches.kickoffAt, at(2 * MINUTE))),
-        and(isNull(feedMatches.detailsAt), gte(matches.kickoffAt, at(-3 * DAY)), lte(matches.kickoffAt, at(2 * DAY)))
+        and(
+          sql`not exists (select 1 from feed_details where key = 'match:' || ${feedMatches.matchId})`,
+          gte(matches.kickoffAt, at(-8 * DAY)),
+          lte(matches.kickoffAt, at(2 * DAY))
+        ),
+        // Line-ups come out about an hour before kick-off.
+        and(
+          eq(matches.status, "SCHEDULED"),
+          gte(matches.kickoffAt, at(0)),
+          lte(matches.kickoffAt, at(75 * MINUTE)),
+          lte(feedMatches.detailsAt, at(-10 * MINUTE))
+        )
       )
     )
     .orderBy(asc(sql`${matches.status} = 'FINISHED'`), asc(sql`abs(extract(epoch from ${matches.kickoffAt} - now()))`))
@@ -346,6 +358,7 @@ export async function syncLive() {
   await eachLimited(due, 5, async ({ externalId, matchId, venue }) => {
     try {
       const d = await fetchMatch(externalId);
+      await saveDetails(matchId, d.details);
       await saveEvents(matchId, externalId, d.incidents);
       await applyState(matchId, d.match);
       if (!venue && d.venue) await db.update(matches).set({ venue: d.venue }).where(eq(matches.id, matchId));
@@ -360,6 +373,36 @@ export async function syncLive() {
   return due.length;
 }
 
+/** League tables and top scorers, as shown on the site. */
+export async function syncTables() {
+  const name = (slug: string, fallback: string) => TEAM_OVERRIDES[slug]?.name ?? fallback;
+  const local = (slug: string) => TEAM_OVERRIDES[slug]?.local ?? slug;
+  await eachLimited([...LEAGUES], 2, async (league) => {
+    try {
+      const tables = await fetchTables(league.slug);
+      const scorers = await fetchScorers(league.slug).catch(() => []);
+      if (!tables.some((t) => t.rows.length)) return;
+      await saveLeague(league.local, {
+        groups: tables.map((t) => ({
+          name: t.name,
+          rows: t.rows.map((r) => ({
+            pos: r.pos, slug: local(r.team_slug), name: name(r.team_slug, r.team),
+            logo: localTeamLogos.has(r.team_slug) ? `/teams/${r.team_slug}.webp` : r.team_logo,
+            p: r.p, w: r.w, d: r.d, l: r.l, gf: r.gf, ga: r.ga, pts: r.pts, form: r.form,
+            zone: r.promo_name?.replace(/ league stage$/i, "") || null,
+          })),
+        })),
+        scorers: scorers.map((s) => ({
+          name: s.player, team: name(s.team_slug, s.team), teamSlug: local(s.team_slug),
+          goals: s.goals, assists: s.assists ?? null, matches: s.matches ?? null,
+        })),
+      });
+    } catch (e) {
+      console.error("[feed]", league.slug, e);
+    }
+  });
+}
+
 /**
  * Called after a page is sent to a visitor. Live scores refresh at most once a
  * minute, and leagues are reloaded every three hours. The first visit ever adds
@@ -370,6 +413,7 @@ export async function refreshFeed() {
     const start = Date.now();
     if (!(await isSetUp())) await createTables();
     if (await claim("live", MINUTE)) await syncLive();
+    if (await claim("tables", HOUR)) await syncTables();
     if (!(await nextLeague()) && (await claim("news", 5 * MINUTE))) await writeNews(); // only once every league is loaded
     if (!(await claim("league", 3 * MINUTE))) return; // one visitor's request does the loading
     do {

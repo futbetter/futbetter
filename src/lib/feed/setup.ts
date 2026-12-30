@@ -1,11 +1,11 @@
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { articles, feedMatches, feedState, matches, teams } from "@/lib/db/schema";
+import { articles, feedDetails, feedMatches, matches, teams } from "@/lib/db/schema";
 import { PREPARED_NEWS } from "@/content/news";
 import { PREDICTIONS } from "@/content/predictions";
 import { toSlug } from "@/lib/utils";
 
-/** Same tables as drizzle/0002 and 0003, safe to run more than once. Only adds; never changes existing tables. */
+/** Same tables as drizzle/0002 to 0004, safe to run more than once. Only adds; never changes existing tables. */
 const TABLES = [
   `create table if not exists page_visits (
     id text primary key default gen_random_uuid() not null,
@@ -24,6 +24,7 @@ const TABLES = [
     match_id text not null constraint feed_matches_match_id_unique unique references matches(id) on delete cascade,
     minute text, details_at timestamptz)`,
   `create table if not exists feed_state (key text primary key not null, ran_at timestamptz not null)`,
+  `create table if not exists feed_details (key text primary key not null, data jsonb not null, updated_at timestamptz default now() not null)`,
 ];
 
 export async function createTables() {
@@ -32,7 +33,7 @@ export async function createTables() {
 
 export async function isSetUp() {
   try {
-    await db.select().from(feedState).limit(1);
+    await db.select({ key: feedDetails.key }).from(feedDetails).limit(1); // the newest table
     return true;
   } catch {
     return false;
