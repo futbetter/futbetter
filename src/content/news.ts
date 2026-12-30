@@ -22,6 +22,68 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "jude-bellingham-real-madrid-new-contract-2032",
+    title: "Bellingham has signed a new Real Madrid deal, AS reports",
+    subtitle: "The Spanish newspaper says it runs until 2032. The club has not announced it yet.",
+    category: "La Liga",
+    publishAt: "2026-12-30T15:31:00Z",
+    cover: "/players/bellingham.jpg",
+    tags: ["Real Madrid", "La Liga"],
+    body: `Jude Bellingham has signed a new contract with Real Madrid, the Spanish newspaper AS reports. It says the deal keeps the England midfielder at the club until 2032. His present contract ends in 2029.
+
+Real Madrid did not want to comment. AS expects the official news in the first days of January.
+
+## What we know about the deal
+
+According to AS, the two sides agreed about a month and a half ago. The new contract would make Bellingham one of the best paid players in the squad, with a large release clause. The report gives no exact salary.
+
+Bellingham came to Madrid from Borussia Dortmund in June 2023.${source(["Irish Examiner", "https://www.irishexaminer.com/sport/soccer/arid-41955637.html"], ["Goal", "https://www.goal.com/en/news/bellingham-renews-real-madrid-contract-as-date-set-for-official-announcement/blt05c8380d12bab582"])}`,
+  },
+  {
+    slug: "kenan-yildiz-psg-juventus-january",
+    title: "PSG want Yildiz, but the money is a problem",
+    subtitle: "Reports in Italy say the Juventus forward wants a higher salary than Paris have offered.",
+    category: "Rumours",
+    publishAt: "2026-12-30T15:30:00Z",
+    cover: "/players/juventus-psg.jpg",
+    tags: ["Rumours", "Juventus", "Paris Saint-Germain"],
+    body: `Paris Saint-Germain want Juventus forward Kenan Yildiz in January, several Italian newspapers report. The 21-year-old is not sure about the move. Neither club has confirmed anything.
+
+## The salary
+
+Corriere dello Sport says PSG offered him about 6 million euros a season. He earns around 6.5 million in Turin, the newspaper writes, and would want about 10 million in Paris.
+
+## The price
+
+The reports do not agree here. La Gazzetta dello Sport expects a PSG offer of more than 100 million euros. Sky Sport Italia says Juventus want about 120 million. According to Corriere dello Sport, there was no official offer by Tuesday night.
+
+## Why now
+
+PSG lost Khvicha Kvaratskhelia and Desire Doue to knee injuries. Yildiz has had a hard season too: he broke a bone in his foot and has played only two Serie A matches. He signed a new Juventus contract until 2030 in February.${source(["Goal", "https://www.goal.com/en/news/corriere-dello-sport-yildiz-has-doubts-as-psg-offer-6-million-a-season-but-he-wants-10-million/blt73a85dcce66e3931"], ["Get Italian Football News", "https://sports.yahoo.com/soccer/articles/juventus-kenan-yildiz-wants-bigger-072200776.html"], ["Turkiye Today", "https://www.turkiyetoday.com/sports/psg-prepares-100m-plus-offer-for-juventus-star-kenan-yildiz-report-3235513"])}`,
+  },
+  {
+    slug: "chelsea-fantasy-premier-league-ban-morgan-rogers",
+    title: "Chelsea tell players to quit Fantasy Premier League",
+    subtitle: "Morgan Rogers picked a teammate as his captain, and fans guessed the line-up.",
+    category: "Premier League",
+    publishAt: "2026-12-30T15:29:00Z",
+    cover: "/players/rogers.jpg",
+    tags: ["Chelsea", "Premier League"],
+    body: `Chelsea have told their players and staff to delete their Fantasy Premier League accounts, according to reports in England.
+
+## What happened
+
+Joao Pedro had not started a league match since October because of an injury. Before the game at Coventry City, his teammate Morgan Rogers put him in his fantasy team and made him captain. Fans saw it and guessed that Pedro would start.
+
+They were right. Pedro scored three goals and Chelsea won 3-1 on Sunday.
+
+## What Alonso said
+
+Coach Xabi Alonso said after the match that he had not known about it, but that the club had talked about this subject before. Staff had already been warned about leaks in the autumn.
+
+Chelsea are not the first. SPORTbible writes that Arsenal set similar rules in November, after Christos Tzolis made himself captain before a match at Liverpool.${source(["Football London", "https://www.aol.co.uk/articles/chelsea-team-news-leak-forces-193120000.html"], ["Goal", "https://www.goal.com/en/news/chelsea-ban-fpl-accounts-after-joao-pedro-leak/blt7238b5cecda2950d"], ["SPORTbible", "https://www.sportbible.com/football/premier-league/chelsea-morgan-rogers-leak-fpl-ban-premier-league-clubs-979980-20261230"])}`,
+  },
+  {
     slug: "amad-diallo-psg-manchester-united-january",
     title: "PSG want Amad Diallo, and Man United may listen",
     subtitle: "Injuries have left Paris short of wingers. The reports do not agree on how ready United are to sell.",
