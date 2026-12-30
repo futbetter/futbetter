@@ -396,7 +396,7 @@ async function nextLeague() {
 
 /** Once for every new set of articles and predictions in the code. */
 async function publishNewContent() {
-  if (await claim("banner:stake-1", 3650 * DAY)) await updateStakeBanner();
+  if (await claim("banner:stake-2", 3650 * DAY)) await updateStakeBanner();
   if (!(await db.select().from(feedState).where(eq(feedState.key, "english-premier-league"))).length) return;
   const key = `content:${PREPARED_NEWS[0].slug}:${PREPARED_NEWS.length}:${PREDICTIONS.length}`;
   if (!(await claim(key, 3650 * DAY))) return;

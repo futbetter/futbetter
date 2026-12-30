@@ -14,15 +14,16 @@ import { LiveRefresher } from "@/components/LiveRefresher";
 import { Headlines } from "@/components/Headlines";
 import { AdSlot } from "@/components/AdSlot";
 import { isKickedOff, isVotingLocked } from "@/lib/utils";
-import { YOUTUBE_URL } from "@/lib/nav";
+import { DEALS, RUMOURS, YOUTUBE_URL } from "@/lib/nav";
 
 export default async function HomePage() {
   const featured = await getFeaturedMatch();
-  const [upcoming, results, analysis, news, trending, tally] = await Promise.all([
+  const [upcoming, results, analysis, news, transfers, trending, tally] = await Promise.all([
     getUpcomingMatches(6, featured?.id),
     getRecentResults(3),
     getArticles({ type: "ANALYSIS", limit: 3 }),
-    getArticles({ type: "NEWS", limit: 3 }),
+    getArticles({ type: "NEWS", notCategory: [DEALS, RUMOURS], limit: 3 }),
+    getArticles({ category: [DEALS, RUMOURS], limit: 3 }),
     getTrendingArticles(5),
     featured ? getVoteTally(featured.id) : null,
   ]);
@@ -118,9 +119,9 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Headlines limit={5} className="mb-12" />
-
       <ArticleSection title="News" href="/news" articles={news} />
+
+      <ArticleSection title="Transfers and rumours" href="/transfers" articles={transfers} />
 
       {upcoming.length > 0 && (
         <section className="mb-12">
@@ -181,6 +182,8 @@ export default async function HomePage() {
       </div>
 
       <AdSlot code="AD_HOME_SIDEBAR" className="mt-10" />
+
+      <Headlines limit={5} className="mt-12" />
     </div>
   );
 }

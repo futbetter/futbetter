@@ -10,7 +10,7 @@ import {
   pages,
   feedMatches,
 } from "@/lib/db/schema";
-import { eq, desc, asc, and, gt, gte, lt, ne, sql, or } from "drizzle-orm";
+import { eq, desc, asc, and, gt, gte, lt, ne, sql, or, inArray, notInArray } from "drizzle-orm";
 import { shouldCount } from "@/lib/counting";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
 import { MATCH_WINDOW_MS } from "@/lib/utils";
@@ -125,15 +125,17 @@ export async function getRelatedArticlesForMatch(matchId: string, limit = 3) {
 
 export async function getArticles(opts: {
   type?: "NEWS" | "ANALYSIS";
-  category?: string;
+  category?: string | string[];
+  notCategory?: string[];
   limit?: number;
   offset?: number;
   onlyPublished?: boolean;
 }) {
-  const { type, category, limit = 12, offset = 0, onlyPublished = true } = opts;
+  const { type, category, notCategory, limit = 12, offset = 0, onlyPublished = true } = opts;
   const conditions = [];
   if (type) conditions.push(eq(articles.type, type));
-  if (category) conditions.push(eq(articles.category, category));
+  if (category) conditions.push(inArray(articles.category, [category].flat()));
+  if (notCategory) conditions.push(notInArray(articles.category, notCategory));
   if (onlyPublished) conditions.push(eq(articles.status, "PUBLISHED"));
 
   return db.query.articles.findMany({

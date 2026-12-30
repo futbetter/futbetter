@@ -418,3 +418,63 @@ body {
   border-color: var(--brand);
   transform: translateY(-1px);
 }
+
+/* The Stake banner: sized by the slot it is in, not by the screen. */
+.stake-ad { container-type: inline-size; }
+.stake-ad-in {
+  position: relative;
+  overflow: hidden;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    radial-gradient(38% 95% at 82% 50%, rgb(20 117 225 / 0.6), transparent),
+    repeating-linear-gradient(112deg, transparent 0 46px, rgb(255 255 255 / 0.025) 46px 92px),
+    linear-gradient(105deg, #0f212e 30%, #14344d 100%);
+}
+.stake-ad-ball {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  width: 270px;
+  height: auto;
+  max-width: none;
+  margin-top: -135px;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5));
+  transform: rotate(-8deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+a:hover .stake-ad-ball { transform: rotate(14deg) scale(1.04); }
+.stake-ad-text { position: relative; display: grid; justify-items: start; padding: 24px 28px; max-width: 66%; }
+.stake-ad-name { font-size: 24px; line-height: 1; font-weight: 900; font-style: italic; letter-spacing: -1px; }
+.stake-ad-title { margin-top: 12px; font-size: 36px; line-height: 1.05; font-weight: 900; letter-spacing: -1px; }
+.stake-ad-title em { font-style: normal; white-space: nowrap; color: #00e701; }
+.stake-ad-sub { margin-top: 8px; font-size: 15px; color: #d5dceb; }
+.stake-ad-btn {
+  grid-area: 1 / 2 / span 4;
+  align-self: center;
+  margin-left: 44px;
+  padding: 15px 34px;
+  border-radius: 6px;
+  background: #00e701;
+  color: #05080a;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 34px rgb(0 231 1 / 0.35);
+  transition: filter 0.2s;
+}
+a:hover .stake-ad-btn { filter: brightness(1.12); }
+.stake-ad-note { margin-top: 14px; font-size: 12px; color: #b1bad3; }
+@container (max-width: 760px) {
+  .stake-ad-text { max-width: none; width: 100%; padding: 20px; }
+  .stake-ad-title { font-size: 30px; max-width: 62%; }
+  .stake-ad-title em { display: block; }
+  .stake-ad-sub { max-width: 60%; font-size: 14px; line-height: 1.35; }
+  .stake-ad-btn { grid-area: auto; justify-self: stretch; margin: 18px 0 0; padding: 14px; text-align: center; }
+  .stake-ad-ball { width: 200px; right: -44px; top: 8px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stake-ad-ball { transition: none; }
+}

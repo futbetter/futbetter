@@ -10,8 +10,8 @@ export async function Headlines({ limit, className = "" }: { limit: number; clas
     <section className={className}>
       <PageRefresher everyMs={120_000} />
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-black">Just in</h2>
-        <span className="text-sm text-muted">Headlines from ESPN</span>
+        <h2 className="text-xl font-black">More football news from ESPN</h2>
+        <span className="hidden text-sm text-muted sm:block">Opens on espn.com</span>
       </div>
       <ul className="overflow-hidden rounded-xl border border-border bg-surface">
         {list.map((h) => (

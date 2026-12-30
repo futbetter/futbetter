@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 const CATEGORIES = [
   "Breaking News",
   "Transfers",
+  "Rumours",
   "Premier League",
   "Champions League",
   "La Liga",
@@ -35,8 +36,6 @@ export default async function NewsPage({
       <h1 className="mb-2 text-3xl font-black">News</h1>
       <p className="mb-6 text-sm text-muted">Breaking football news, transfers and club updates.</p>
 
-      {!category && <Headlines limit={8} className="mb-10" />}
-
       <div className="mb-6 flex flex-wrap gap-2">
         <CategoryPill label="All" active={!category} href="/news" />
         {CATEGORIES.map((c) => (
@@ -52,6 +51,8 @@ export default async function NewsPage({
         ))}
         {news.length === 0 && <p className="text-sm text-muted">No articles in this category yet.</p>}
       </div>
+
+      {!category && <Headlines limit={8} className="mt-12" />}
     </div>
   );
 }

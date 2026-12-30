@@ -22,6 +22,87 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "transfer-rumours-donnarumma-endrick-carreras-gittens",
+    title: "Transfer rumours: Donnarumma to Inter, Endrick to Milan",
+    subtitle: "The window opens on Friday. Here is what the papers say about five big names.",
+    category: "Rumours",
+    publishAt: "2026-12-30T04:32:00Z",
+    cover: "/photos/ac-milan.jpg",
+    tags: ["Rumours", "Inter", "AC Milan", "Real Madrid"],
+    body: `None of these moves is confirmed by a club. This is what the media report.
+
+## Gianluigi Donnarumma: Manchester City to Inter
+
+Gazzetta dello Sport says Inter are quietly working on a deal for the goalkeeper. It also calls a January move almost impossible and points to the summer. His contract runs until June 2030 and his wages are high.
+
+## Endrick: Real Madrid to AC Milan
+
+Gazzetta dello Sport reports that Milan want the striker in January. The figure mentioned in Italy is about 70 million euros plus bonuses, with an option for Madrid to buy him back.
+
+## Kenan Yildiz: Juventus to PSG
+
+The reports disagree. Gazzetta dello Sport and the ANSA news agency describe talks. Sky Sport in Italy says there has been no offer and no contact.
+
+## Alvaro Carreras: Real Madrid to Liverpool or Chelsea
+
+Diario Sport names both English clubs and says Madrid would listen to an offer of 50 million euros.
+
+## Jamie Gittens: Chelsea to Roma
+
+Corriere dello Sport links the winger with a move to Rome.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50908013/transfer-rumors-news-man-united-mateta-crystal-palace"], ["Sports Mole", "https://www.sportsmole.co.uk/football/man-city/transfer-talk/news/inter-milan-quietly-working-to-sign-donnarumma-but-january-exit-unlikely_611941.html"], ["The Italian Soccer Report", "https://italiansoccerreport.substack.com/p/the-italian-soccer-report-dec-28"])}`,
+  },
+  {
+    slug: "man-united-january-transfer-rumours-bassey-kelly-fernandez",
+    title: "Man United in January: who could come and who could go",
+    subtitle: "A striker and a centre-back are the priorities, ESPN reports. Money is tight.",
+    category: "Rumours",
+    publishAt: "2026-12-30T04:31:00Z",
+    cover: "/photos/manchester-united.jpg",
+    tags: ["Rumours", "Manchester United"],
+    body: `Manchester United are 17th and need help. ESPN expects two signings in January, perhaps three, with a centre-forward and a centre-back first on the list. Nothing here is confirmed by the club.
+
+## Who could come
+
+- **Calvin Bassey, Fulham.** ESPN calls the defender a top target. Ayden Heaven could go the other way as part of the deal.
+- **Lloyd Kelly, Juventus.** The Telegraph reports that Juventus would sell the centre-back for 30 million euros.
+- **Roberto Fernandez, Espanyol.** The striker is linked with United and several other clubs.
+- **Jean-Philippe Mateta, Crystal Palace.** Unlikely, says ESPN, because the price is about 40 million pounds.
+
+## Who could go
+
+ESPN names Joshua Zirkzee, Lisandro Martinez and Amad Diallo among the players who might leave. Martinez is out of contract at the end of the season. Mauricio Pochettino wants to keep Marcus Rashford, although Bayern Munich are interested in a loan.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50901619/man-united-january-transfers-signings-exits"], ["FootballTransfers", "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/12/man-utd-given-green-light-to-pursue-eur30m-calvin-bassey-alternative"])}`,
+  },
+  {
+    slug: "everton-tottenham-roberto-fernandez-espanyol-clause",
+    title: "Everton and Spurs linked with Espanyol striker Fernandez",
+    subtitle: "He has 10 goals in 18 games. Espanyol say he is not for sale.",
+    category: "Rumours",
+    publishAt: "2026-12-30T04:30:00Z",
+    cover: "/photos/everton.jpg",
+    tags: ["Rumours", "Everton", "Tottenham"],
+    body: `Everton and Tottenham are thinking about paying the release clause of Espanyol striker Roberto Fernandez, the Spanish newspaper Sport reports. He is 24 and has scored 10 goals in 18 games this season.
+
+The clause is said to be 35 million euros now and 40 million from 15 January. Another report puts it at 30 million.
+
+Espanyol do not want to sell. Sporting director Monchi said this month that the club is not considering any talks and that Fernandez is a key player. If a club pays the clause, though, the choice is the player's.${source(["CaughtOffside", "https://www.caughtoffside.com/2026/12/27/tottenham-eye-bargain-move-for-in-form-24-year-old-before-release-clause-rises/"], ["SoccerNews", "https://soccernews.com/man-utd-target-fernandez-wont-leave-espanyol-says-monchi/410486"])}`,
+  },
+  {
+    slug: "liverpool-nguessan-first-january-2027-signing",
+    title: "Liverpool have the first Premier League signing of January",
+    subtitle: "Djylian N'Guessan, 18, joins from Saint-Etienne but will not play at Anfield yet.",
+    category: "Transfers",
+    publishAt: "2026-12-30T04:29:00Z",
+    cover: "/photos/liverpool.jpg",
+    tags: ["Transfers", "Liverpool", "Premier League"],
+    body: `The January window opens on Friday, 1 January, and closes on 1 February. One Premier League deal is already done.
+
+Liverpool agreed in September to sign French forward Djylian N'Guessan from Saint-Etienne. The move becomes official in January. He is 18, and the fee is reported to be 5 million euros.
+
+Liverpool fans will have to wait to see him. He stays on loan at Brest in France until the end of the season.
+
+As of 29 December, no other Premier League club had a confirmed January signing on the FootballTransfers list.${source(["Liverpool FC", "https://liverpoolfc.com/news/liverpool-agree-deal-sign-djylian-nguessan"], ["FootballTransfers", "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/11/premier-league-2027-january-transfers-done-deals-all-completed-confirmed-signings-official"])}`,
+  },
+  {
     slug: "premier-league-30-december-by-the-numbers",
     type: "ANALYSIS",
     title: "88 shots, 2 goals: Wednesday's Premier League by the numbers",

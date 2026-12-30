@@ -9,6 +9,7 @@ import { toSlug } from "@/lib/utils";
 const CATEGORIES = [
   "Breaking News",
   "Transfers",
+  "Rumours",
   "Premier League",
   "Champions League",
   "La Liga",

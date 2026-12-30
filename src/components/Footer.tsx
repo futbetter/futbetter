@@ -10,6 +10,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Football",
     links: [
       { href: "/news", label: "News" },
+      { href: "/transfers", label: "Transfers" },
       { href: "/analysis", label: "Analysis" },
       { href: "/matches", label: "Matches" },
       { href: "/results", label: "Results" },

@@ -50,7 +50,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
         )}
 
         <button
-          className="md:hidden"
+          className="lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={siteName ? `Toggle ${siteName} menu` : "Toggle menu"}
         >
@@ -59,7 +59,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-16 z-50 border-b border-border bg-background p-4 md:hidden">
+        <div className="absolute inset-x-0 top-16 z-50 border-b border-border bg-background p-4 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label={siteName ? `${siteName} navigation` : "Site navigation"}>
             {MAIN_NAV.map((item) => (
               <Link
