@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "mason-mount-out-few-weeks-manchester-united",
+    title: "Mount is out for a few weeks, Pochettino says",
+    subtitle: "The midfielder will probably miss the FA Cup match against his old club Chelsea.",
+    category: "Injuries",
+    publishAt: "2026-12-30T23:25:00Z",
+    cover: "/players/mount.jpg",
+    tags: ["Injuries", "Manchester United", "Premier League"],
+    body: `Mason Mount will not play for Manchester United for a few weeks. Coach Mauricio Pochettino said it before Wednesday's match against Sunderland and called it a small injury.
+
+Mount played the whole match in the 2-0 win over Nottingham Forest on Sunday. He then missed training and was not in the squad for Sunderland. Andrey Santos started in his place, and United won 2-0 again.
+
+## What he will miss
+
+- **Brighton away** on Saturday, 2 January
+- **Newcastle at home** on 7 January
+- Probably **Chelsea away** in the FA Cup on 10 January, his 28th birthday
+
+## Pochettino wants new players
+
+United are now four points above the relegation places. Pochettino said the squad needs better balance and new energy, and that the club is working on it. Striker Benjamin Sesko is injured too.${source(["Goal", "https://www.goal.com/en/news/mason-mount-ruled-out-few-weeks-man-utd-injury-blow-miss-fa-cup-reunion-chelsea/blt682491666aba138a"], ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/manchester-united-dealt-fresh-injury-220443381.html"], ["Evening Standard", "https://www.aol.co.uk/articles/mauricio-pochettino-issues-manchester-united-221153000.html"])}`,
+  },
+  {
+    slug: "zaire-emery-psg-contract-arsenal-chelsea-liverpool",
+    title: "Three English clubs like Zaire-Emery, but PSG want to keep him",
+    subtitle: "TEAMtalk names Arsenal, Chelsea and Liverpool. Paris are working on a new contract.",
+    category: "Rumours",
+    publishAt: "2026-12-30T23:24:00Z",
+    cover: "/players/zaire-emery.jpg",
+    tags: ["Rumours", "Paris Saint-Germain", "Ligue 1"],
+    body: `Arsenal, Chelsea and Liverpool are all interested in Paris Saint-Germain midfielder Warren Zaire-Emery, TEAMtalk reports. None of the clubs has confirmed it.
+
+According to the report, PSG are not worried. They are talking to the 20-year-old about a longer contract and expect to finish it in 2027. His present deal runs until 2029, so Paris do not have to sell.
+
+## Why he could be interested
+
+Zaire-Emery often plays as a full-back and not in midfield, where Vitinha, Joao Neves and Fabian Ruiz are his rivals. TEAMtalk says English clubs would offer him a fixed place in midfield.
+
+He played his first match for PSG in 2022, when he was 16. He now has more than 200.${source(["TEAMtalk", "https://www.teamtalk.com/news/psg-push-warren-zaire-emery-contract-talks-arsenal-chelsea-liverpool-monitor-midfielder"], ["The Hard Tackle", "https://thehardtackle.com/transfer-news/2026/12/30/psg-stepping-up-talks-with-warren-zaire-emery-amid-arsenal-chelsea-links/"])}`,
+  },
+  {
     slug: "de-bruyne-chooses-psv-over-paris-fc",
     title: "De Bruyne chooses PSV over Paris FC, reports say",
     subtitle: "The midfielder is close to leaving Napoli. The clubs have not announced a deal yet.",
