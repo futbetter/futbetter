@@ -2,6 +2,7 @@ import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { articles, feedMatches, feedState, matches, teams } from "@/lib/db/schema";
 import { PREPARED_NEWS } from "@/content/news";
+import { PREDICTIONS } from "@/content/predictions";
 import { toSlug } from "@/lib/utils";
 
 /** Same tables as drizzle/0002 and 0003, safe to run more than once. Only adds; never changes existing tables. */
@@ -38,7 +39,30 @@ export async function isSetUp() {
   }
 }
 
-export async function publishPreparedNews(authorId: string) {
+async function savePredictions() {
+  for (const p of PREDICTIONS) {
+    const [home, draw, away] = p.chances;
+    await db
+      .update(matches)
+      .set({
+        predictionWinner: p.winner,
+        predictionConfidence: Math.max(...p.chances),
+        predictionReasoning: `${p.why} Home win ${home}%, draw ${draw}%, away win ${away}%.`,
+        predictionKeyFactors: p.facts,
+      })
+      .where(and(eq(matches.slug, p.match), eq(matches.status, "SCHEDULED")));
+  }
+}
+
+/** Publishes the articles and predictions from src/content that aren't on the site yet. */
+export async function publishContent() {
+  await savePredictions();
+  await publishArticles();
+  // The first version's invented articles are taken off the site. They stay in the admin as drafts.
+  await db.update(articles).set({ status: "DRAFT" }).where(and(inArray(articles.slug, SAMPLE_ARTICLES), eq(articles.status, "PUBLISHED")));
+}
+
+async function publishArticles() {
   for (const a of PREPARED_NEWS) {
     let relatedMatchId: string | null = null;
     if (a.match) {
@@ -59,7 +83,7 @@ export async function publishPreparedNews(authorId: string) {
       .insert(articles)
       .values({
         slug: a.slug,
-        type: "NEWS",
+        type: a.type ?? "NEWS",
         title: a.title,
         subtitle: a.subtitle,
         category: a.category,
@@ -71,7 +95,6 @@ export async function publishPreparedNews(authorId: string) {
         seoDescription: a.subtitle,
         relatedMatchId,
         showPredictionBox: relatedMatchId !== null,
-        authorId,
       })
       .onConflictDoNothing({ target: articles.slug });
   }

@@ -1,6 +1,11 @@
-/** Articles written with the site update of 30 December 2026. The admin's setup button publishes them once. */
+/**
+ * Articles we write. Each new one is published by itself after the site is updated.
+ * Editing one here doesn't change it once it is out: use the admin for that.
+ */
 export type PreparedArticle = {
   slug: string;
+  /** News unless it says otherwise. */
+  type?: "NEWS" | "ANALYSIS";
   title: string;
   subtitle: string;
   category: string;
@@ -16,6 +21,51 @@ const source = (...links: [string, string][]) =>
   `\n\n*Source${links.length > 1 ? "s" : ""}: ${links.map(([name, url]) => `[${name}](${url})`).join(", ")}*`;
 
 export const PREPARED_NEWS: PreparedArticle[] = [
+  {
+    slug: "premier-league-30-december-by-the-numbers",
+    type: "ANALYSIS",
+    title: "88 shots, 2 goals: Wednesday's Premier League by the numbers",
+    subtitle: "Five games kick off at 19:30 GMT. Here is what the data says about each one, and our predictions.",
+    category: "Premier League",
+    publishAt: "2026-12-30T03:12:00Z",
+    cover: "/news/premier-league-numbers-30-dec.jpg",
+    tags: ["Premier League", "Predictions", "xG"],
+    body: `Eighty-eight shots and two goals: that is Bournemouth's last five games. On Wednesday they face Crystal Palace, the team that gives up more expected goals than anyone else in the league.
+
+## Coventry v Brentford
+
+Going by the chances they gave up, Coventry should have let in about 30 goals. They let in 37. Brentford should have let in 28 and let in 17. No defence has beaten its numbers by more. Some of that is good goalkeeping, and some may be luck.
+
+**Our prediction:** [Brentford, 54%](/match/coventry-city-vs-brentford-2026-12-30)
+
+## Crystal Palace v Bournemouth
+
+Bournemouth have missed 37 big chances this season. Only Brighton have missed more. But Palace have one clean sheet in 17 games.
+
+**Our prediction:** [Bournemouth, 55%](/match/crystal-palace-vs-bournemouth-2026-12-30)
+
+## Fulham v Arsenal
+
+Arsenal kept seven clean sheets in their first ten games and none in the seven since. Their last four away games all finished level. Fulham have a bigger problem: they lost 2-0, 3-0 and 4-0, three games without a goal.
+
+**Our prediction:** [Arsenal, 58%](/match/fulham-vs-arsenal-2026-12-30). The draw is at 24%.
+
+## Manchester United v Sunderland
+
+No team has taken more shots than United: 322. On expected goals they rank fifth, but in the table they are 17th. Sunderland are unbeaten in four, but all three of United's wins came at Old Trafford.
+
+**Our prediction:** [Manchester United, 48%](/match/manchester-united-vs-sunderland-2026-12-30)
+
+## Newcastle v Nottingham Forest
+
+Newcastle have 16 points from eight away games and only nine from nine at home. Forest's chances were worth almost 28 goals and they scored 17. No team has wasted more.
+
+**Our prediction:** [too close to call](/match/newcastle-united-vs-nottingham-forest-2026-12-30). Newcastle 37%, Forest 36%.
+
+## How we count
+
+The model uses goals, expected goals and home advantage from the first 17 rounds. It does not know who is injured, and it will get some of these wrong. This is football analysis, not betting advice.${source(["FPL Core Insights", "https://github.com/olbauday/FPL-Core-Insights"])}`,
+  },
   {
     slug: "leeds-hit-hull-for-five-as-city-draw-at-everton",
     title: "Leeds hit Hull for five as City are held at Everton",

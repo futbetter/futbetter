@@ -4,14 +4,14 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireStaff } from "@/lib/auth-guards";
 import { logAudit } from "@/lib/audit";
-import { createTables, deleteSamples, publishPreparedNews } from "@/lib/feed/setup";
+import { createTables, deleteSamples, publishContent } from "@/lib/feed/setup";
 import { syncAll } from "@/lib/feed/sync";
 
 /** First run: adds the missing tables, loads real matches, publishes the prepared news. Safe to press again. */
 export async function setUpFeed() {
   const user = await requireStaff(["SUPER_ADMIN"]);
   await createTables();
-  const r = await syncAll(() => publishPreparedNews(user.id!));
+  const r = await syncAll(publishContent);
   await logAudit({ adminId: user.id, adminName: user.name, action: "SET_UP", entityType: "score_feed", details: r });
   revalidatePath("/", "layout");
   redirect("/admin/feed");

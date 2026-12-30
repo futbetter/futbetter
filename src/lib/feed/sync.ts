@@ -5,6 +5,10 @@ import { finishMatch } from "@/lib/results";
 import { toSlug } from "@/lib/utils";
 import { fetchLeagueTeams, fetchMatch, fetchTeamMatches, type FeedIncident, type FeedMatch } from "./api";
 import { COMPETITIONS, LEAGUES, TEAM_OVERRIDES } from "./config";
+import { makePredictor } from "./predict";
+import { createTables, isSetUp, publishContent } from "./setup";
+import { PREPARED_NEWS } from "@/content/news";
+import { PREDICTIONS } from "@/content/predictions";
 import LOCAL_LOGOS from "./logos.json";
 
 const MINUTE = 60_000;
@@ -198,6 +202,7 @@ export async function syncLeague(league: string) {
   const rows = await fetchLeagueTeams(league);
   const found = new Map<string, FeedMatch>();
   const form = new Map<string, string>();
+  const played = new Map<string, FeedMatch>();
   let failed = 0;
   // A postponed match can move months ahead, so ones we already have are always updated.
   const open = await db
@@ -218,6 +223,7 @@ export async function syncLeague(league: string) {
       const list = await fetchTeamMatches(r.team_slug);
       form.set(r.team_slug, lastFive(r.team_slug, list));
       for (const m of list) {
+        if (m.competition_slug === league && m.status === "finished" && m.home_score !== null && m.away_score !== null) played.set(m.externalId, m);
         const fromNow = m.time.getTime() - Date.now();
         const near = fromNow > -8 * DAY && fromNow < 15 * DAY;
         if (COMPETITIONS.has(m.competition_slug) && (near || known.has(m.externalId))) found.set(m.externalId, m);
@@ -237,7 +243,31 @@ export async function syncLeague(league: string) {
     await db.update(matches).set({ homeForm: value }).where(and(eq(matches.homeTeamId, id), next));
     await db.update(matches).set({ awayForm: value }).where(and(eq(matches.awayTeamId, id), next));
   }
+  if (config.type === "league" && !failed) await predict(league, [...played.values()], [...found.values()]);
   return { teams: rows.length, matches: found.size, failed };
+}
+
+/** Adds a forecast to coming league matches that don't have one yet. */
+async function predict(league: string, played: FeedMatch[], found: FeedMatch[]) {
+  const forecast = makePredictor(
+    played.map((m) => ({ home: m.home_slug, away: m.away_slug, homeGoals: m.home_score!, awayGoals: m.away_score! }))
+  );
+  const name = (slug: string, fallback: string) => TEAM_OVERRIDES[slug]?.name ?? fallback;
+  for (const m of found) {
+    if (m.competition_slug !== league || m.status !== "upcoming") continue;
+    const values = forecast(m.home_slug, m.away_slug, name(m.home_slug, m.home), name(m.away_slug, m.away));
+    if (!values) continue;
+    await db
+      .update(matches)
+      .set(values)
+      .where(
+        and(
+          inArray(matches.id, db.select({ id: feedMatches.matchId }).from(feedMatches).where(eq(feedMatches.externalId, m.externalId))),
+          eq(matches.status, "SCHEDULED"),
+          isNull(matches.predictionWinner)
+        )
+      );
+  }
 }
 
 function eventType(i: FeedIncident) {
@@ -330,25 +360,54 @@ export async function syncLive() {
 
 /**
  * Called after a page is sent to a visitor. Live scores refresh at most once a
- * minute, and one league at a time is reloaded every three hours. Never throws.
+ * minute, and leagues are reloaded every three hours. The first visit ever adds
+ * the missing tables, so nobody has to set anything up. Never throws.
  */
 export async function refreshFeed() {
   try {
+    const start = Date.now();
+    if (!(await isSetUp())) await createTables();
     if (await claim("live", MINUTE)) await syncLive();
-    const ran = new Map((await db.select().from(feedState)).map((r) => [r.key, r.ranAt.getTime()]));
-    const oldest = [...LEAGUES].sort((a, b) => (ran.get(a.slug) ?? 0) - (ran.get(b.slug) ?? 0))[0];
-    if (Date.now() - (ran.get(oldest.slug) ?? 0) < LEAGUE_EVERY) return;
-    if (!(await claim("league", MINUTE))) return; // one league at a time
-    if (await claim(oldest.slug, LEAGUE_EVERY)) await loadLeague(oldest.slug);
+    if (!(await claim("league", MINUTE))) return; // one visitor's request does the loading
+    do {
+      const league = await nextLeague();
+      if (!league) break;
+      await loadLeague(league);
+    } while (Date.now() - start < 25_000);
+    await publishNewContent();
   } catch (e) {
     console.error("[feed] refresh skipped:", e);
   }
 }
 
+/** The league that has waited longest, if one is due. The Premier League goes first when all are new. */
+async function nextLeague() {
+  const ran = new Map((await db.select().from(feedState)).map((r) => [r.key, r.ranAt.getTime()]));
+  const age = (slug: string) => ran.get(slug) ?? (slug === "english-premier-league" ? -1 : 0);
+  const oldest = LEAGUES.map((l) => l.slug).sort((a, b) => age(a) - age(b))[0];
+  return Date.now() - age(oldest) < LEAGUE_EVERY ? null : oldest;
+}
+
+/** Once for every new set of articles and predictions in the code. */
+async function publishNewContent() {
+  if (!(await db.select().from(feedState).where(eq(feedState.key, "english-premier-league"))).length) return;
+  const key = `content:${PREPARED_NEWS[0].slug}:${PREPARED_NEWS.length}:${PREDICTIONS.length}`;
+  if (!(await claim(key, 3650 * DAY))) return;
+  try {
+    await publishContent();
+  } catch (e) {
+    await db.delete(feedState).where(eq(feedState.key, key));
+    throw e;
+  }
+}
+
 async function loadLeague(league: string) {
   try {
+    // Until it has finished, count it as due again soon: the server may stop us half way.
+    await claim(league, 0);
+    await retrySoon(league);
     const r = await syncLeague(league);
-    if (r.failed || !r.teams) await retrySoon(league);
+    if (!r.failed && r.teams) await claim(league, 0);
     return r;
   } catch (e) {
     console.error("[feed]", league, e);
@@ -363,7 +422,6 @@ export async function syncAll(afterFirst?: () => Promise<void>) {
   // Premier League first: the prepared news links to its matches.
   const order = [...LEAGUES].sort((a, b) => Number(b.slug === "english-premier-league") - Number(a.slug === "english-premier-league"));
   for (const [i, l] of order.entries()) {
-    await claim(l.slug, 0);
     const r = await loadLeague(l.slug);
     total.teams += r.teams;
     total.matches += r.matches;
