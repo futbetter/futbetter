@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Plus, Trash2, Star } from "lucide-react";
 import { getAllMatches } from "@/lib/queries";
 import { deleteMatch } from "@/lib/actions/matches";
-import { formatKickoff } from "@/lib/utils";
+import { formatKickoff, isAwaitingResult } from "@/lib/utils";
 
 export const metadata = { title: "Matches" };
 
@@ -15,7 +15,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 export default async function AdminMatchesPage() {
-  const matches = await getAllMatches();
+  const matches = (await getAllMatches()).reverse(); // newest first
 
   return (
     <div>
@@ -49,8 +49,8 @@ export default async function AdminMatchesPage() {
                 <td className="px-4 py-3 text-muted">{m.competition?.name ?? "—"}</td>
                 <td className="px-4 py-3 text-muted">{formatKickoff(new Date(m.kickoffAt))}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_COLORS[m.status]}`}>
-                    {m.status}
+                  <span className={`rounded px-2 py-0.5 text-xs font-bold ${isAwaitingResult(m) ? "bg-amber-500 text-black" : STATUS_COLORS[m.status]}`}>
+                    {isAwaitingResult(m) ? "Needs result" : m.status.charAt(0) + m.status.slice(1).toLowerCase()}
                   </span>
                 </td>
                 <td className="px-4 py-3">

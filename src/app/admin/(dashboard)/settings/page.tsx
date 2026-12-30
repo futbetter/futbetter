@@ -59,25 +59,6 @@ export default async function AdminSettingsPage() {
           </div>
         </fieldset>
 
-        <fieldset className="rounded-lg border border-border p-4" disabled={!isSuperAdmin}>
-          <legend className="px-1 text-xs font-bold uppercase tracking-wider text-muted">Advertise Page Stats</legend>
-          <p className="mb-3 text-xs text-muted">Shown on the public /advertise page. Update these with real numbers.</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Field label="Monthly users">
-              <input type="number" name="monthlyUsers" defaultValue={settings.monthlyUsers} className="input" />
-            </Field>
-            <Field label="Monthly page views">
-              <input type="number" name="monthlyPageViews" defaultValue={settings.monthlyPageViews} className="input" />
-            </Field>
-            <Field label="Telegram audience">
-              <input type="number" name="telegramAudience" defaultValue={settings.telegramAudience} className="input" />
-            </Field>
-            <Field label="Social reach">
-              <input type="number" name="socialReach" defaultValue={settings.socialReach} className="input" />
-            </Field>
-          </div>
-        </fieldset>
-
         {isSuperAdmin && (
           <div className="flex justify-end">
             <button type="submit" className="rounded-lg bg-brand px-6 py-2.5 text-sm font-bold text-black hover:bg-brand-dark">

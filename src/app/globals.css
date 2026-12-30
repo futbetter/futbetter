@@ -50,8 +50,14 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-* {
-  border-color: var(--border);
+/* In the base layer, so Tailwind colour classes on links and borders win. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  a {
+    color: inherit;
+  }
 }
 
 html {
@@ -75,9 +81,6 @@ body {
   color: #04150c;
 }
 
-a {
-  color: inherit;
-}
 
 .prose-fb {
   color: var(--foreground);

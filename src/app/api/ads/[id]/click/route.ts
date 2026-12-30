@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { adSlots } from "@/lib/db/schema";
 import { eq, sql } from "drizzle-orm";
+import { shouldCount } from "@/lib/counting";
 
 export async function GET(
   _req: Request,
@@ -14,10 +15,12 @@ export async function GET(
     return NextResponse.redirect(new URL("/", _req.url));
   }
 
-  await db
-    .update(adSlots)
-    .set({ clicks: sql`${adSlots.clicks} + 1` })
-    .where(eq(adSlots.id, id));
+  if (await shouldCount()) {
+    await db
+      .update(adSlots)
+      .set({ clicks: sql`${adSlots.clicks} + 1` })
+      .where(eq(adSlots.id, id));
+  }
 
   return NextResponse.redirect(ad.url);
 }

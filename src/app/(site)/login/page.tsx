@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TelegramLoginButton } from "@/components/TelegramLoginButton";
 
 export const metadata: Metadata = {
@@ -11,9 +12,8 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16 text-center">
-      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand text-2xl font-black text-black">
-        F
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-mark.png" alt="FutBetter" width={90} height={65} />
       <h1 className="mt-4 text-2xl font-black">Log in to FutBetter</h1>
       <p className="mt-2 text-sm text-muted">
         Vote on matches, make predictions, track your accuracy and climb the rankings — all with your
@@ -29,9 +29,9 @@ export default function LoginPage() {
 
       <p className="mt-6 text-xs text-muted">
         Staff member?{" "}
-        <a href="/admin/login" className="text-brand hover:underline">
+        <Link href="/admin/login" className="text-brand hover:underline">
           Sign in to the admin panel
-        </a>
+        </Link>
       </p>
     </div>
   );

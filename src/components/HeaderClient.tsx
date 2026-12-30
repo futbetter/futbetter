@@ -5,16 +5,8 @@ import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { Menu, X, User, LogOut, ShieldCheck } from "lucide-react";
 import { isStaffRole } from "@/lib/roles";
+import { MAIN_NAV } from "@/lib/nav";
 
-const NAV = [
-  { href: "/", label: "HOME" },
-  { href: "/matches", label: "MATCHES" },
-  { href: "/news", label: "NEWS" },
-  { href: "/analysis", label: "ANALYSIS" },
-  { href: "/results", label: "RESULTS" },
-  { href: "/rankings", label: "RANKINGS" },
-  { href: "/about", label: "ABOUT" },
-];
 
 export function HeaderClient({ siteName }: { siteName?: string }) {
   const { data: session, status } = useSession();
@@ -52,8 +44,8 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
             </button>
           </div>
         ) : (
-          <Link href="/login" className="btn-angled hidden !py-1.5 !text-xs sm:inline-flex">
-            LOGIN
+          <Link href="/login" className="hidden rounded-lg border border-border-strong px-4 py-1.5 text-sm font-bold hover:bg-surface sm:inline-flex">
+            Log in
           </Link>
         )}
 
@@ -69,7 +61,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
       {open && (
         <div className="absolute inset-x-0 top-16 z-50 border-b border-border bg-background p-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label={siteName ? `${siteName} navigation` : "Site navigation"}>
-            {NAV.map((item) => (
+            {MAIN_NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -118,9 +110,9 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="btn-angled justify-center text-center"
+                className="rounded-lg border border-border-strong px-3 py-2.5 text-center text-sm font-bold"
               >
-                Login with Telegram
+                Log in with Telegram
               </Link>
             )}
           </nav>

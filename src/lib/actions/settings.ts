@@ -10,11 +10,6 @@ function str(fd: FormData, key: string): string | undefined {
   const v = fd.get(key);
   return typeof v === "string" && v.trim() !== "" ? v.trim() : undefined;
 }
-function num(fd: FormData, key: string): number {
-  const v = str(fd, key);
-  return v ? Number(v) : 0;
-}
-
 export async function saveSiteSettings(formData: FormData) {
   const user = await requireStaff(["SUPER_ADMIN"]);
 
@@ -28,10 +23,6 @@ export async function saveSiteSettings(formData: FormData) {
     socialInstagram: str(formData, "socialInstagram") ?? "https://www.instagram.com/futbetter_official",
     socialX: str(formData, "socialX") ?? "https://x.com/futbetter_off",
     telegramBotUsername: str(formData, "telegramBotUsername") ?? "futbetterlogin_bot",
-    monthlyUsers: num(formData, "monthlyUsers"),
-    monthlyPageViews: num(formData, "monthlyPageViews"),
-    telegramAudience: num(formData, "telegramAudience"),
-    socialReach: num(formData, "socialReach"),
     updatedAt: new Date(),
   };
 

@@ -9,12 +9,21 @@ import {
   predictionOutcomes,
   pages,
 } from "@/lib/db/schema";
-import { eq, desc, asc, and, gte, ne, sql, or } from "drizzle-orm";
+import { eq, desc, asc, and, gt, gte, ne, sql, or } from "drizzle-orm";
+import { shouldCount } from "@/lib/counting";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
+import { MATCH_WINDOW_MS } from "@/lib/utils";
+
+/** Still to come or being played now; old matches nobody closed are left out. */
+const isCurrent = () =>
+  and(
+    or(eq(matches.status, "SCHEDULED"), eq(matches.status, "LIVE")),
+    gte(matches.kickoffAt, new Date(Date.now() - MATCH_WINDOW_MS))
+  );
 
 export async function getFeaturedMatch() {
   const [match] = await db.query.matches.findMany({
-    where: and(eq(matches.featured, true), ne(matches.status, "FINISHED")),
+    where: and(eq(matches.featured, true), isCurrent()),
     with: {
       homeTeam: true,
       awayTeam: true,
@@ -26,9 +35,9 @@ export async function getFeaturedMatch() {
   });
   if (match) return match;
 
-  // fall back to the soonest scheduled match
+  // fall back to the soonest match
   const [fallback] = await db.query.matches.findMany({
-    where: eq(matches.status, "SCHEDULED"),
+    where: isCurrent(),
     with: {
       homeTeam: true,
       awayTeam: true,
@@ -43,10 +52,7 @@ export async function getFeaturedMatch() {
 
 export async function getUpcomingMatches(limit = 8, excludeId?: string) {
   return db.query.matches.findMany({
-    where: and(
-      or(eq(matches.status, "SCHEDULED"), eq(matches.status, "LIVE")),
-      excludeId ? ne(matches.id, excludeId) : undefined
-    ),
+    where: and(isCurrent(), excludeId ? ne(matches.id, excludeId) : undefined),
     with: {
       homeTeam: true,
       awayTeam: true,
@@ -147,6 +153,7 @@ export async function getArticleBySlug(slug: string) {
 }
 
 export async function incrementArticleView(articleId: string) {
+  if (!(await shouldCount())) return;
   await db
     .update(articles)
     .set({ viewCount: sql`${articles.viewCount} + 1` })
@@ -236,7 +243,7 @@ export async function getLeaderboard(limit = 20) {
 }
 
 export async function getStreakLeaderboard(limit = 20) {
-  return db.select().from(users).orderBy(desc(users.bestStreak)).limit(limit);
+  return db.select().from(users).where(gt(users.bestStreak, 0)).orderBy(desc(users.bestStreak)).limit(limit);
 }
 
 export async function getPageBySlug(slug: string) {

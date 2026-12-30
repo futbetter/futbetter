@@ -1,97 +1,118 @@
 import Link from "next/link";
-import {
-  Users,
-  Vote,
-  Newspaper,
-  CalendarDays,
-  MousePointerClick,
-  Eye,
-  Target,
-  DollarSign,
-  Plus,
-} from "lucide-react";
+import { ChevronRight, CircleCheck, Plus } from "lucide-react";
 import { getDashboardStats, getMostViewedArticles, getRecentAuditLogs } from "@/lib/admin-queries";
+import { getAllMatches, getUpcomingMatches } from "@/lib/queries";
+import { getVisitorStats } from "@/lib/visitor-queries";
+import { formatKickoff, isAwaitingResult } from "@/lib/utils";
 
 export const metadata = { title: "Dashboard" };
 
-const QUICK_ACTIONS = [
-  { href: "/admin/articles/new", label: "New Article" },
-  { href: "/admin/matches/new", label: "New Match" },
-  { href: "/admin/articles/new?type=ANALYSIS", label: "New Analysis" },
-  { href: "/admin/ads/new", label: "New Ad" },
-  { href: "/admin/partners/new", label: "New Partner" },
-];
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export default async function AdminDashboardPage() {
-  const stats = await getDashboardStats();
-  const topArticles = await getMostViewedArticles(5);
-  const recentLogs = await getRecentAuditLogs(10);
+  const [stats, matches, upcoming, topArticles, recentLogs, visitors] = await Promise.all([
+    getDashboardStats(),
+    getAllMatches(),
+    getUpcomingMatches(60),
+    getMostViewedArticles(5),
+    getRecentAuditLogs(6),
+    getVisitorStats().catch(() => null), // its table may not exist yet
+  ]);
+
+  const awaiting = matches.filter(isAwaitingResult).length;
+  const today = visitors?.days.at(-1)?.visitors;
+  const week = visitors?.days.slice(-7).reduce((n, d) => n + d.visitors, 0);
+
+  const todo = [
+    awaiting > 0 && { href: "/admin/matches", text: `${plural(awaiting, "match", "matches")} finished, but the result is not entered` },
+    upcoming.length === 0 && { href: "/admin/matches/new", text: "There are no upcoming matches on the site" },
+    (stats.daysSinceArticle === null || stats.daysSinceArticle > 7) && {
+      href: "/admin/articles/new",
+      text: stats.daysSinceArticle === null ? "No article has been published yet" : `The last article is ${stats.daysSinceArticle} days old`,
+    },
+    stats.pendingComments > 0 && { href: "/admin/moderation", text: `${plural(stats.pendingComments, "comment")} waiting for approval` },
+    stats.openReports > 0 && { href: "/admin/moderation", text: `${plural(stats.openReports, "report")} to check` },
+  ].filter((t) => !!t);
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-black">Dashboard</h1>
-
-      <div className="mb-8 flex flex-wrap gap-3">
-        {QUICK_ACTIONS.map((a) => (
-          <Link
-            key={a.href}
-            href={a.href}
-            className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-black hover:bg-brand-dark"
-          >
-            <Plus size={16} /> {a.label}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-black">Dashboard</h1>
+        <div className="flex gap-2">
+          <Link href="/admin/matches/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-black hover:bg-brand-dark">
+            <Plus size={16} /> New match
           </Link>
-        ))}
+          <Link href="/admin/articles/new" className="flex items-center gap-1.5 rounded-lg border border-border-strong px-4 py-2 text-sm font-bold hover:bg-surface">
+            <Plus size={16} /> New article
+          </Link>
+        </div>
       </div>
 
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        <StatTile icon={<Users size={16} />} label="Total Users" value={stats.totalUsers} />
-        <StatTile icon={<Users size={16} />} label="New Users Today" value={stats.newUsersToday} />
-        <StatTile icon={<Vote size={16} />} label="Total Votes" value={stats.totalVotes} />
-        <StatTile icon={<Newspaper size={16} />} label="Total Articles" value={stats.totalArticles} />
-        <StatTile icon={<CalendarDays size={16} />} label="Total Matches" value={stats.totalMatches} />
-        <StatTile icon={<Target size={16} />} label="Prediction Accuracy" value={`${stats.predictionAccuracy}%`} highlight />
-        <StatTile icon={<Eye size={16} />} label="Ad Impressions" value={stats.adImpressions} />
-        <StatTile icon={<MousePointerClick size={16} />} label="Ad Clicks" value={stats.adClicks} />
-        <StatTile icon={<DollarSign size={16} />} label="Affiliate Clicks" value={stats.affiliateClicks} />
-      </div>
+      <section className="mb-8">
+        <h2 className="mb-3 font-bold">What needs doing</h2>
+        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+          {todo.map((t) => (
+            <Link key={t.text} href={t.href} className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm last:border-0 hover:bg-surface-2">
+              <span className="flex items-center gap-3">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" /> {t.text}
+              </span>
+              <ChevronRight size={16} className="shrink-0 text-muted" />
+            </Link>
+          ))}
+          {todo.length === 0 && (
+            <p className="flex items-center gap-2 px-4 py-3 text-sm">
+              <CircleCheck size={16} className="text-brand" /> Everything is up to date.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="mb-3 font-bold">People</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Tile href="/admin/visitors" label="Visitors today" value={today ?? "–"} note={visitors ? undefined : "Counting is not set up yet"} />
+          <Tile href="/admin/visitors" label="Visitors, last 7 days" value={week ?? "–"} />
+          <Tile href="/admin/users" label="Registered fans" value={stats.members} note={`${stats.newMembers} new in 7 days`} />
+          <Tile href="/admin/matches" label="Votes" value={stats.votes} />
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="mb-1 font-bold">Advertising, all time</h2>
+        <p className="mb-3 text-sm text-muted">Older numbers also include bots and your own visits. New ones do not.</p>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Tile href="/admin/ads" label="Times an ad was shown" value={stats.adViews} />
+          <Tile href="/admin/ads" label="Ad clicks" value={stats.adClicks} />
+          <Tile href="/admin/partners" label="Partner link clicks" value={stats.partnerClicks} />
+        </div>
+      </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">Most Viewed Articles</h2>
-          <div className="overflow-hidden rounded-xl border border-border">
+          <h2 className="mb-3 font-bold">Most read articles</h2>
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
             {topArticles.map((a) => (
-              <Link
-                key={a.id}
-                href={`/admin/articles/${a.id}`}
-                className="flex items-center justify-between border-b border-border bg-surface px-4 py-3 last:border-0 hover:bg-surface-2"
-              >
-                <span className="line-clamp-1 text-sm">{a.title}</span>
-                <span className="text-xs font-bold text-brand">{a.viewCount} views</span>
+              <Link key={a.id} href={`/admin/articles/${a.id}`} className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm last:border-0 hover:bg-surface-2">
+                <span className="line-clamp-1">{a.title}</span>
+                <span className="shrink-0 text-muted">{plural(a.viewCount, "view")}</span>
               </Link>
             ))}
-            {topArticles.length === 0 && (
-              <p className="px-4 py-6 text-center text-sm text-muted">No articles yet.</p>
-            )}
+            {topArticles.length === 0 && <p className="px-4 py-3 text-sm text-muted">No articles yet.</p>}
           </div>
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">Recent Activity</h2>
-          <div className="overflow-hidden rounded-xl border border-border">
+          <h2 className="mb-3 font-bold">Latest changes</h2>
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
             {recentLogs.map((log) => (
-              <div key={log.id} className="border-b border-border bg-surface px-4 py-3 text-xs last:border-0">
-                <span className="font-semibold text-brand">{log.adminName ?? "System"}</span>{" "}
-                <span className="text-muted">
-                  {log.action.toLowerCase().replace(/_/g, " ")} {log.entityType}
+              <p key={log.id} className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 text-sm last:border-0">
+                <span className="line-clamp-1">
+                  {log.adminName ?? "System"}: {log.action.toLowerCase().replace(/_/g, " ")} {log.entityType.replace(/_/g, " ")}
                 </span>
-                <span className="ml-2 text-muted">
-                  {new Date(log.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
-                </span>
-              </div>
+                <span className="shrink-0 text-muted">{formatKickoff(new Date(log.createdAt), { timeZone: "Asia/Tbilisi" })}</span>
+              </p>
             ))}
-            {recentLogs.length === 0 && (
-              <p className="px-4 py-6 text-center text-sm text-muted">No activity yet.</p>
-            )}
+            {recentLogs.length === 0 && <p className="px-4 py-3 text-sm text-muted">No changes yet.</p>}
           </div>
         </section>
       </div>
@@ -99,23 +120,12 @@ export default async function AdminDashboardPage() {
   );
 }
 
-function StatTile({
-  icon,
-  label,
-  value,
-  highlight,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string | number;
-  highlight?: boolean;
-}) {
+function Tile({ href, label, value, note }: { href: string; label: string; value: string | number; note?: string }) {
   return (
-    <div className={`rounded-xl border p-4 ${highlight ? "border-brand bg-brand/5" : "border-border bg-surface"}`}>
-      <div className={`mb-2 flex items-center gap-1.5 text-xs ${highlight ? "text-brand" : "text-muted"}`}>
-        {icon} {label}
-      </div>
-      <p className={`text-2xl font-black ${highlight ? "text-brand" : ""}`}>{value}</p>
-    </div>
+    <Link href={href} className="rounded-xl border border-border bg-surface p-4 hover:border-border-strong">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-black">{typeof value === "number" ? value.toLocaleString("en-US") : value}</p>
+      {note && <p className="mt-1 text-xs text-muted">{note}</p>}
+    </Link>
   );
 }

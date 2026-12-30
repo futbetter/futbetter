@@ -17,7 +17,8 @@ import { LiveRefresher } from "@/components/LiveRefresher";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AdSlot } from "@/components/AdSlot";
-import { formatKickoff, isVotingLocked } from "@/lib/utils";
+import { KickoffTime } from "@/components/KickoffTime";
+import { isAwaitingResult, isVotingLocked } from "@/lib/utils";
 
 const EVENT_ICON: Record<string, string> = {
   GOAL: "⚽",
@@ -66,7 +67,8 @@ export default async function MatchPage({
 
   const locked = isVotingLocked(match.votingLocked, match.kickoffAt);
   const finished = match.status === "FINISHED";
-  const live = match.status === "LIVE";
+  const awaiting = isAwaitingResult(match);
+  const live = match.status === "LIVE" && !awaiting;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -103,7 +105,11 @@ export default async function MatchPage({
         <div className="p-6 pt-8">
           <div className="mb-4 flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gold">
             <span>{match.competition?.name ?? "Football"}</span>
-            {!live && !finished && <Countdown target={match.kickoffAt.toString()} />}
+            {awaiting ? (
+              <span className="text-muted">Result not added yet</span>
+            ) : (
+              !live && !finished && <Countdown target={match.kickoffAt.toString()} />
+            )}
           </div>
 
           <div className="grid grid-cols-3 items-center gap-4">
@@ -127,7 +133,7 @@ export default async function MatchPage({
               ) : (
                 <span className="text-2xl font-black text-muted">vs</span>
               )}
-              <p className="mt-2 text-sm font-semibold">{formatKickoff(new Date(match.kickoffAt))}</p>
+              <p className="mt-2 text-sm font-semibold"><KickoffTime date={match.kickoffAt.toISOString()} /></p>
               {match.venue && (
                 <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted">
                   <MapPin size={12} /> {match.venue}
@@ -186,9 +192,9 @@ export default async function MatchPage({
         </section>
       )}
 
-      <AdSlot code="AD_MATCH_TOP" className="my-8" />
+      <AdSlot code="AD_MATCH_TOP" className="mt-8" />
 
-      <div className="grid gap-8 lg:grid-cols-3">
+      <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
           {match.preview && (
             <section>

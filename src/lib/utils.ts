@@ -58,3 +58,13 @@ export function isKickedOff(kickoffAt: Date | string) {
 export function isVotingLocked(votingLocked: boolean, kickoffAt: Date | string) {
   return votingLocked || isKickedOff(kickoffAt);
 }
+
+/** A match is over about two hours after kick-off; after this long it needs a result. */
+export const MATCH_WINDOW_MS = 4 * 60 * 60 * 1000;
+
+export function isAwaitingResult(match: { status: string; kickoffAt: Date | string }) {
+  return (
+    (match.status === "SCHEDULED" || match.status === "LIVE") &&
+    Date.now() - new Date(match.kickoffAt).getTime() > MATCH_WINDOW_MS
+  );
+}

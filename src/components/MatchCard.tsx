@@ -2,7 +2,8 @@ import Link from "next/link";
 import { TeamBadge } from "./TeamBadge";
 import { Countdown } from "./Countdown";
 import { LiveScore, type LatestMatchEvent } from "./LiveScore";
-import { formatKickoff } from "@/lib/utils";
+import { KickoffTime } from "./KickoffTime";
+import { isAwaitingResult, isKickedOff } from "@/lib/utils";
 
 export interface MatchCardData {
   slug: string;
@@ -20,7 +21,8 @@ export interface MatchCardData {
 export function MatchCard({ match }: { match: MatchCardData }) {
   const kickoff = new Date(match.kickoffAt);
   const finished = match.status === "FINISHED";
-  const live = match.status === "LIVE";
+  const live = match.status === "LIVE" && !isAwaitingResult(match);
+  const awaiting = isAwaitingResult(match);
   const latestEvent = match.events?.[0] ?? null;
 
   return (
@@ -34,7 +36,7 @@ export function MatchCard({ match }: { match: MatchCardData }) {
         <span className="truncate text-[11px] font-bold uppercase tracking-wider text-muted transition group-hover:text-brand">
           {match.competitionName ?? "Football"}
         </span>
-        {match.isMatchOfTheDay && !live && <span className="tag tag-gold shrink-0">★ MOTD</span>}
+        {match.isMatchOfTheDay && !live && <span className="tag tag-gold shrink-0">★ Big match</span>}
         {live && <span className="tag tag-live shrink-0">● LIVE</span>}
       </div>
 
@@ -54,9 +56,13 @@ export function MatchCard({ match }: { match: MatchCardData }) {
           ) : (
             <>
               <span className="text-sm font-bold text-muted">
-                {formatKickoff(kickoff, { day: undefined, month: undefined })}
+                <KickoffTime date={kickoff.toISOString()} timeOnly />
               </span>
-              <Countdown target={kickoff.toISOString()} />
+              {awaiting ? (
+                <span className="text-xs font-semibold text-muted">Result not added yet</span>
+              ) : (
+                <Countdown target={kickoff.toISOString()} />
+              )}
             </>
           )}
         </div>
@@ -65,15 +71,15 @@ export function MatchCard({ match }: { match: MatchCardData }) {
       </div>
 
       <div className="flex items-center justify-between border-t border-border pt-3">
-        <span className="text-[11px] text-muted">{formatKickoff(kickoff)}</span>
+        <span className="text-[11px] text-muted"><KickoffTime date={kickoff.toISOString()} /></span>
         <span
           className={`tag transition ${
-            finished
+            finished || isKickedOff(kickoff)
               ? "text-muted group-hover:text-brand"
               : "tag-brand"
           }`}
         >
-          {finished ? "VIEW RESULT" : "PREDICT →"}
+          {finished ? "View result" : isKickedOff(kickoff) ? "View match" : "Preview and vote →"}
         </span>
       </div>
     </Link>

@@ -25,27 +25,52 @@ import {
 } from "lucide-react";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
 
-const NAV = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { href: "/admin/visitors", label: "Visitors", icon: BarChart3 },
-  { href: "/admin/articles", label: "Articles", icon: Newspaper },
-  { href: "/admin/matches", label: "Matches", icon: CalendarDays },
-  { href: "/admin/teams", label: "Teams", icon: Shield },
-  { href: "/admin/competitions", label: "Competitions", icon: Trophy },
-  { href: "/admin/ads", label: "Advertising", icon: Megaphone },
-  { href: "/admin/partners", label: "Partners", icon: Handshake },
-  { href: "/admin/pages", label: "Pages", icon: FileText },
-  { href: "/admin/users", label: "Users", icon: Users },
-  { href: "/admin/moderation", label: "Moderation", icon: ShieldAlert },
-  { href: "/admin/audit-log", label: "Audit Log", icon: ScrollText },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+const NAV_GROUPS = [
+  {
+    title: "Overview",
+    items: [
+      { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+      { href: "/admin/visitors", label: "Visitors", icon: BarChart3 },
+    ],
+  },
+  {
+    title: "Content",
+    items: [
+      { href: "/admin/matches", label: "Matches", icon: CalendarDays },
+      { href: "/admin/articles", label: "Articles", icon: Newspaper },
+      { href: "/admin/teams", label: "Teams", icon: Shield },
+      { href: "/admin/competitions", label: "Competitions", icon: Trophy },
+    ],
+  },
+  {
+    title: "People",
+    items: [
+      { href: "/admin/users", label: "Users", icon: Users },
+      { href: "/admin/moderation", label: "Comments and reports", icon: ShieldAlert },
+    ],
+  },
+  {
+    title: "Advertising",
+    items: [
+      { href: "/admin/ads", label: "Ads", icon: Megaphone },
+      { href: "/admin/partners", label: "Partners", icon: Handshake },
+    ],
+  },
+  {
+    title: "Site",
+    items: [
+      { href: "/admin/pages", label: "Pages", icon: FileText },
+      { href: "/admin/settings", label: "Settings", icon: Settings },
+      { href: "/admin/audit-log", label: "Change history", icon: ScrollText },
+    ],
+  },
 ];
 
 const MOBILE_TABS = [
   { href: "/admin", label: "Home", icon: LayoutDashboard, exact: true },
   { href: "/admin/articles", label: "Articles", icon: Newspaper },
   { href: "/admin/matches", label: "Matches", icon: CalendarDays },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
+  { href: "/admin/visitors", label: "Visitors", icon: BarChart3 },
 ];
 
 function isActive(pathname: string, href: string, exact?: boolean) {
@@ -79,9 +104,8 @@ export function AdminShell({
               <Menu size={22} />
             </button>
             <Link href="/admin" className="flex items-center gap-2 lg:hidden">
-              <span className="flex h-7 w-7 items-center justify-center rounded bg-brand text-sm font-black text-black">
-                F
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-mark.png" alt="" width={39} height={28} />
               <span className="font-black">Admin</span>
             </Link>
           </div>
@@ -131,7 +155,7 @@ export function AdminShell({
         {/* Mobile bottom tab bar */}
         <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-surface lg:hidden">
           {MOBILE_TABS.map((item) => {
-            const active = isActive(pathname, item.href, item.exact);
+            const active = isActive(pathname, item.href, "exact" in item);
             return (
               <Link
                 key={item.href}
@@ -155,22 +179,24 @@ function SidebarContent({ pathname, onNavigate }: { pathname: string; onNavigate
   return (
     <>
       <div className="hidden h-14 items-center gap-2 border-b border-border px-4 lg:flex">
-        <span className="flex h-7 w-7 items-center justify-center rounded bg-brand text-sm font-black text-black">
-          F
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-mark.png" alt="" width={39} height={28} />
         <span className="font-black">
           Fut<span className="text-brand">Better</span> Admin
         </span>
       </div>
-      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
-        {NAV.map((item) => {
-          const active = isActive(pathname, item.href, item.exact);
+      <nav className="flex-1 overflow-y-auto p-3">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title} className="mb-4">
+            <p className="mb-1 px-3 text-xs font-semibold text-muted">{group.title}</p>
+            {group.items.map((item) => {
+          const active = isActive(pathname, item.href, "exact" in item);
           return (
             <Link
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                 active ? "bg-brand/10 text-brand" : "text-foreground/80 hover:bg-surface-2"
               }`}
             >
@@ -179,6 +205,8 @@ function SidebarContent({ pathname, onNavigate }: { pathname: string; onNavigate
             </Link>
           );
         })}
+          </div>
+        ))}
       </nav>
     </>
   );

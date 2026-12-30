@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/settings";
-import { Send, Music2 } from "lucide-react";
+import { Logo } from "./Logo";
+import { YOUTUBE_URL } from "@/lib/nav";
+import { Send, Music2, Play } from "lucide-react";
 import { XIcon, InstagramIcon } from "@/components/icons/SocialIcons";
 
 const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Platform",
+    title: "Football",
     links: [
-      { href: "/", label: "Home" },
       { href: "/news", label: "News" },
       { href: "/analysis", label: "Analysis" },
       { href: "/matches", label: "Matches" },
@@ -44,16 +45,12 @@ export async function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand font-black text-black">
-                F
-              </span>
-              <span className="text-lg font-black">
-                Fut<span className="text-brand">Better</span>
-              </span>
-            </Link>
+            <Logo />
             <p className="mt-3 max-w-xs text-sm text-muted">{settings.slogan}</p>
             <div className="mt-4 flex gap-3">
+              <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="text-muted hover:text-brand" aria-label="YouTube">
+                <Play size={18} />
+              </a>
               <a href={settings.socialTelegram} target="_blank" rel="noreferrer" className="text-muted hover:text-brand" aria-label="Telegram">
                 <Send size={18} />
               </a>

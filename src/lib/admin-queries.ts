@@ -10,49 +10,43 @@ import {
   comments,
   reports,
 } from "@/lib/db/schema";
-import { sql, desc, gte, eq } from "drizzle-orm";
+import { and, sql, desc, gte, eq, isNotNull } from "drizzle-orm";
+
+const count = sql<number>`count(*)::int`;
 
 export async function getDashboardStats() {
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
-
-  const [
-    [{ count: totalUsers }],
-    [{ count: newUsersToday }],
-    [{ count: totalVotes }],
-    [{ count: totalArticles }],
-    [{ count: totalMatches }],
-    [{ sum: adClicks }],
-    [{ sum: adImpressions }],
-    [{ sum: affiliateClicks }],
-    [{ correct, total }],
-  ] = await Promise.all([
-    db.select({ count: sql<number>`count(*)::int` }).from(users),
-    db.select({ count: sql<number>`count(*)::int` }).from(users).where(gte(users.createdAt, startOfDay)),
-    db.select({ count: sql<number>`count(*)::int` }).from(votes),
-    db.select({ count: sql<number>`count(*)::int` }).from(articles),
-    db.select({ count: sql<number>`count(*)::int` }).from(matches),
-    db.select({ sum: sql<number>`coalesce(sum(${adSlots.clicks}),0)::int` }).from(adSlots),
-    db.select({ sum: sql<number>`coalesce(sum(${adSlots.impressions}),0)::int` }).from(adSlots),
-    db.select({ sum: sql<number>`coalesce(sum(${affiliateCampaigns.clicks}),0)::int` }).from(affiliateCampaigns),
+  const weekAgo = new Date(Date.now() - 7 * 86_400_000);
+  const [[u], [newUsers], [v], [ads], [partners], [pending], [open], [latest]] = await Promise.all([
+    db.select({ n: count }).from(users).where(eq(users.role, "USER")),
+    db.select({ n: count }).from(users).where(and(eq(users.role, "USER"), gte(users.createdAt, weekAgo))),
+    db.select({ n: count }).from(votes),
     db
       .select({
-        correct: sql<number>`coalesce(sum(${users.correctPredictions}),0)::int`,
-        total: sql<number>`coalesce(sum(${users.totalPredictions}),0)::int`,
+        views: sql<number>`coalesce(sum(${adSlots.impressions}),0)::int`,
+        clicks: sql<number>`coalesce(sum(${adSlots.clicks}),0)::int`,
       })
-      .from(users),
+      .from(adSlots),
+    db.select({ clicks: sql<number>`coalesce(sum(${affiliateCampaigns.clicks}),0)::int` }).from(affiliateCampaigns),
+    db.select({ n: count }).from(comments).where(eq(comments.status, "PENDING")),
+    db.select({ n: count }).from(reports).where(eq(reports.status, "OPEN")),
+    db
+      .select({ at: articles.publishAt })
+      .from(articles)
+      .where(and(eq(articles.status, "PUBLISHED"), isNotNull(articles.publishAt)))
+      .orderBy(desc(articles.publishAt))
+      .limit(1),
   ]);
 
   return {
-    totalUsers,
-    newUsersToday,
-    totalVotes,
-    totalArticles,
-    totalMatches,
-    adClicks,
-    adImpressions,
-    affiliateClicks,
-    predictionAccuracy: total > 0 ? Math.round((correct / total) * 1000) / 10 : 0,
+    members: u.n,
+    newMembers: newUsers.n,
+    votes: v.n,
+    adViews: ads.views,
+    adClicks: ads.clicks,
+    partnerClicks: partners.clicks,
+    pendingComments: pending.n,
+    openReports: open.n,
+    daysSinceArticle: latest?.at ? Math.floor((Date.now() - latest.at.getTime()) / 86_400_000) : null,
   };
 }
 

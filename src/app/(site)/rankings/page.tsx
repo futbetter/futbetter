@@ -16,7 +16,7 @@ export default async function RankingsPage() {
     <div className="mx-auto max-w-4xl px-4 py-8">
       <h1 className="mb-2 text-3xl font-black">Rankings</h1>
       <p className="mb-8 text-sm text-muted">
-        Ranked by prediction accuracy and consistency — not just volume. Minimum 5 predictions to qualify.
+        Vote on matches and see how often you are right. You need at least 5 predictions to appear here.
       </p>
 
       <div className="grid gap-8 md:grid-cols-2">
@@ -41,7 +41,7 @@ export default async function RankingsPage() {
                 </Link>
               </li>
             ))}
-            {byAccuracy.length === 0 && <p className="text-sm text-muted">Not enough data yet.</p>}
+            {byAccuracy.length === 0 && <p className="text-sm text-muted">Nobody has 5 predictions yet.</p>}
           </ol>
         </section>
 
@@ -64,7 +64,7 @@ export default async function RankingsPage() {
                 </Link>
               </li>
             ))}
-            {byStreak.length === 0 && <p className="text-sm text-muted">Not enough data yet.</p>}
+            {byStreak.length === 0 && <p className="text-sm text-muted">No winning streaks yet.</p>}
           </ol>
         </section>
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Mail, Send, Music2 } from "lucide-react";
 import { XIcon, InstagramIcon } from "@/components/icons/SocialIcons";
 import { getSiteSettings } from "@/lib/settings";
@@ -28,7 +29,7 @@ export default async function ContactPage() {
 
       <p className="mt-8 text-xs text-muted">
         Looking to advertise or sponsor a match? Visit our{" "}
-        <a href="/advertise" className="text-brand hover:underline">Advertise</a> page for packages and audience stats.
+        <Link href="/advertise" className="text-brand hover:underline">Advertise</Link> page for packages and audience stats.
       </p>
     </div>
   );

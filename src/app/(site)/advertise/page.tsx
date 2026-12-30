@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/lib/settings";
 import { getCompetitions } from "@/lib/queries";
 
 export const metadata: Metadata = {
@@ -46,22 +45,8 @@ const PACKAGES = [
   },
 ];
 
-function formatNumber(n: number) {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return `${n}`;
-}
-
 export default async function AdvertisePage() {
-  const settings = await getSiteSettings();
   const competitions = await getCompetitions();
-
-  const stats = [
-    { label: "Monthly Users", value: settings.monthlyUsers },
-    { label: "Monthly Page Views", value: settings.monthlyPageViews },
-    { label: "Telegram Audience", value: settings.telegramAudience },
-    { label: "Social Reach", value: settings.socialReach },
-  ];
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
@@ -71,22 +56,11 @@ export default async function AdvertisePage() {
         us to put your brand in front of an engaged, football-first audience.
       </p>
 
-      <section className="mb-12">
-        <h2 className="mb-4 text-lg font-bold">Our Audience</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="card p-4 text-center">
-              <p className="text-2xl font-black text-brand">{formatNumber(s.value)}</p>
-              <p className="mt-1 text-[11px] text-muted">{s.label}</p>
-            </div>
-          ))}
-        </div>
-        {competitions.length > 0 && (
-          <p className="mt-4 text-xs text-muted">
-            Popular competitions we cover: {competitions.map((c) => c.name).join(", ")}.
-          </p>
-        )}
-      </section>
+      {competitions.length > 0 && (
+        <p className="mb-12 text-sm text-muted">
+          Competitions we cover: {competitions.map((c) => c.name).join(", ")}.
+        </p>
+      )}
 
       <section className="mb-12">
         <h2 className="mb-4 text-lg font-bold">Advertising Formats</h2>

@@ -11,25 +11,21 @@ export async function AdSlot({ code, className }: { code: string; className?: st
       <a href={clickHref} target="_blank" rel="noreferrer sponsored" className="block">
         {ad.html ? (
           <div dangerouslySetInnerHTML={{ __html: ad.html }} />
-        ) : ad.desktopImageUrl ? (
+        ) : (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={ad.desktopImageUrl}
+              src={ad.desktopImageUrl ?? undefined}
               alt={ad.name}
               className="hidden w-full object-cover sm:block"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={ad.mobileImageUrl ?? ad.desktopImageUrl}
+              src={ad.mobileImageUrl ?? ad.desktopImageUrl ?? undefined}
               alt={ad.name}
               className="block w-full object-cover sm:hidden"
             />
           </>
-        ) : (
-          <div className="flex h-16 items-center justify-center text-xs font-semibold text-muted">
-            Advertise here — {code}
-          </div>
         )}
       </a>
       <p className="px-2 py-1 text-center text-[9px] uppercase tracking-wider text-muted">
