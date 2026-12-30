@@ -5,7 +5,7 @@ import { ShareButtons } from "./ShareButtons";
 import { VoteWidget } from "./VoteWidget";
 import { getVoteTally } from "@/lib/actions/votes";
 import { formatKickoff, isVotingLocked } from "@/lib/utils";
-import { photoBySrc } from "@/lib/photos";
+import { coverCredits } from "@/lib/photos";
 import { AdSlot } from "./AdSlot";
 import { PhotoCredit } from "./PhotoCredit";
 
@@ -39,7 +39,7 @@ interface ArticleViewProps {
 
 export async function ArticleView({ article }: ArticleViewProps) {
   const date = article.publishAt ?? article.createdAt;
-  const photo = photoBySrc(article.coverImage);
+  const photo = coverCredits(article.coverImage);
   const basePath = article.type === "NEWS" ? "news" : "analysis";
   const tally = article.showPredictionBox && article.relatedMatch
     ? await getVoteTally(article.relatedMatch.id)
@@ -76,7 +76,7 @@ export async function ArticleView({ article }: ArticleViewProps) {
           className={`${photo ? "mb-2" : "mb-6"} aspect-video w-full rounded-xl object-cover`}
         />
       )}
-      {photo && <PhotoCredit photo={photo} className="mb-6" />}
+      {photo && <PhotoCredit {...photo} className="mb-6" />}
 
       <AdSlot code="AD_ARTICLE_TOP" className="mb-6" />
 

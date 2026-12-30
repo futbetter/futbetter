@@ -1,22 +1,29 @@
-import type { Photo } from "@/lib/photos";
+import type { Credit } from "@/lib/photos";
 
-/** The licences ask for the author, the licence and a link to the original. */
-export function PhotoCredit({ photo, className = "" }: { photo: Photo; className?: string }) {
+const link = "underline hover:text-brand";
+
+/** The licences ask for the author, the licence, a link to the original and a word on what we changed. */
+export function PhotoCredit({ credits, edited = false, className = "" }: { credits: Credit[]; edited?: boolean; className?: string }) {
   return (
     <p className={`text-xs text-muted ${className}`}>
-      {photo.what}. Photo:{" "}
-      <a href={photo.page} target="_blank" rel="noreferrer" className="underline hover:text-brand">
-        {photo.artist}
-      </a>
-      ,{" "}
-      {photo.licenseUrl ? (
-        <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-brand">
-          {photo.license}
-        </a>
-      ) : (
-        photo.license
-      )}
-      , cropped
+      {credits.map((c) => (
+        <span key={c.page}>
+          {c.what}. Photo:{" "}
+          <a href={c.page} target="_blank" rel="noreferrer" className={link}>
+            {c.artist}
+          </a>
+          ,{" "}
+          {c.licenseUrl ? (
+            <a href={c.licenseUrl} target="_blank" rel="noreferrer" className={link}>
+              {c.license}
+            </a>
+          ) : (
+            c.license
+          )}
+          .{" "}
+        </span>
+      ))}
+      {edited ? "Cropped and edited by FutBetter." : "Cropped."}
     </p>
   );
 }

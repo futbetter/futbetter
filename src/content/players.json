@@ -1,0 +1,61 @@
+{
+  "/players/donnarumma-endrick.jpg": [
+    {
+      "what": "Gianluigi Donnarumma with Italy, 2025",
+      "artist": "MichaelEmilio, close-up by Danyele",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_B_33_-_Gianluigi_Donnarumma_(close-up).jpg"
+    },
+    {
+      "what": "Endrick with Brazil, 2026",
+      "artist": "YantsImages",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg"
+    }
+  ],
+  "/players/kerkez-van-dijk.jpg": [
+    {
+      "what": "Virgil van Dijk, January 2026",
+      "artist": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Virgil_van_Dijk_04012026_(2).jpg"
+    },
+    {
+      "what": "Milos Kerkez, January 2026",
+      "artist": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Milos_Kerkez_04012026_(1).jpg"
+    }
+  ],
+  "/players/saka.jpg": [
+    {
+      "what": "Bukayo Saka, 2025",
+      "artist": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:1_bukayo_saka_arsenal_2025_(cropped).jpg"
+    }
+  ],
+  "/players/mount.jpg": [
+    {
+      "what": "Mason Mount at Old Trafford, 2023",
+      "artist": "Colesy2024",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Mason_Mount_Manchester_United_Signing_Day.jpg"
+    }
+  ],
+  "/players/rashford.jpg": [
+    {
+      "what": "Marcus Rashford (in red, 11) with England, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Marcus_Rashford_Cristian_Martinez_England_v_Panama_27_June_26-077.jpg"
+    }
+  ]
+}

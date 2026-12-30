@@ -27,7 +27,7 @@ export const PREPARED_NEWS: PreparedArticle[] = [
     subtitle: "The window opens on Friday. Here is what the papers say about five big names.",
     category: "Rumours",
     publishAt: "2026-12-30T04:32:00Z",
-    cover: "/photos/ac-milan.jpg",
+    cover: "/players/donnarumma-endrick.jpg",
     tags: ["Rumours", "Inter", "AC Milan", "Real Madrid"],
     body: `None of these moves is confirmed by a club. This is what the media report.
 
@@ -57,7 +57,7 @@ Corriere dello Sport links the winger with a move to Rome.${source(["ESPN", "htt
     subtitle: "A striker and a centre-back are the priorities, ESPN reports. Money is tight.",
     category: "Rumours",
     publishAt: "2026-12-30T04:31:00Z",
-    cover: "/photos/manchester-united.jpg",
+    cover: "/players/rashford.jpg",
     tags: ["Rumours", "Manchester United"],
     body: `Manchester United are 17th and need help. ESPN expects two signings in January, perhaps three, with a centre-forward and a centre-back first on the list. Nothing here is confirmed by the club.
 
@@ -78,7 +78,7 @@ ESPN names Joshua Zirkzee, Lisandro Martinez and Amad Diallo among the players w
     subtitle: "He has 10 goals in 18 games. Espanyol say he is not for sale.",
     category: "Rumours",
     publishAt: "2026-12-30T04:30:00Z",
-    cover: "/photos/everton.jpg",
+    cover: "/players/everton-tottenham.jpg",
     tags: ["Rumours", "Everton", "Tottenham"],
     body: `Everton and Tottenham are thinking about paying the release clause of Espanyol striker Roberto Fernandez, the Spanish newspaper Sport reports. He is 24 and has scored 10 goals in 18 games this season.
 
@@ -92,7 +92,7 @@ Espanyol do not want to sell. Sporting director Monchi said this month that the 
     subtitle: "Djylian N'Guessan, 18, joins from Saint-Etienne but will not play at Anfield yet.",
     category: "Transfers",
     publishAt: "2026-12-30T04:29:00Z",
-    cover: "/photos/liverpool.jpg",
+    cover: "/players/liverpool.jpg",
     tags: ["Transfers", "Liverpool", "Premier League"],
     body: `The January window opens on Friday, 1 January, and closes on 1 February. One Premier League deal is already done.
 
@@ -196,7 +196,7 @@ You can follow every score live on our [matches page](/matches).${source(["Sport
     subtitle: "Villa are unbeaten in 13 league games and only two points behind their visitors.",
     category: "Injuries",
     publishAt: "2026-12-30T03:06:00Z",
-    cover: "/news/aston-villa-liverpool.jpg",
+    cover: "/players/kerkez-van-dijk.jpg",
     tags: ["Aston Villa", "Liverpool", "Premier League"],
     match: { home: "aston-villa", away: "liverpool" },
     body: `Aston Villa will go above Liverpool if they win at Villa Park on Wednesday (20:15 GMT). Villa have 28 points and Liverpool 30.
@@ -215,7 +215,7 @@ Unai Emery's team have won three in a row and have not lost in 13 league games. 
     subtitle: "Fulham have lost three in a row without scoring.",
     category: "Injuries",
     publishAt: "2026-12-30T03:04:00Z",
-    cover: "/news/fulham-arsenal.jpg",
+    cover: "/players/saka.jpg",
     tags: ["Fulham", "Arsenal", "Premier League"],
     match: { home: "fulham", away: "arsenal" },
     body: `Arsenal finish 2026 at Craven Cottage on Wednesday (19:30 GMT), top of the table and sure to stay there overnight. They drew 1-1 at Crystal Palace on Sunday.
@@ -234,7 +234,7 @@ Fulham are in the bottom three. They have lost their last three league games wit
     subtitle: "Mauricio Pochettino says his injured players will be checked day by day.",
     category: "Injuries",
     publishAt: "2026-12-30T03:02:00Z",
-    cover: "/news/manchester-united-sunderland.jpg",
+    cover: "/players/mount.jpg",
     tags: ["Manchester United", "Sunderland", "Premier League"],
     match: { home: "manchester-united", away: "sunderland" },
     body: `Lisandro Martinez trained on Tuesday and could return when Manchester United play Sunderland at Old Trafford on Wednesday (19:30 GMT). The defender had been out for three weeks.

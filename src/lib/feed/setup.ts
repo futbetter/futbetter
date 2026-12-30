@@ -97,7 +97,12 @@ async function publishArticles() {
         relatedMatchId,
         showPredictionBox: relatedMatchId !== null,
       })
-      .onConflictDoNothing({ target: articles.slug });
+      // The text stays as it is once it is out. A better picture replaces ours, but not one chosen in the admin.
+      .onConflictDoUpdate({
+        target: articles.slug,
+        set: { coverImage: a.cover },
+        setWhere: sql`${articles.coverImage} ~ '^/(photos|news|players)/' and ${articles.coverImage} <> ${a.cover}`,
+      });
   }
 }
 

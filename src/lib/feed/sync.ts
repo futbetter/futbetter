@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { and, asc, eq, gte, inArray, lte, notInArray, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { competitions, feedLinks, feedMatches, feedState, matchEvents, matches, teams } from "@/lib/db/schema";
@@ -446,7 +447,8 @@ async function nextLeague() {
 async function publishNewContent() {
   if (await claim("banner:stake-2", 3650 * DAY)) await updateStakeBanner();
   if (!(await db.select().from(feedState).where(eq(feedState.key, "english-premier-league"))).length) return;
-  const key = `content:${PREPARED_NEWS[0].slug}:${PREPARED_NEWS.length}:${PREDICTIONS.length}`;
+  const covers = createHash("sha256").update(PREPARED_NEWS.map((a) => a.cover).join()).digest("hex").slice(0, 8);
+  const key = `content:${PREPARED_NEWS[0].slug}:${PREPARED_NEWS.length}:${PREDICTIONS.length}:${covers}`;
   if (!(await claim(key, 3650 * DAY))) return;
   try {
     await publishContent();

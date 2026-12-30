@@ -263,7 +263,7 @@ export default async function MatchPage({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ground.src} alt={ground.what} className="aspect-video w-full rounded-xl object-cover" />
               <figcaption className="mt-2">
-                <PhotoCredit photo={ground} />
+                <PhotoCredit credits={[ground]} />
               </figcaption>
             </figure>
           )}
