@@ -7,10 +7,9 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { PickCards } from "@/components/Tips";
 import { StakeBanner } from "@/components/StakeBanner";
 import { VoteWidget } from "@/components/VoteWidget";
-import { TeamBadge } from "@/components/TeamBadge";
 import { Countdown } from "@/components/Countdown";
-import { KickoffTime } from "@/components/KickoffTime";
-import { LiveScore } from "@/components/LiveScore";
+import { Scoreboard } from "@/components/Scoreboard";
+import { SectionTitle } from "@/components/SectionTitle";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { Headlines } from "@/components/Headlines";
 import { AdSlot } from "@/components/AdSlot";
@@ -30,6 +29,7 @@ export default async function HomePage() {
     getPicks(3),
   ]);
   const live = featured?.status === "LIVE";
+  const hasAnalysis = !!(featured?.homeForm || featured?.awayForm || featured?.h2hNotes);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -42,15 +42,15 @@ export default async function HomePage() {
         <p className="mt-3 max-w-xl text-muted">
           Follow the top leagues live, read the news, then vote for who you think will win.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/matches" className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-black hover:bg-brand-dark">
+        <div className="mt-5 grid gap-2.5 min-[375px]:grid-cols-2 sm:flex">
+          <Link href="/matches" className="btn-angled">
             Live scores
           </Link>
           <a
             href={YOUTUBE_URL}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-border-strong px-5 py-2.5 text-sm font-bold hover:bg-surface"
+            className="btn-angled-outline"
           >
             Watch on YouTube
           </a>
@@ -61,41 +61,20 @@ export default async function HomePage() {
 
       {featured && tally && (
         <section className="mb-12">
-          <SectionHeader title={live ? "Live now" : "Next big match"} />
+          <SectionTitle>{live ? "Live now" : "Next big match"}</SectionTitle>
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className={`card relative p-6 lg:col-span-2 ${live ? "live-border" : ""}`}>
-              <div className="mb-5 flex items-center justify-between text-sm">
+            <div className={`card relative p-4 pt-5 sm:p-6 lg:col-span-2 ${live ? "live-border" : ""}`}>
+              <div className="mb-5 flex items-center justify-between gap-3 text-sm">
                 <span className="font-semibold text-muted">{featured.competition?.name ?? "Football"}</span>
                 {!live && <Countdown target={featured.kickoffAt.toString()} />}
               </div>
-              <div className="grid grid-cols-3 items-center gap-4 text-center">
-                <FeaturedTeam team={featured.homeTeam} />
-                <div>
-                  {live ? (
-                    <LiveScore
-                      status={featured.status}
-                      homeScore={featured.homeScore}
-                      awayScore={featured.awayScore}
-                      homeTeamName={featured.homeTeam.name}
-                      awayTeamName={featured.awayTeam.name}
-                      latestEvent={featured.events?.[0] ?? null}
-                      size="lg"
-                    />
-                  ) : (
-                    <span className="text-2xl font-black text-muted">vs</span>
-                  )}
-                  <p className="mt-2 text-sm font-semibold">
-                    <KickoffTime date={featured.kickoffAt.toISOString()} />
-                  </p>
-                  {featured.venue && <p className="text-xs text-muted">{featured.venue}</p>}
-                </div>
-                <FeaturedTeam team={featured.awayTeam} />
-              </div>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={`/match/${featured.slug}`} className="btn-angled">
+              <Scoreboard match={featured} showScore={live} />
+              {/* On a phone: the main button across, the other two side by side under it. */}
+              <div className="mt-6 grid gap-2.5 min-[375px]:grid-cols-2 sm:flex sm:justify-center">
+                <Link href={`/match/${featured.slug}`} className="btn-angled min-[375px]:col-span-2">
                   Open the match <ArrowRight size={15} />
                 </Link>
-                {(featured.homeForm || featured.awayForm || featured.h2hNotes) && (
+                {hasAnalysis && (
                   <Link href={`/match/${featured.slug}#analysis`} className="btn-angled-outline">
                     Read analysis
                   </Link>
@@ -104,9 +83,9 @@ export default async function HomePage() {
                   href="https://stake.com/?c=bo4ixMU7"
                   target="_blank"
                   rel="noopener sponsored"
-                  className="btn-angled !bg-[#00e701] !text-black hover:!brightness-110"
+                  className={`btn-angled btn-stake ${hasAnalysis ? "" : "min-[375px]:col-span-2"}`}
                 >
-                  BET ON STAKE ↗
+                  Bet on Stake ↗
                 </a>
               </div>
             </div>
@@ -123,7 +102,7 @@ export default async function HomePage() {
 
       {picks.length > 0 && (
         <section className="mb-12">
-          <SectionHeader title="Predictions: low and high risk" />
+          <SectionTitle>Predictions: low and high risk</SectionTitle>
           <PickCards picks={picks} />
         </section>
       )}
@@ -134,14 +113,14 @@ export default async function HomePage() {
 
       {upcoming.length > 0 && (
         <section className="mb-12">
-          <SectionHeader title="Upcoming matches" href="/matches" />
+          <SectionTitle href="/matches">Upcoming matches</SectionTitle>
           <MatchGrid matches={upcoming} />
         </section>
       )}
 
       {results.length > 0 && (
         <section className="mb-12">
-          <SectionHeader title="Latest results" href="/results" />
+          <SectionTitle href="/results">Latest results</SectionTitle>
           <MatchGrid matches={results} />
         </section>
       )}
@@ -153,7 +132,7 @@ export default async function HomePage() {
       <div className="grid items-start gap-8 lg:grid-cols-2">
         {trending.length > 0 && (
           <section>
-            <SectionHeader title="Most read" />
+            <SectionTitle>Most read</SectionTitle>
             <ol className="card space-y-3 p-4">
               {trending.map((a, i) => (
                 <li key={a.id}>
@@ -175,15 +154,6 @@ export default async function HomePage() {
       <AdSlot code="AD_HOME_SIDEBAR" className="mt-10" />
 
       <Headlines limit={5} className="mt-12" />
-    </div>
-  );
-}
-
-function FeaturedTeam({ team }: { team: { name: string; logoUrl: string | null; primaryColor: string | null } }) {
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <TeamBadge name={team.name} logoUrl={team.logoUrl} color={team.primaryColor} size={72} />
-      <span className="font-bold">{team.name}</span>
     </div>
   );
 }
@@ -210,25 +180,12 @@ function ArticleSection({
   if (articles.length === 0) return null;
   return (
     <section className="mb-12">
-      <SectionHeader title={title} href={href} />
+      <SectionTitle href={href}>{title}</SectionTitle>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
           <ArticleCard key={a.id} article={{ ...a, publishAt: a.publishAt?.toString() }} />
         ))}
       </div>
     </section>
-  );
-}
-
-function SectionHeader({ title, href }: { title: string; href?: string }) {
-  return (
-    <div className="mb-4 flex items-center justify-between">
-      <h2 className="text-xl font-black">{title}</h2>
-      {href && (
-        <Link href={href} className="flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-          View all <ArrowRight size={14} />
-        </Link>
-      )}
-    </div>
   );
 }

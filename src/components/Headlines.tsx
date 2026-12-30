@@ -1,5 +1,6 @@
 import { getHeadlines } from "@/lib/headlines";
 import { ExternalLink } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
 import { PageRefresher } from "./PageRefresher";
 
 /** The newest stories from ESPN, linked to the source. */
@@ -9,10 +10,7 @@ export async function Headlines({ limit, className = "" }: { limit: number; clas
   return (
     <section className={className}>
       <PageRefresher everyMs={120_000} />
-      <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-black">More football news from ESPN</h2>
-        <span className="hidden text-sm text-muted sm:block">Opens on espn.com</span>
-      </div>
+      <SectionTitle>More football news from ESPN</SectionTitle>
       <ul className="overflow-hidden rounded-xl border border-border bg-surface">
         {list.map((h) => (
           <li key={h.url} className="border-b border-border last:border-0">

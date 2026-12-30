@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionTitle } from "@/components/SectionTitle";
 import { notFound } from "next/navigation";
 import { getCompetitionBySlug, getMatchesForCompetition } from "@/lib/queries";
 import { MatchCard } from "@/components/MatchCard";
@@ -42,7 +43,7 @@ export default async function CompetitionPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <LiveRefresher active={hasLive} />
-      <div className="card mb-8 flex items-center gap-4 p-6">
+      <div className="card mb-8 flex items-center gap-4 p-4 sm:p-6">
         <TeamBadge name={competition.name} logoUrl={competition.logoUrl} size={64} />
         <div>
           <h1 className="text-2xl font-black">{competition.name}</h1>
@@ -55,7 +56,7 @@ export default async function CompetitionPage({
       {league && (
         <div className="mb-10 grid items-start gap-8 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
-            <h2 className="text-xl font-black">Table</h2>
+            <SectionTitle>Table</SectionTitle>
             {league.groups.map((g) => (
               <div key={g.name}>
                 {g.name && <h3 className="mb-2 font-bold">{g.name}</h3>}
@@ -67,7 +68,7 @@ export default async function CompetitionPage({
         </div>
       )}
 
-      <h2 className="mb-4 text-lg font-bold">Fixtures</h2>
+      <SectionTitle>Fixtures</SectionTitle>
       <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {upcoming.map((m) => (
           <MatchCard key={m.id} match={{ ...m, competitionName: competition.name, kickoffAt: m.kickoffAt.toString() }} />
@@ -77,7 +78,7 @@ export default async function CompetitionPage({
 
       {finished.length > 0 && (
         <>
-          <h2 className="mb-4 text-lg font-bold">Results</h2>
+          <SectionTitle>Results</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {finished.map((m) => (
               <MatchCard key={m.id} match={{ ...m, competitionName: competition.name, kickoffAt: m.kickoffAt.toString() }} />

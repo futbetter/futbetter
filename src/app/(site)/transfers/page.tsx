@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionTitle } from "@/components/SectionTitle";
 import { getArticles } from "@/lib/queries";
 import { DEALS, RUMOURS } from "@/lib/nav";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -31,8 +32,8 @@ export default async function TransfersPage() {
 function Group({ title, note, articles }: { title: string; note: string; articles: Awaited<ReturnType<typeof getArticles>> }) {
   return (
     <section className="mb-12">
-      <h2 className="text-xl font-black">{title}</h2>
-      <p className="mb-4 text-sm text-muted">{note}</p>
+      <SectionTitle>{title}</SectionTitle>
+      <p className="-mt-2 mb-4 text-sm text-muted">{note}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
           <ArticleCard key={a.id} article={{ ...a, publishAt: a.publishAt?.toString() }} />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionTitle } from "@/components/SectionTitle";
 import Link from "next/link";
 import { getCompetitions } from "@/lib/queries";
 
@@ -49,7 +50,7 @@ export default async function AdvertisePage() {
   const competitions = await getCompetitions();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
+    <div className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="mb-3 text-3xl font-black">Advertise with FutBetter</h1>
       <p className="mb-10 max-w-2xl text-sm text-muted">
         FutBetter reaches football fans through news, analysis, predictions and community voting. Partner with
@@ -63,7 +64,7 @@ export default async function AdvertisePage() {
       )}
 
       <section className="mb-12">
-        <h2 className="mb-4 text-lg font-bold">Advertising Formats</h2>
+        <SectionTitle>Advertising Formats</SectionTitle>
         <div className="grid gap-2 sm:grid-cols-2">
           {FORMATS.map((f) => (
             <div key={f} className="card px-4 py-3 text-sm">
@@ -74,7 +75,7 @@ export default async function AdvertisePage() {
       </section>
 
       <section className="mb-12">
-        <h2 className="mb-4 text-lg font-bold">Partner Packages</h2>
+        <SectionTitle>Partner Packages</SectionTitle>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PACKAGES.map((p) => (
             <div
@@ -92,12 +93,12 @@ export default async function AdvertisePage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-brand/40 bg-brand/5 p-8 text-center">
+      <section className="rounded-2xl border border-brand/40 bg-brand/5 p-6 text-center sm:p-8">
         <h2 className="mb-2 text-xl font-black">Let&apos;s work together</h2>
         <p className="mb-4 text-sm text-muted">
           Contact us to discuss packages, availability and custom campaigns.
         </p>
-        <Link href="/contact" className="inline-block rounded-lg bg-brand px-6 py-2.5 text-sm font-bold text-black">
+        <Link href="/contact" className="btn-angled">
           Contact Us
         </Link>
       </section>

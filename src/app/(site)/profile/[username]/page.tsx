@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionTitle } from "@/components/SectionTitle";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Flame, Target, TrendingUp } from "lucide-react";
@@ -58,32 +59,32 @@ export default async function ProfilePage({
         <StatCard icon={<Flame size={16} />} label="Best Streak" value={user.bestStreak} />
       </div>
 
-      <h2 className="mb-4 text-lg font-bold">Prediction History</h2>
+      <SectionTitle>Prediction History</SectionTitle>
       <div className="overflow-x-auto rounded-xl border border-border">
-        <table className="w-full min-w-[500px] text-left text-sm">
-          <thead className="bg-surface-2 text-xs uppercase text-muted">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-surface-2 text-xs text-muted">
             <tr>
-              <th className="px-4 py-3">Match</th>
-              <th className="px-4 py-3">Prediction</th>
-              <th className="px-4 py-3">Result</th>
-              <th className="px-4 py-3">Outcome</th>
+              <th className="px-2 py-3 sm:px-4">Match</th>
+              <th className="px-2 py-3 sm:px-4">Prediction</th>
+              <th className="px-2 py-3 sm:px-4">Result</th>
+              <th className="px-2 py-3 sm:px-4">Outcome</th>
             </tr>
           </thead>
           <tbody>
             {history.map((h) => (
               <tr key={h.id} className="border-t border-border">
-                <td className="px-4 py-3">
+                <td className="px-2 py-3 sm:px-4">
                   <Link href={`/match/${h.match.slug}`} className="flex items-center gap-2 hover:text-brand">
                     <TeamBadge name={h.match.homeTeam.name} logoUrl={h.match.homeTeam.logoUrl} size={20} />
                     <span className="text-xs">vs</span>
                     <TeamBadge name={h.match.awayTeam.name} logoUrl={h.match.awayTeam.logoUrl} size={20} />
                   </Link>
                 </td>
-                <td className="px-4 py-3">{h.choice}</td>
-                <td className="px-4 py-3">
+                <td className="px-2 py-3 sm:px-4">{h.choice}</td>
+                <td className="px-2 py-3 sm:px-4">
                   {h.match.homeScore != null ? `${h.match.homeScore}-${h.match.awayScore}` : "—"}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-2 py-3 sm:px-4">
                   <span className={`font-bold ${h.correct ? "text-brand" : "text-red-400"}`}>
                     {h.correct ? "Correct" : "Incorrect"}
                   </span>

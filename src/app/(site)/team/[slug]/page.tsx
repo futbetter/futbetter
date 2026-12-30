@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionTitle } from "@/components/SectionTitle";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Globe } from "lucide-react";
@@ -51,7 +52,7 @@ export default async function TeamPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <LiveRefresher active={hasLive} />
-      <div className="card mb-8 flex items-center gap-4 p-6">
+      <div className="card mb-8 flex items-center gap-4 p-4 sm:p-6">
         <TeamBadge name={team.name} logoUrl={team.logoUrl} color={team.primaryColor} size={72} />
         <div>
           <h1 className="text-2xl font-black">{team.name}</h1>
@@ -77,12 +78,7 @@ export default async function TeamPage({
         <section className="mb-10 grid items-start gap-6 lg:grid-cols-2">
           {row && (
             <div>
-              <div className="mb-4 flex items-center justify-between gap-4">
-                <h2 className="text-lg font-bold">{team.competition!.name} table</h2>
-                <Link href={`/rankings?league=${team.competition!.slug}`} className="text-sm font-semibold text-brand hover:underline">
-                  Full table
-                </Link>
-              </div>
+              <SectionTitle href={`/rankings?league=${team.competition!.slug}`} linkLabel="Full table">{team.competition!.name} table</SectionTitle>
               <LeagueTable rows={all.slice(start, start + 5)} highlight={[team.slug]} />
             </div>
           )}
@@ -100,7 +96,7 @@ export default async function TeamPage({
 
       {upcoming.length > 0 && (
         <section className="mb-10">
-          <h2 className="mb-4 text-lg font-bold">Upcoming Fixtures</h2>
+          <SectionTitle>Upcoming Fixtures</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((m) => (
               <MatchCard key={m.id} match={{ ...m, competitionName: m.competition?.name, kickoffAt: m.kickoffAt.toString() }} />
@@ -111,7 +107,7 @@ export default async function TeamPage({
 
       {results.length > 0 && (
         <section className="mb-10">
-          <h2 className="mb-4 text-lg font-bold">Recent Results</h2>
+          <SectionTitle>Recent Results</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((m) => (
               <MatchCard key={m.id} match={{ ...m, competitionName: m.competition?.name, kickoffAt: m.kickoffAt.toString() }} />
@@ -122,7 +118,7 @@ export default async function TeamPage({
 
       {relatedNews.length > 0 && (
         <section>
-          <h2 className="mb-4 text-lg font-bold">Related News</h2>
+          <SectionTitle>Related News</SectionTitle>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {relatedNews.map((a) => (
               <ArticleCard key={a.id} article={{ ...a, publishAt: a.publishAt?.toString() }} />

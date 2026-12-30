@@ -62,6 +62,8 @@
 
 html {
   color-scheme: dark;
+  /* Links to a part of a page stop below the sticky header. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -83,6 +85,7 @@ body {
 
 
 .prose-fb {
+  overflow-wrap: break-word;
   color: var(--foreground);
   line-height: 1.75;
 }
@@ -111,6 +114,25 @@ body {
   padding-left: 1.5rem;
   margin-bottom: 1rem;
   color: var(--muted);
+}
+.prose-fb ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+/* A wide table scrolls inside itself, not the page. */
+.prose-fb table {
+  display: block;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.prose-fb th,
+.prose-fb td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.7rem;
+  text-align: left;
 }
 .prose-fb strong {
   color: var(--foreground);
@@ -166,6 +188,18 @@ body {
   );
 }
 
+/* The clip cuts the border off at the two slanted corners, so it is drawn again there. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), var(--border-strong) calc(50% - 1.5px)) top right / var(--notch) var(--notch) no-repeat,
+    linear-gradient(225deg, transparent calc(50% - 1.5px), var(--border-strong) calc(50% - 1.5px)) bottom left / var(--notch) var(--notch) no-repeat;
+}
+
 .card-sm {
   clip-path: polygon(
     0 0,
@@ -199,8 +233,8 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 46px;
-  height: 46px;
+  width: 32px;
+  height: 32px;
   background: linear-gradient(135deg, var(--brand), var(--gold));
   clip-path: polygon(0 0, 100% 0, 0 100%);
   z-index: 1;
@@ -250,6 +284,7 @@ body {
   background: var(--surface-2);
   color: var(--muted);
   border: 1px solid var(--border);
+  white-space: nowrap;
 }
 .tag-brand {
   background: linear-gradient(90deg, var(--brand), var(--brand-dark));
@@ -383,7 +418,9 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.4rem 0.65rem 1.1rem;
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  white-space: nowrap;
   font-weight: 800;
   font-size: 0.85rem;
   letter-spacing: 0.01em;
@@ -404,19 +441,36 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.4rem 0.65rem 1.1rem;
+  min-height: 44px;
+  padding: 0.5rem 1.2rem;
+  white-space: nowrap;
   font-weight: 800;
   font-size: 0.85rem;
   color: var(--foreground);
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  isolation: isolate;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+/* A slanted box behind the text, so all four sides keep their border. */
+.btn-angled-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0 5px;
+  z-index: -1;
+  transform: skewX(-12.8deg);
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease;
 }
 .btn-angled-outline:hover {
   color: var(--brand);
-  border-color: var(--brand);
   transform: translateY(-1px);
+}
+.btn-angled-outline:hover::before {
+  border-color: var(--brand);
+}
+.btn-stake {
+  background: #00e701;
+  color: #05080a;
 }
 
 /* The Stake banner: sized by the slot it is in, not by the screen. */
@@ -489,6 +543,10 @@ a:hover .stake-ad-btn { filter: brightness(1.12); }
   .stake-ad-games .stake-ad-in { display: block; }
   .stake-ad-games .stake-ad-btn { margin: 18px 0 0; }
   .stake-ad-list { width: auto; padding: 0 20px 20px; }
+}
+@container (max-width: 320px) {
+  .stake-ad-title { font-size: 26px; }
+  .stake-ad-ball, .stake-ad-games .stake-ad-ball { width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stake-ad-ball { transition: none; }

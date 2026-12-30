@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { Menu, X, User, LogOut, ShieldCheck } from "lucide-react";
 import { isStaffRole } from "@/lib/roles";
-import { MAIN_NAV } from "@/lib/nav";
+import { MAIN_NAV, isNavActive } from "@/lib/nav";
 
 
 export function HeaderClient({ siteName }: { siteName?: string }) {
   const { data: session, status } = useSession();
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // The menu belongs to the page it was opened on, so going anywhere closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (on: boolean) => setOpenOn(on ? pathname : null);
   const isStaff = isStaffRole(session?.user?.role);
 
   return (
@@ -50,8 +55,9 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
         )}
 
         <button
-          className="lg:hidden"
-          onClick={() => setOpen((v) => !v)}
+          className="-mr-2.5 flex h-11 w-11 items-center justify-center lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
           aria-label={siteName ? `Toggle ${siteName} menu` : "Toggle menu"}
         >
           {open ? <X /> : <Menu />}
@@ -59,14 +65,15 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-16 z-50 border-b border-border bg-background p-4 lg:hidden">
+        <div className="absolute inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background p-4 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label={siteName ? `${siteName} navigation` : "Site navigation"}>
             {MAIN_NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-surface"
+                aria-current={isNavActive(pathname, item) ? "page" : undefined}
+                className={`rounded-md px-3 py-3 text-sm font-semibold hover:bg-surface ${isNavActive(pathname, item) ? "bg-surface text-brand" : "text-foreground"}`}
               >
                 {item.label}
               </Link>
@@ -77,7 +84,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
               target="_blank"
               rel="noopener sponsored"
               onClick={() => setOpen(false)}
-              className="btn-angled-primary my-1 w-full justify-center !py-2.5 !text-sm !bg-[#00e701] !text-black"
+              className="btn-angled btn-stake my-1 w-full"
             >
               BET ON STAKE ↗
             </a>
@@ -110,7 +117,7 @@ export function HeaderClient({ siteName }: { siteName?: string }) {
               <Link
                 href="/login"
                 onClick={() => setOpen(false)}
-                className="rounded-lg border border-border-strong px-3 py-2.5 text-center text-sm font-bold"
+                className="btn-angled-outline mt-1 w-full"
               >
                 Log in with Telegram
               </Link>
