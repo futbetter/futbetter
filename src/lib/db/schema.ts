@@ -1,5 +1,6 @@
 import {
   pgTable,
+  primaryKey,
   pgEnum,
   text,
   timestamp,
@@ -504,3 +505,33 @@ export const competitionsRelations = relations(competitions, ({ many }) => ({
   teams: many(teams),
   matches: many(matches),
 }));
+
+// ---------- SCORE FEED (fixtures and live scores from SportScore) ----------
+// Kept in their own tables so the site keeps working if they don't exist yet.
+/** Which local team / competition a feed slug belongs to. */
+export const feedLinks = pgTable(
+  "feed_links",
+  {
+    kind: text("kind").notNull(), // team | competition
+    externalId: text("external_id").notNull(),
+    localId: text("local_id").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.kind, t.externalId] })]
+);
+
+export const feedMatches = pgTable("feed_matches", {
+  externalId: text("external_id").primaryKey(),
+  matchId: text("match_id")
+    .notNull()
+    .unique()
+    .references(() => matches.id, { onDelete: "cascade" }),
+  /** What to show while playing: "63'", "Half time"… */
+  minute: text("minute"),
+  detailsAt: timestamp("details_at", { withTimezone: true }),
+});
+
+/** When each job last ran; also stops two visitors from starting the same job. */
+export const feedState = pgTable("feed_state", {
+  key: text("key").primaryKey(),
+  ranAt: timestamp("ran_at", { withTimezone: true }).notNull(),
+});

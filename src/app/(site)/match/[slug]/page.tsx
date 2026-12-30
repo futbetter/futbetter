@@ -5,6 +5,7 @@ import { MapPin, ShieldAlert, Users2 } from "lucide-react";
 import {
   getMatchBySlug,
   getWatchProviders,
+  getLiveMinutes,
   getRelatedArticlesForMatch,
 } from "@/lib/queries";
 import { getVoteTally } from "@/lib/actions/votes";
@@ -18,7 +19,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AdSlot } from "@/components/AdSlot";
 import { KickoffTime } from "@/components/KickoffTime";
-import { isAwaitingResult, isVotingLocked } from "@/lib/utils";
+import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
 
 const EVENT_ICON: Record<string, string> = {
   GOAL: "⚽",
@@ -59,10 +60,11 @@ export default async function MatchPage({
   const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
-  const [tally, watchProviders, relatedArticles] = await Promise.all([
+  const [tally, watchProviders, relatedArticles, minutes] = await Promise.all([
     getVoteTally(match.id),
     getWatchProviders(match.id),
     getRelatedArticlesForMatch(match.id),
+    getLiveMinutes(),
   ]);
 
   const locked = isVotingLocked(match.votingLocked, match.kickoffAt);
@@ -93,10 +95,10 @@ export default async function MatchPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <LiveRefresher active={live} />
+      <LiveRefresher active={live || (match.status === "SCHEDULED" && isKickedOff(match.kickoffAt) && !awaiting)} />
 
       <nav className="mb-4 text-xs text-muted">
-        <Link href="/matches" className="hover:text-brand">Matches</Link> /{" "}
+        <Link href="/matches" className="hover:text-brand">Live scores</Link> /{" "}
         <span>{match.homeTeam.name} vs {match.awayTeam.name}</span>
       </nav>
 
@@ -108,7 +110,7 @@ export default async function MatchPage({
             {awaiting ? (
               <span className="text-muted">Result not added yet</span>
             ) : (
-              !live && !finished && <Countdown target={match.kickoffAt.toString()} />
+              live ? <span className="text-live">{minutes.get(match.id) ?? "Live"}</span> : !finished && <Countdown target={match.kickoffAt.toString()} />
             )}
           </div>
 

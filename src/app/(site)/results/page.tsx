@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getRecentResults } from "@/lib/queries";
 import { MatchCard } from "@/components/MatchCard";
-import { MatchTabs } from "@/components/MatchTabs";
 
 export const metadata: Metadata = {
   title: "Results",
@@ -13,8 +12,7 @@ export default async function ResultsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-4 text-3xl font-black">Matches</h1>
-      <MatchTabs current="/results" />
+      <h1 className="mb-4 text-3xl font-black">Latest results</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((m) => (
           <MatchCard key={m.id} match={{ ...m, competitionName: m.competition?.name, kickoffAt: m.kickoffAt.toString() }} />

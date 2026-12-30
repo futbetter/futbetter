@@ -7,6 +7,7 @@ import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
   BarChart3,
+  Radio,
   Newspaper,
   CalendarDays,
   Shield,
@@ -36,6 +37,7 @@ const NAV_GROUPS = [
   {
     title: "Content",
     items: [
+      { href: "/admin/feed", label: "Live scores", icon: Radio },
       { href: "/admin/matches", label: "Matches", icon: CalendarDays },
       { href: "/admin/articles", label: "Articles", icon: Newspaper },
       { href: "/admin/teams", label: "Teams", icon: Shield },

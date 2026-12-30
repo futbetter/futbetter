@@ -1,11 +1,12 @@
 "use server";
 
 import { db } from "@/lib/db";
-import { matches, votes, users, predictionOutcomes, watchProviders, teams, matchEvents } from "@/lib/db/schema";
+import { matches, watchProviders, teams, matchEvents } from "@/lib/db/schema";
 import { requireStaff } from "@/lib/auth-guards";
+import { finishMatch } from "@/lib/results";
 import { logAudit } from "@/lib/audit";
 import { matchSlug } from "@/lib/utils";
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -119,50 +120,7 @@ export async function recordMatchResult(formData: FormData) {
   const [match] = await db.select().from(matches).where(eq(matches.id, id)).limit(1);
   if (!match) throw new Error("Match not found");
 
-  const wasAlreadyFinished = match.status === "FINISHED";
-  const actualOutcome: "HOME" | "DRAW" | "AWAY" =
-    homeScore > awayScore ? "HOME" : homeScore < awayScore ? "AWAY" : "DRAW";
-
-  await db
-    .update(matches)
-    .set({
-      homeScore,
-      awayScore,
-      status: "FINISHED",
-      votingLocked: true,
-      predictionCorrect: match.predictionWinner ? match.predictionWinner === actualOutcome : null,
-      updatedAt: new Date(),
-    })
-    .where(eq(matches.id, id));
-
-  if (!wasAlreadyFinished) {
-    const matchVotes = await db.select().from(votes).where(eq(votes.matchId, id));
-
-    for (const vote of matchVotes) {
-      const correct = vote.choice === actualOutcome;
-
-      await db
-        .insert(predictionOutcomes)
-        .values({ matchId: id, userId: vote.userId, choice: vote.choice, correct })
-        .onConflictDoNothing({ target: [predictionOutcomes.matchId, predictionOutcomes.userId] });
-
-      const [u] = await db.select().from(users).where(eq(users.id, vote.userId)).limit(1);
-      if (!u) continue;
-
-      const newCurrentStreak = correct ? u.currentStreak + 1 : 0;
-      await db
-        .update(users)
-        .set({
-          totalPredictions: sql`${users.totalPredictions} + 1`,
-          correctPredictions: correct ? sql`${users.correctPredictions} + 1` : users.correctPredictions,
-          incorrectPredictions: correct ? users.incorrectPredictions : sql`${users.incorrectPredictions} + 1`,
-          currentStreak: newCurrentStreak,
-          bestStreak: Math.max(u.bestStreak, newCurrentStreak),
-          updatedAt: new Date(),
-        })
-        .where(eq(users.id, vote.userId));
-    }
-  }
+  const wasAlreadyFinished = !(await finishMatch(id, homeScore, awayScore));
 
   await logAudit({
     adminId: user.id,

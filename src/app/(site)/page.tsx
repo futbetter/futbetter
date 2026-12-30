@@ -11,7 +11,7 @@ import { KickoffTime } from "@/components/KickoffTime";
 import { LiveScore } from "@/components/LiveScore";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { AdSlot } from "@/components/AdSlot";
-import { isVotingLocked } from "@/lib/utils";
+import { isKickedOff, isVotingLocked } from "@/lib/utils";
 import { YOUTUBE_URL } from "@/lib/nav";
 
 export default async function HomePage() {
@@ -27,18 +27,18 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <LiveRefresher active={live || upcoming.some((m) => m.status === "LIVE")} />
+      <LiveRefresher active={live || upcoming.some((m) => isKickedOff(m.kickoffAt))} />
 
       <section className="mb-10">
         <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-4xl">
-          Football match previews and predictions
+          Live football scores, news and predictions
         </h1>
         <p className="mt-3 max-w-xl text-muted">
-          Pick a match, read what to expect, then vote for who you think will win.
+          Follow the top leagues live, read the news, then vote for who you think will win.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/matches" className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-black hover:bg-brand-dark">
-            See matches
+            Live scores
           </Link>
           <a
             href={YOUTUBE_URL}
@@ -85,7 +85,7 @@ export default async function HomePage() {
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`/match/${featured.slug}`} className="btn-angled">
-                  Read the preview <ArrowRight size={15} />
+                  Open the match <ArrowRight size={15} />
                 </Link>
                 <a
                   href="https://stake.com/?c=bo4ixMU7"
@@ -108,6 +108,8 @@ export default async function HomePage() {
         </section>
       )}
 
+      <ArticleSection title="News" href="/news" articles={news} />
+
       <AdSlot code="AD_HOME_TOP" className="mb-12" />
 
       {upcoming.length > 0 && (
@@ -126,8 +128,8 @@ export default async function HomePage() {
 
       <AdSlot code="AD_HOME_MIDDLE" className="mb-12" />
 
+
       <ArticleSection title="Analysis" href="/analysis" articles={analysis} />
-      <ArticleSection title="News" href="/news" articles={news} />
 
       <AdSlot code="AD_HOME_SIDEBAR" />
     </div>

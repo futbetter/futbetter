@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight, CircleCheck, Plus } from "lucide-react";
 import { getDashboardStats, getMostViewedArticles, getRecentAuditLogs } from "@/lib/admin-queries";
 import { getAllMatches, getUpcomingMatches } from "@/lib/queries";
+import { isSetUp } from "@/lib/feed/setup";
 import { getVisitorStats } from "@/lib/visitor-queries";
 import { formatKickoff, isAwaitingResult } from "@/lib/utils";
 
@@ -10,13 +11,14 @@ export const metadata = { title: "Dashboard" };
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export default async function AdminDashboardPage() {
-  const [stats, matches, upcoming, topArticles, recentLogs, visitors] = await Promise.all([
+  const [stats, matches, upcoming, topArticles, recentLogs, visitors, feedReady] = await Promise.all([
     getDashboardStats(),
     getAllMatches(),
     getUpcomingMatches(60),
     getMostViewedArticles(5),
     getRecentAuditLogs(6),
     getVisitorStats().catch(() => null), // its table may not exist yet
+    isSetUp(),
   ]);
 
   const awaiting = matches.filter(isAwaitingResult).length;
@@ -24,6 +26,7 @@ export default async function AdminDashboardPage() {
   const week = visitors?.days.slice(-7).reduce((n, d) => n + d.visitors, 0);
 
   const todo = [
+    !feedReady && { href: "/admin/feed", text: "Finish the setup: live scores, real matches, logos and news" },
     awaiting > 0 && { href: "/admin/matches", text: `${plural(awaiting, "match", "matches")} finished, but the result is not entered` },
     upcoming.length === 0 && { href: "/admin/matches/new", text: "There are no upcoming matches on the site" },
     (stats.daysSinceArticle === null || stats.daysSinceArticle > 7) && {

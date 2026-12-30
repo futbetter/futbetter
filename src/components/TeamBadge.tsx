@@ -17,8 +17,8 @@ export function TeamBadge({ name, logoUrl, color, size = 40, className }: TeamBa
         alt={name}
         width={size}
         height={size}
-        className={`rounded-full object-contain bg-white/5 ${className ?? ""}`}
-        style={{ width: size, height: size }}
+        className={`shrink-0 rounded-full bg-white object-contain ${className ?? ""}`}
+        style={{ width: size, height: size, padding: Math.round(size * 0.14) }}
       />
     );
   }

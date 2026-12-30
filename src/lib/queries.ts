@@ -8,11 +8,13 @@ import {
   watchProviders,
   predictionOutcomes,
   pages,
+  feedMatches,
 } from "@/lib/db/schema";
-import { eq, desc, asc, and, gt, gte, ne, sql, or } from "drizzle-orm";
+import { eq, desc, asc, and, gt, gte, lt, ne, sql, or } from "drizzle-orm";
 import { shouldCount } from "@/lib/counting";
 import { DEFAULT_PAGES } from "@/lib/default-pages";
 import { MATCH_WINDOW_MS } from "@/lib/utils";
+import { BIG_CLUBS } from "@/lib/feed/config";
 
 /** Still to come or being played now; old matches nobody closed are left out. */
 const isCurrent = () =>
@@ -35,8 +37,8 @@ export async function getFeaturedMatch() {
   });
   if (match) return match;
 
-  // fall back to the soonest match
-  const [fallback] = await db.query.matches.findMany({
+  // otherwise the biggest match of the next day with football
+  const soon = await db.query.matches.findMany({
     where: isCurrent(),
     with: {
       homeTeam: true,
@@ -45,9 +47,12 @@ export async function getFeaturedMatch() {
       events: { orderBy: (events, { desc: d }) => [d(events.createdAt)] },
     },
     orderBy: [asc(matches.kickoffAt)],
-    limit: 1,
+    limit: 60,
   });
-  return fallback ?? null;
+  if (!soon.length) return null;
+  const until = soon[0].kickoffAt.getTime() + 18 * 60 * 60 * 1000;
+  const size = (m: (typeof soon)[number]) => Number(BIG_CLUBS.has(m.homeTeam.slug)) + Number(BIG_CLUBS.has(m.awayTeam.slug));
+  return soon.filter((m) => m.kickoffAt.getTime() <= until).sort((a, b) => size(b) - size(a))[0];
 }
 
 export async function getUpcomingMatches(limit = 8, excludeId?: string) {
@@ -260,4 +265,27 @@ export async function getPageBySlug(slug: string) {
 
 export async function getAllPages() {
   return db.select().from(pages).orderBy(asc(pages.title));
+}
+
+/** Every match that kicks off in [from, to), for the live scores page. */
+export async function getMatchesBetween(from: Date, to: Date) {
+  return db.query.matches.findMany({
+    where: and(gte(matches.kickoffAt, from), lt(matches.kickoffAt, to)),
+    with: { homeTeam: true, awayTeam: true, competition: true },
+    orderBy: [asc(matches.kickoffAt), asc(matches.id)],
+  });
+}
+
+/** "63'" or "Half time" for matches being played. Empty until the score feed is set up. */
+export async function getLiveMinutes(): Promise<Map<string, string>> {
+  try {
+    const rows = await db
+      .select({ id: feedMatches.matchId, minute: feedMatches.minute })
+      .from(feedMatches)
+      .innerJoin(matches, eq(matches.id, feedMatches.matchId))
+      .where(eq(matches.status, "LIVE"));
+    return new Map(rows.flatMap((r) => (r.minute ? [[r.id, r.minute] as const] : [])));
+  } catch {
+    return new Map();
+  }
 }

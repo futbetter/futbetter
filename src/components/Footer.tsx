@@ -89,6 +89,11 @@ export async function Footer() {
               {settings.contactEmail}
             </a>
           </p>
+          <p>
+            <a href="https://sportscore.com/" target="_blank" rel="noopener" className="underline hover:text-brand">
+              Powered by SportScore
+            </a>
+          </p>
           <p>18+ where applicable. Please gamble responsibly.</p>
         </div>
       </div>

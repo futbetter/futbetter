@@ -27,8 +27,7 @@ export default async function AdminVisitorsPage() {
       <div>
         <h1 className="mb-6 text-2xl font-black">Visitors</h1>
         <p className="rounded-xl border border-border bg-surface p-5 text-sm">
-          Visitor numbers could not be loaded. If this page is new, run the SQL in <code>drizzle/0002_page_visits.sql</code> once to create
-          its table.
+          Visitor counting is not set up yet. <Link href="/admin/feed" className="text-brand underline">Finish the setup</Link>
         </p>
       </div>
     );
