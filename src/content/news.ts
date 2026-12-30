@@ -22,6 +22,60 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "donnarumma-dropped-rulli-man-city-goalkeeper-tottenham",
+    title: "Donnarumma or Rulli? Maresca will not say who starts next",
+    subtitle: "Manchester City dropped their number one at Everton, and his replacement kept a clean sheet.",
+    category: "Premier League",
+    publishAt: "2026-12-30T07:27:00Z",
+    cover: "/players/rulli-donnarumma.jpg",
+    tags: ["Manchester City", "Premier League"],
+    body: `Gianluigi Donnarumma was left out of the Manchester City team that drew 0-0 at Everton on Tuesday. Geronimo Rulli took his place and made his first Premier League start.
+
+The Argentina goalkeeper used the chance. He made a double save in the first half, from Tyrique George and Charly Alcaraz, and City left with a point.
+
+## Why Donnarumma was dropped
+
+On Saturday he threw the ball straight to Newcastle's Jacob Murphy, who scored. City still won 2-1. Sky Sports counts six errors by the Italian that led to goals this season, twice as many as any other player in Europe's top five leagues.
+
+## What happens now
+
+City play Tottenham at home on Sunday. Coach Enzo Maresca was asked who will be in goal and said it was too early to decide.
+
+Rulli is 34. He joined from Marseille last summer and had only played in the Carabao Cup for City before Tuesday.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50911824/gianluigi-donnarumma-dropped-man-city-everton"], ["Sky Sports", "https://skysports.com/football/news/12040/13627816/geronimo-rulli-who-is-the-manchester-city-goalkeeper-set-to-replace-gianluigi-donnarumma-in-enzo-marescas-side"])}`,
+  },
+  {
+    slug: "rayan-cherki-considers-manchester-city-future",
+    title: "Cherki is thinking about leaving Man City, L'Equipe reports",
+    subtitle: "The French playmaker is often on the bench under Enzo Maresca. Nothing is confirmed.",
+    category: "Rumours",
+    publishAt: "2026-12-30T07:26:00Z",
+    cover: "/players/cherki.jpg",
+    tags: ["Rumours", "Manchester City"],
+    body: `Rayan Cherki is considering his future at Manchester City, the French newspaper L'Equipe reports. Neither the club nor the player has confirmed it.
+
+The report says his relationship with coach Enzo Maresca is difficult. Cherki, 23, was on the bench on Saturday against Newcastle, for the fourth time in December, and played only about the last 10 minutes.
+
+Goal says he has 9 goals and 6 assists in 24 matches this season, but only 16 of those were starts. Maresca often prefers Enzo Fernandez.
+
+His contract runs until 2030, so City do not have to sell. The reports do not name a club that has made an offer.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50908013/transfer-rumors-news-man-united-mateta-crystal-palace"], ["Goal", "https://www.goal.com/en/news/because-of-maresca-manchester-city-star-weighs-up-exit/blt9b53a4ddf299c3dd"])}`,
+  },
+  {
+    slug: "marmoush-answers-de-zerbi-goal-tottenham-brighton",
+    title: "Marmoush answers De Zerbi's criticism with a goal",
+    subtitle: "The Tottenham coach dropped him on Saturday. On Tuesday he was full of praise.",
+    category: "Premier League",
+    publishAt: "2026-12-30T07:25:00Z",
+    cover: "/players/marmoush.jpg",
+    tags: ["Tottenham", "Premier League"],
+    body: `Omar Marmoush needed four minutes to answer his coach. Back in the Tottenham team for the first time since 6 December, he scored early in the 1-1 draw with Brighton on Tuesday.
+
+Roberto De Zerbi had criticised the Egyptian in public and left him out of the 1-0 win over Bournemouth on Saturday. After the Brighton match he said he loved the reaction. He had not asked for goals, he explained, only for pride.
+
+It was only Marmoush's second goal for Spurs. He could have had another: he hit the crossbar in the second half.
+
+De Zerbi was less happy with referee Jared Gillett. Tottenham's players said they heard no whistle before the free kick that led to Brighton's goal. Brighton coach Fabian Hurzeler said the whole stadium heard it.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50913810/tottenham-omar-marmoush-roberto-de-zerbi"])}`,
+  },
+  {
     slug: "transfer-rumours-donnarumma-endrick-carreras-gittens",
     title: "Transfer rumours: Donnarumma to Inter, Endrick to Milan",
     subtitle: "The window opens on Friday. Here is what the papers say about five big names.",

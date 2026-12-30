@@ -57,5 +57,39 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Marcus_Rashford_Cristian_Martinez_England_v_Panama_27_June_26-077.jpg"
     }
+  ],
+  "/players/rulli-donnarumma.jpg": [
+    {
+      "what": "Gianluigi Donnarumma with Italy, 2025",
+      "artist": "MichaelEmilio, close-up by Danyele",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_B_33_-_Gianluigi_Donnarumma_(close-up).jpg"
+    },
+    {
+      "what": "Geronimo Rulli with Argentina, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Geronimo_Rulli_Argentina_v_Egypt_7_July_2026-051.jpg"
+    }
+  ],
+  "/players/cherki.jpg": [
+    {
+      "what": "Rayan Cherki with France, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Rayan_Cherki_France_v_Paraguay_4_July_2026-087.jpg"
+    }
+  ],
+  "/players/marmoush.jpg": [
+    {
+      "what": "Omar Marmoush with Egypt, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg"
+    }
   ]
 }
