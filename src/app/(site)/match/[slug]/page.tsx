@@ -17,6 +17,8 @@ import { LiveScore } from "@/components/LiveScore";
 import { LiveRefresher } from "@/components/LiveRefresher";
 import { ShareButtons } from "@/components/ShareButtons";
 import { ArticleCard } from "@/components/ArticleCard";
+import { PhotoCredit } from "@/components/PhotoCredit";
+import { groundPhoto } from "@/lib/photos";
 import { AdSlot } from "@/components/AdSlot";
 import { KickoffTime } from "@/components/KickoffTime";
 import { isAwaitingResult, isKickedOff, isVotingLocked } from "@/lib/utils";
@@ -67,6 +69,7 @@ export default async function MatchPage({
     getLiveMinutes(),
   ]);
 
+  const ground = groundPhoto(match.homeTeam.slug);
   const locked = isVotingLocked(match.votingLocked, match.kickoffAt);
   const finished = match.status === "FINISHED";
   const awaiting = isAwaitingResult(match);
@@ -198,6 +201,15 @@ export default async function MatchPage({
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
+          {ground && (
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ground.src} alt={ground.what} className="aspect-video w-full rounded-xl object-cover" />
+              <figcaption className="mt-2">
+                <PhotoCredit photo={ground} />
+              </figcaption>
+            </figure>
+          )}
           {match.preview && (
             <section>
               <h2 className="mb-3 flex items-center gap-2 text-xl font-black">

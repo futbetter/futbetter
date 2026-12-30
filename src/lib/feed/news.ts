@@ -1,6 +1,7 @@
-import { and, asc, eq, gte, inArray, lte } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { articles, competitions, feedMatches, matches } from "@/lib/db/schema";
+import { matchCover } from "@/lib/photos";
 import { BIG_CLUBS, LEAGUES } from "./config";
 
 const HOUR = 3_600_000;
@@ -111,6 +112,7 @@ export async function writeNews(now = new Date()) {
       tags: [m.homeTeam.name, m.awayTeam.name, "Match report"],
       publishAt: ended < now ? ended : now,
       relatedMatchId: m.id,
+      coverImage: matchCover(m.homeTeam.slug),
     });
   }
 
@@ -129,11 +131,16 @@ export async function writeNews(now = new Date()) {
       tags: [league.name, "Predictions"],
       publishAt: now,
       relatedMatchId: (today.find(isBig) ?? today[0]).id,
+      coverImage: matchCover((today.find(isBig) ?? today[0]).homeTeam.slug),
       relatedCompetitionId: (await db.select({ id: competitions.id }).from(competitions).where(eq(competitions.slug, league.local)))[0]?.id,
     });
   }
 
   if (!fresh.length) return 0;
-  const added = await db.insert(articles).values(fresh).onConflictDoNothing({ target: articles.slug }).returning({ id: articles.id });
+  const added = await db.insert(articles).values(fresh).onConflictDoUpdate({
+    target: articles.slug,
+    set: { coverImage: sql`excluded.cover_image` }, // only fills in a missing photo, the text stays as it is
+    setWhere: isNull(articles.coverImage),
+  }).returning({ id: articles.id });
   return added.length;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getArticles } from "@/lib/queries";
 import { ArticleCard } from "@/components/ArticleCard";
+import { Headlines } from "@/components/Headlines";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
@@ -33,6 +34,8 @@ export default async function NewsPage({
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="mb-2 text-3xl font-black">News</h1>
       <p className="mb-6 text-sm text-muted">Breaking football news, transfers and club updates.</p>
+
+      {!category && <Headlines limit={8} className="mb-10" />}
 
       <div className="mb-6 flex flex-wrap gap-2">
         <CategoryPill label="All" active={!category} href="/news" />

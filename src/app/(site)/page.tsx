@@ -11,6 +11,7 @@ import { Countdown } from "@/components/Countdown";
 import { KickoffTime } from "@/components/KickoffTime";
 import { LiveScore } from "@/components/LiveScore";
 import { LiveRefresher } from "@/components/LiveRefresher";
+import { Headlines } from "@/components/Headlines";
 import { AdSlot } from "@/components/AdSlot";
 import { isKickedOff, isVotingLocked } from "@/lib/utils";
 import { YOUTUBE_URL } from "@/lib/nav";
@@ -116,6 +117,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Headlines limit={5} className="mb-12" />
 
       <ArticleSection title="News" href="/news" articles={news} />
 

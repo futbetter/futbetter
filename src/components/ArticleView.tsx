@@ -5,7 +5,9 @@ import { ShareButtons } from "./ShareButtons";
 import { VoteWidget } from "./VoteWidget";
 import { getVoteTally } from "@/lib/actions/votes";
 import { formatKickoff, isVotingLocked } from "@/lib/utils";
+import { photoBySrc } from "@/lib/photos";
 import { AdSlot } from "./AdSlot";
+import { PhotoCredit } from "./PhotoCredit";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://futbetter.com";
 
@@ -37,6 +39,7 @@ interface ArticleViewProps {
 
 export async function ArticleView({ article }: ArticleViewProps) {
   const date = article.publishAt ?? article.createdAt;
+  const photo = photoBySrc(article.coverImage);
   const basePath = article.type === "NEWS" ? "news" : "analysis";
   const tally = article.showPredictionBox && article.relatedMatch
     ? await getVoteTally(article.relatedMatch.id)
@@ -70,9 +73,10 @@ export async function ArticleView({ article }: ArticleViewProps) {
         <img
           src={article.coverImage}
           alt={article.title}
-          className="mb-6 aspect-video w-full rounded-xl object-cover"
+          className={`${photo ? "mb-2" : "mb-6"} aspect-video w-full rounded-xl object-cover`}
         />
       )}
+      {photo && <PhotoCredit photo={photo} className="mb-6" />}
 
       <AdSlot code="AD_ARTICLE_TOP" className="mb-6" />
 
