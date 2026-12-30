@@ -22,6 +22,26 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "amad-diallo-psg-manchester-united-january",
+    title: "PSG want Amad Diallo, and Man United may listen",
+    subtitle: "Injuries have left Paris short of wingers. The reports do not agree on how ready United are to sell.",
+    category: "Rumours",
+    publishAt: "2026-12-30T11:27:00Z",
+    cover: "/players/amad.jpg",
+    tags: ["Rumours", "Manchester United", "Paris Saint-Germain"],
+    body: `Paris Saint-Germain are interested in Manchester United winger Amad Diallo, talkSPORT reports. Khvicha Kvaratskhelia and Desire Doue are both injured, so PSG need another attacker. Neither club has confirmed anything.
+
+## Would United sell?
+
+The reports differ. TalkSPORT says United are open to offers because they need money for new players. Fabrizio Romano says the 24-year-old is not officially for sale, but that a good offer for a permanent move could change that. He speaks of phone calls so far, not of a bid.
+
+AC Milan and Atletico Madrid have also asked about him, according to Romano. Milan's coach is Ruben Amorim, who worked with Diallo at United.
+
+## Little time on the pitch
+
+Diallo has no goals and no assists in eight Premier League matches this season, Goal writes. He stayed on the bench for the whole 2-0 win over Nottingham Forest on Sunday. His contract runs until June 2030.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50918388/transfer-rumors-news-psg-manchester-united-amad-diallo"], ["Goal", "https://www.goal.com/en-us/news/man-utd-amad-diallo-psg-ac-milan-atletico-madrid-transfer/blt3d54fa48f3a72678"], ["Football365", "https://www.football365.com/news/romano-reveals-man-utd-psg-calls-shock-transfer"])}`,
+  },
+  {
     slug: "lamine-yamal-back-training-barcelona-espanyol-derby",
     title: "Lamine Yamal trains again before the Barcelona derby",
     subtitle: "He has been out for almost a month. Barcelona visit Espanyol on Saturday.",
