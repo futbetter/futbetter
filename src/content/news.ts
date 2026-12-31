@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "courtois-ankle-injury-real-madrid-training",
+    title: "Courtois leaves Real Madrid training with an ankle injury",
+    subtitle: "Tests will show if the goalkeeper can play against Getafe on Sunday.",
+    category: "Injuries",
+    publishAt: "2026-12-31T11:26:00Z",
+    cover: "/players/courtois.jpg",
+    tags: ["Injuries", "Real Madrid", "La Liga"],
+    body: `Thibaut Courtois hurt his right ankle in Real Madrid's open training session on Thursday morning. The goalkeeper landed badly during the warm-up, less than 15 minutes after the start.
+
+He stayed on the ground for about five minutes, the newspaper AS reports. Then he walked off, limping, while the fans applauded. His knee, which gave him problems in the past, is not affected.
+
+## What happens next
+
+Courtois went for medical tests. When we published this, the club had not said how serious the injury is.
+
+Real play Getafe at home on Sunday, 3 January. It is the start of a busy month with matches in La Liga, the Copa del Rey and the Champions League. Andriy Lunin is the second goalkeeper and has replaced Courtois before.${source(["Goal", "https://www.goal.com/en/news/video-sudden-injury-as-courtois-leaves-real-madrid-training-amid-fan-concern/blt83edd02dcd08a99f"], ["Sportingpedia", "https://www.sportingpedia.com/2026/12/31/courtois-leaves-training-injured-as-real-madrid-prepare-for-demanding-january/"])}`,
+  },
+  {
+    slug: "man-united-striker-matanovic-vlahovic-january",
+    title: "Man United look for a striker: Matanovic or Vlahovic?",
+    subtitle: "Reports from Croatia and Turkey name two possible players. Freiburg want about 80 million euros.",
+    category: "Rumours",
+    publishAt: "2026-12-31T11:25:00Z",
+    cover: "/players/matanovic.jpg",
+    tags: ["Rumours", "Manchester United", "Bundesliga"],
+    body: `Manchester United are interested in two strikers, according to reports in Croatia and Turkey. No club has confirmed talks. United may need help in attack because Benjamin Sesko is injured.
+
+## Igor Matanovic, Freiburg
+
+The 23-year-old Croatian has 14 goals in 24 matches this season. The newspaper Sportske Novosti says Bayern Munich want him too, and that Freiburg would ask for about 80 million euros. It would be the club's biggest sale ever. His contract runs until 2029.
+
+## Dusan Vlahovic, Besiktas
+
+The website Turkish Football says United have asked about Vlahovic. He left Juventus last summer on a free transfer and has scored 15 goals in 21 matches in Turkey. Tottenham are also said to be watching him.
+
+## Who could go
+
+Goal writes that United would first have to sell Joshua Zirkzee, for around 30 million pounds, before they could make a real offer for Matanovic.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50927856/transfer-rumors-news-manchester-united-vlahovic-besiktas"], ["Goal", "https://www.goal.com/en-gb/news/manchester-united-bayern-munich-igor-matanovic-67m-bundesliga-striker/bltde549bec63c3bcbb"])}`,
+  },
+  {
     slug: "simeone-al-hilal-record-offer-atletico-madrid",
     title: "Al-Hilal may offer Simeone the biggest coach salary ever",
     subtitle: "Reports speak of 50 million euros a year. There is no official offer yet.",

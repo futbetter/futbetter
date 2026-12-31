@@ -172,5 +172,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:1_Myles_Lewis-Skelly_arsenal_2025.jpg"
     }
+  ],
+  "/players/courtois.jpg": [
+    {
+      "what": "Thibaut Courtois with Belgium, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Thibaut_Courtois_Belgium_v_USA_6_July_2026-077.jpg"
+    }
+  ],
+  "/players/matanovic.jpg": [
+    {
+      "what": "Igor Matanovic with Croatia, 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Igor_Matanovic_Croatia_v_Portugal_2_July_2026-259.jpg"
+    }
   ]
 }
