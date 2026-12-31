@@ -22,6 +22,48 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "simeone-al-hilal-record-offer-atletico-madrid",
+    title: "Al-Hilal may offer Simeone the biggest coach salary ever",
+    subtitle: "Reports speak of 50 million euros a year. There is no official offer yet.",
+    category: "Rumours",
+    publishAt: "2026-12-31T07:27:00Z",
+    cover: "/players/atletico-al-hilal.jpg",
+    tags: ["Rumours", "Atletico Madrid", "La Liga"],
+    body: `Saudi club Al-Hilal are preparing a huge offer for Atletico Madrid coach Diego Simeone, according to the Italian newspaper La Repubblica. No talks have started, and neither club has confirmed the story.
+
+## The numbers
+
+The whole package would be worth about 300 million euros. Simeone would earn 50 million a year for four years. Another 100 million would go to Atletico, because his contract runs until June 2027. No football coach has ever earned so much.
+
+## It depends on Inzaghi
+
+Al-Hilal already have a coach, Simone Inzaghi, and they are top of the Saudi league. Napoli and Juventus are said to be interested in him. Only if he leaves would the club need Simeone.
+
+## 15 years in Madrid
+
+Simeone has been at Atletico since December 2011 and has won eight trophies, but none since the league title in 2021. His team are third in La Liga and play at Rayo Vallecano on Saturday.${source(["Goal", "https://www.goal.com/en-gb/news/diego-simeone-atletico-madrid-al-hilal/blt89870a7e33a22c4f"], ["Infobae (in Spanish)", "https://infobae.com/deportes/2026/12/29/la-impactante-oferta-que-podria-sacar-a-simeone-del-atletico-de-madrid-se-convertiria-en-el-entrenador-mejor-pagado-de-la-historia"])}`,
+  },
+  {
+    slug: "lewis-skelly-arteta-form-arsenal-fans",
+    title: "Arteta explains why Lewis-Skelly is not playing",
+    subtitle: "Arsenal fans sang the defender's name at Fulham. The coach does not expect him to leave in January.",
+    category: "Premier League",
+    publishAt: "2026-12-31T07:26:00Z",
+    cover: "/players/lewis-skelly.jpg",
+    tags: ["Arsenal", "Premier League"],
+    body: `Myles Lewis-Skelly was not in the Arsenal squad for the third match in a row on Wednesday. During the 2-1 win at Fulham, the fans sang his name.
+
+Coach Mikel Arteta said the reason is form. He also said he loved the song, and that any criticism should go to him.
+
+## Will he leave?
+
+Asked about a move in January, Arteta said no. He rates the player highly and promised that Lewis-Skelly and Cristhian Mosquera will get matches.
+
+Lewis-Skelly started the Champions League final in May. His last start in the league was on 24 October against Everton. Since then Declan Rice, Bruno Guimaraes and Mikel Merino have been picked ahead of him.
+
+Arsenal lead the Premier League by six points. They play Ipswich Town at home on Saturday.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50924034/mikel-arteta-myles-lewis-skelly-arsenal"])}`,
+  },
+  {
     slug: "rashford-pochettino-stay-manchester-united-bayern",
     title: "Pochettino wants Rashford to stay at Man United",
     subtitle: "The striker is linked with Bayern Munich, but he is suddenly in great form.",
