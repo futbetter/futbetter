@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "rashford-pochettino-stay-manchester-united-bayern",
+    title: "Pochettino wants Rashford to stay at Man United",
+    subtitle: "The striker is linked with Bayern Munich, but he is suddenly in great form.",
+    category: "Rumours",
+    publishAt: "2026-12-31T03:24:00Z",
+    cover: "/players/rashford-united.jpg",
+    tags: ["Rumours", "Manchester United", "Bayern Munich"],
+    body: `Marcus Rashford should stay at Manchester United, coach Mauricio Pochettino says. Reports have linked the 29-year-old with a January move to Bayern Munich. No bid has been reported.
+
+"He's our player," Pochettino said on Wednesday. He added that the club is not thinking about a future without him.
+
+## Goals at the right time
+
+Rashford scored against Sunderland, his second match in a row with a goal, and also set up Bruno Fernandes in the 2-0 win. He has been part of five goals in four matches since he came back from a hip injury. Last season he was on loan at Barcelona.
+
+## United still want to buy
+
+Two wins in four days put United 15th, four points above the relegation places. Pochettino says that changes nothing: the team still needs new players in January. The window opens on Friday, 1 January.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50923864/man-united-mauricio-pochettino-transfers-sunderland"], ["The False 9", "https://thefalse9.com/2026/12/transfer-news-today-31-december-2026.html"])}`,
+  },
+  {
+    slug: "federico-chiesa-liverpool-aston-villa-goal-future",
+    title: "Chiesa scores with his first touch after months on the bench",
+    subtitle: "He had played only 10 minutes this season. He may still leave Liverpool in January.",
+    category: "Premier League",
+    publishAt: "2026-12-31T03:23:00Z",
+    cover: "/players/chiesa.jpg",
+    tags: ["Liverpool", "Premier League"],
+    body: `Federico Chiesa had almost been forgotten at Liverpool. On Wednesday he came on at Aston Villa and scored with his first touch. The goal made it 3-2, and Liverpool went on to win 5-2 after being two goals down.
+
+It was only his third match this season. Before it, he had played 10 minutes in total. His last Premier League goal was in September 2025.
+
+## What Iraola said
+
+Chiesa ran straight to coach Andoni Iraola to celebrate. Iraola said he was "delighted" for him, and praised the energy of all his substitutes. Chiesa got his chance because Cody Gakpo and Victor Munoz were missing.
+
+## Will he stay?
+
+ESPN writes that Italian clubs are interested in the 29-year-old and that he could still leave in January. He came to Liverpool from Juventus in 2024 and has started only two Premier League matches since then.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50924347/federico-chiesa-liverpool-premier-league"], ["ESPN: Iraola's words", "https://www.espn.com/soccer/story/_/id/50924166/liverpool-aston-villa-federico-chiesa-andoni-iraola"])}`,
+  },
+  {
     slug: "mason-mount-out-few-weeks-manchester-united",
     title: "Mount is out for a few weeks, Pochettino says",
     subtitle: "The midfielder will probably miss the FA Cup match against his old club Chelsea.",
