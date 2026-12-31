@@ -22,6 +22,52 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "max-dowman-first-professional-contract-arsenal",
+    title: "Max Dowman signs for Arsenal on his 17th birthday",
+    subtitle: "It is his first professional contract. He is already the youngest scorer in Premier League history.",
+    category: "Premier League",
+    publishAt: "2026-12-31T15:24:00Z",
+    cover: "/players/dowman.jpg",
+    tags: ["Arsenal", "Premier League"],
+    body: `Max Dowman turned 17 on Thursday and signed his first professional contract with Arsenal on the same day. The club has confirmed it.
+
+ESPN reports that the contract runs until June 2029, and that Arsenal can make it two years longer.
+
+## A list of records
+
+Dowman has played 24 matches for the first team. He is the youngest player who has:
+
+- scored a goal in the Premier League
+- won the Premier League
+- played in the Champions League
+
+## A bigger role
+
+Dowman came on late in Wednesday's 2-1 win at Fulham. Before that match, coach Mikel Arteta said the team needs him, and that he plays better when he feels important. Arsenal lead the league and meet Ipswich Town on Saturday.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50928361/arsenal-max-dowman-contract"])}`,
+  },
+  {
+    slug: "courtois-out-three-weeks-ankle-sprain-real-madrid",
+    title: "Courtois is out for at least three weeks",
+    subtitle: "Real Madrid confirm a sprained ankle. Andriy Lunin should play in goal.",
+    category: "Injuries",
+    publishAt: "2026-12-31T15:23:00Z",
+    cover: "/players/courtois.jpg",
+    tags: ["Injuries", "Real Madrid", "La Liga"],
+    body: `Real Madrid have confirmed that Thibaut Courtois sprained his right ankle in training on Thursday. The club did not say when he will be back.
+
+ESPN's sources say he will miss at least three weeks and could return at the end of January. The newspaper AS speaks of three to four weeks.
+
+## Matches he should miss
+
+- **Getafe** in La Liga on 3 January
+- **Europa** in the Copa del Rey on 6 January
+- **Levante** in La Liga on 9 January
+- **Malaga** in La Liga
+- **LASK** in the Champions League
+
+Andriy Lunin will probably take his place in all three competitions. It is bad timing for coach Jose Mourinho: Real are eight points behind Barcelona in the league.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50928365/thibaut-courtois-leaves-real-madrid-training-ankle"], ["Goal", "https://www.goal.com/en/news/old-injury-site-real-madrid-issue-official-statement-after-worrying-courtois-fall/blt156627a79d135e03"])}`,
+  },
+  {
     slug: "courtois-ankle-injury-real-madrid-training",
     title: "Courtois leaves Real Madrid training with an ankle injury",
     subtitle: "Tests will show if the goalkeeper can play against Getafe on Sunday.",
