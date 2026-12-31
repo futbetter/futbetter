@@ -199,5 +199,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b.jpg"
     }
+  ],
+  "/players/endrick.jpg": [
+    {
+      "what": "Endrick with Brazil, June 2026",
+      "artist": "YantsImages",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Team_Brazil_at_2026_FIFA_World_Cup_by_YantsImages_(Endrick).jpg"
+    }
+  ],
+  "/players/jj-gabriel.jpg": [
+    {
+      "what": "JJ Gabriel with Manchester United, 2026",
+      "artist": "Jahrenvisuals",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:JJ_Gabriel.jpg"
+    }
   ]
 }

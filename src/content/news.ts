@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "jj-gabriel-real-madrid-manchester-united-deal-agreed",
+    title: "Real Madrid sign JJ Gabriel from Manchester United",
+    subtitle: "The clubs have agreed a deal for the 16-year-old. He starts in Real's youth academy.",
+    category: "Transfers",
+    publishAt: "2026-12-31T19:24:00Z",
+    cover: "/players/jj-gabriel.jpg",
+    tags: ["Transfers", "Real Madrid", "Manchester United"],
+    body: `Real Madrid and Manchester United have agreed a deal for JJ Gabriel. Both clubs confirmed it on New Year's Eve. The 16-year-old will join Real's youth academy, and ESPN says he officially becomes their player on 1 January.
+
+## What we know about the deal
+
+- **The fee:** ESPN and Sky Sports call it significant, but nobody has given the number.
+- **A future sale:** United will get part of the money if Real sell him later.
+- **The contract:** Sky Sports understands it is for three years, the longest allowed at his age.
+
+## Why he left
+
+Gabriel was United's young player of the year last season. He had not been back at the club since September, after a disagreement about his place in the first team. ESPN reports that Barcelona and Paris Saint-Germain were interested too.
+
+Gabriel said it is an honour to play for Real Madrid. United wished him well.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50929590/jj-gabriel-deal-man-united-real-madrid"], ["Sky Sports", "https://www.skysports.com/transfer/news/13628940/jj-gabriel-transfer-news-real-madrid-agree-deal-with-manchester-united-to-sign-16-year-old-starlet"], ["Real Madrid", "https://www.realmadrid.com/en-US/news/club/announcements/comunicado-oficial-jj-gabriel-31-12-2026"])}`,
+  },
+  {
+    slug: "endrick-broken-foot-surgery-real-madrid",
+    title: "Endrick breaks a bone in his foot and needs surgery",
+    subtitle: "The Real Madrid forward is expected to miss about four months.",
+    category: "Injuries",
+    publishAt: "2026-12-31T19:23:00Z",
+    cover: "/players/endrick.jpg",
+    tags: ["Injuries", "Real Madrid", "La Liga"],
+    body: `Endrick has broken a bone in his left foot. It happened in Real Madrid training on Wednesday. The club says he will have surgery in the coming days.
+
+Real did not say how long he will be out. Spanish journalist Arancha Rodriguez reports about four months. Other reports say it could be five.
+
+## A January move is now unlikely
+
+Endrick has hardly played this season under Jose Mourinho and wanted to leave this winter. Goal reports that AC Milan offered at least 70 million euros, but Real said no. With the injury, a move in January looks very unlikely.
+
+It was a bad day for Real. On Thursday goalkeeper Thibaut Courtois also hurt his ankle, and he will miss at least three weeks.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50930698/endrick-surgery-broken-foot-real-madrid"], ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/confirmed-real-madrid-forward-set-181000051.html"], ["Goal", "https://www.goal.com/en/news/real-madrid-confirm-endrick-injury-surgery-could-keep-him-out-for-four-months-and-change-milan-s-transfer-plans/bltbb3f533cffe0087e"])}`,
+  },
+  {
     slug: "max-dowman-first-professional-contract-arsenal",
     title: "Max Dowman signs for Arsenal on his 17th birthday",
     subtitle: "It is his first professional contract. He is already the youngest scorer in Premier League history.",
