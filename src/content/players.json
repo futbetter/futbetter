@@ -217,5 +217,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:JJ_Gabriel.jpg"
     }
+  ],
+  "/players/lukaku.jpg": [
+    {
+      "what": "Romelu Lukaku with Belgium, July 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Romelu_Lukaku_Belgium_v_USA_6_July_2026-038.jpg"
+    }
+  ],
+  "/players/foden.jpg": [
+    {
+      "what": "Phil Foden with Manchester City, October 2023",
+      "artist": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2613,_Phil_Foden.jpg"
+    }
   ]
 }

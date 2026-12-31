@@ -22,6 +22,52 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "lukaku-celta-vigo-fenerbahce-january-talks",
+    title: "Lukaku says yes to Celta, reports say",
+    subtitle: "The Belgian striker would take less money to play in La Liga. Fenerbahce still have to agree.",
+    category: "Rumours",
+    publishAt: "2026-12-31T23:27:00Z",
+    cover: "/players/lukaku.jpg",
+    tags: ["Rumours", "Celta Vigo", "La Liga"],
+    body: `Romelu Lukaku could be playing in Spain soon. Belgian journalist Sacha Tavolieri says the 33-year-old striker has agreed to join Celta Vigo and will accept a lower salary. No club has confirmed the move.
+
+## What is still missing
+
+Celta must now find a deal with Fenerbahce. Reports do not agree on how it would work:
+
+- Turkish journalist Yagiz Sabuncuoglu speaks of a loan until the end of the season.
+- Goal says Fenerbahce could also end his contract early.
+
+Money was the main problem. Goal puts his salary at 9 million euros a year, and Celta first said no because of it.
+
+## Why Celta want him
+
+Celta need goals. They are near the bottom of La Liga, and their striker Borja Iglesias has physical problems. Lukaku moved from Napoli to Fenerbahce in the summer but has scored very little there.${source(["Goal", "https://www.goal.com/en/news/new-development-in-talks-lukaku-one-step-away-from-la-liga/blt0ab30bce0939f9dc"], ["AfricaSoccer", "https://africasoccer.com/romelu-lukaku-agrees-to-celta-vigo-move-as-fenerbahce-loan-talks-begin/"])}`,
+  },
+  {
+    slug: "phil-foden-bayern-munich-manchester-city-january",
+    title: "Could Phil Foden leave Man City for Bayern?",
+    subtitle: "He has not started a league match since November, and his old captain is the coach in Munich.",
+    category: "Rumours",
+    publishAt: "2026-12-31T23:26:00Z",
+    cover: "/players/foden.jpg",
+    tags: ["Rumours", "Manchester City", "Bayern Munich"],
+    body: `Phil Foden is being linked with Bayern Munich. This is a rumour: neither club has confirmed any talks.
+
+Foden, 26, last started a Premier League match on 21 November. He stayed on the bench for the whole of Tuesday's 0-0 draw at Everton. Coach Enzo Maresca says Foden is working well and will get his chance.
+
+## Why Bayern?
+
+Bayern's coach is Vincent Kompany, who was Foden's captain at City. In December the German site Absolut Bayern reported that Foden had been offered to the club and that Kompany likes the idea.
+
+## Reports disagree
+
+- Absolut Bayern itself thinks a move is unlikely, because Bayern first want a left winger and a second striker.
+- On talkSPORT, Alex Crook said Kompany might take him, but Sam Matterface said Foden is not going to leave.
+
+Foden's contract with City runs until 2030.${source(["Goal", "https://www.goal.com/en/news/kompany-bayern-munich-phil-foden-man-city-star-struggles-continue-/blt4a80e682a1664ac8"], ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/manchester-city-star-offered-bayern-145600681.html"])}`,
+  },
+  {
     slug: "jj-gabriel-real-madrid-manchester-united-deal-agreed",
     title: "Real Madrid sign JJ Gabriel from Manchester United",
     subtitle: "The clubs have agreed a deal for the 16-year-old. He starts in Real's youth academy.",
