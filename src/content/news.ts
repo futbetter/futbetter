@@ -22,6 +22,48 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "haaland-gives-beckham-manchester-city-shirt",
+    title: "Haaland gave Beckham a Man City shirt",
+    subtitle: "The Manchester United legend was not very happy with his present.",
+    category: "Premier League",
+    publishAt: "2027-01-01T07:24:00Z",
+    cover: "/players/haaland.jpg",
+    tags: ["Manchester City", "Premier League"],
+    body: `Erling Haaland met David Beckham and gave him a Manchester City shirt. Beckham played for Manchester United, City's big rivals, so it was not the perfect present. Haaland said that Beckham does not like City.
+
+The two were filming together and swapped gifts. Beckham gave Haaland a jar of his own honey. Haaland called him a really good guy.
+
+## A day in Haaland's life
+
+Haaland told the story in a video on his YouTube channel on New Year's Eve. It shows what he does on a normal day off. He says he started the channel to show who he really is, because as a boy he wanted to know how footballers live.
+
+## A big year
+
+Haaland scored 24 Premier League goals in 2026, more than anyone else. He also played at the World Cup with Norway and called it probably the highlight of his life.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50929948/erling-haaland-david-beckham-man-city"])}`,
+  },
+  {
+    slug: "maguire-penalty-arsenal-manchester-united-wrong-panel",
+    title: "Man United's penalty at Arsenal was a mistake, panel says",
+    subtitle: "All five experts say Harry Maguire should not have got it.",
+    category: "Premier League",
+    publishAt: "2027-01-01T07:23:00Z",
+    cover: "/players/maguire.jpg",
+    tags: ["Manchester United", "Arsenal", "Premier League"],
+    body: `Manchester United should not have had a penalty in their 3-2 defeat at Arsenal on 2 December. That is the decision of the Premier League's panel, which looks at big referee calls after the matches.
+
+Referee Jarred Gillett gave the penalty because Gabriel held Harry Maguire just before half-time. Bruno Fernandes scored. The panel says there was some contact, but not enough to make Maguire fall the way he did.
+
+## Why did VAR not step in?
+
+The video referee can only change a clear mistake. Four of the five experts said this one was not clear enough, so VAR was right to leave it.
+
+## Another mistake
+
+The panel also looked at Aston Villa's 2-0 win at Chelsea on 21 December. It says Villa's Joao Gomes should not have been sent off with a second yellow card, and by three votes to two that VAR should have helped the referee.
+
+The results do not change.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50928275/man-united-harry-maguire-arsenal-penalty"], ["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/maguire-penalty-award-arsenal-incorrect-100218022.html"])}`,
+  },
+  {
     slug: "rayan-ait-nouri-manchester-city-january-exit",
     title: "Man City are ready to let Ait-Nouri go",
     subtitle: "Juventus, Roma and Atletico Madrid all like the left-back, Sky Sports reports.",

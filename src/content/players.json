@@ -244,5 +244,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Rayan_A%C3%AFt-Nouri_playing_for_Algeria_in_2024.jpg"
     }
+  ],
+  "/players/haaland.jpg": [
+    {
+      "what": "Erling Haaland with Norway, June 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_Morocco_v_Norway_7_June_2026-51_(cropped).jpg"
+    }
+  ],
+  "/players/maguire.jpg": [
+    {
+      "what": "Harry Maguire with England, 2023",
+      "artist": "UK Prime Minister",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Harry_Maguire_2023_(cropped).jpg"
+    }
   ]
 }
