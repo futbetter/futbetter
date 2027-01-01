@@ -22,6 +22,48 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "kenan-yildiz-arsenal-psg-juventus-100-million",
+    title: "Arsenal join the race for Yildiz, but he likes PSG more",
+    subtitle: "Juventus want at least 100 million euros, Italian newspapers say.",
+    category: "Rumours",
+    publishAt: "2027-01-01T23:23:00Z",
+    cover: "/players/juventus-psg.jpg",
+    tags: ["Rumours", "Juventus", "Arsenal"],
+    body: `Kenan Yildiz now has two big clubs after him. La Gazzetta dello Sport reports that Arsenal are back in the race with Paris Saint-Germain for the Juventus forward. It also says PSG are in front.
+
+The German site Fussballtransfers goes further. It reports that the 21-year-old has said no to Arsenal because he wants to work with PSG coach Luis Enrique. None of the three clubs has confirmed this.
+
+## The price
+
+Juventus boss Giovanni Carnevali said talks cannot start below 100 million euros. Italian media do not agree on what PSG will pay: some speak of 70 to 80 million, and Juventus would not accept that.
+
+## Why now?
+
+PSG need a winger. Khvicha Kvaratskhelia and Desire Doue both have serious knee injuries. Arsenal looked at Antonio Nusa first, but Leipzig do not want to sell him.
+
+Yildiz has played little this season after breaking his foot. His contract in Turin runs until 2030.${source(["Goal", "https://www.goal.com/en-za/news/arsenal-snubbed-kenan-yildiz-reportedly-has-a-clear-favourite-in-eur100m-race/blt601d0732790b2b1f"], ["Archysport", "https://www.archysport.com/2026/12/italian-outlets-report-psg-arsenal-talks-juventuss-kenan-yildiz/"])}`,
+  },
+  {
+    slug: "david-raya-max-dowman-lamine-yamal-level",
+    title: "Raya hopes Dowman can become as good as Yamal",
+    subtitle: "Arsenal's goalkeeper knows both teenagers well, and he wants no pressure on Dowman.",
+    category: "Premier League",
+    publishAt: "2027-01-01T23:22:00Z",
+    cover: "/players/dowman.jpg",
+    tags: ["Arsenal", "Premier League"],
+    body: `David Raya plays with two of the best teenagers in football. Max Dowman is his teammate at Arsenal, and Lamine Yamal is his teammate in the Spain team. Raya told The Sun that he hopes Dowman can reach Yamal's level one day.
+
+He was careful, too. He does not want to put pressure on the young Englishman.
+
+Raya also thinks Yamal does not fully understand how special his career is. He won the European Championship at 16 and the World Cup at 19.
+
+## Dowman's big week
+
+Dowman turned 17 on Thursday and signed his first professional contract with Arsenal the same day. He has played 24 matches for the first team and scored three goals. He said he is excited and thankful for the past year.
+
+One funny detail from Goal: he cannot use the first-team dressing room at training until he is 18.${source(["Goal", "https://www.goal.com/en/news/raya-yamal-doesn-t-realise-what-he-s-achieving-and-we-hope-arsenal-player-can-reach-his-level/blt675133b47bc08dd9"])}`,
+  },
+  {
     slug: "lamine-yamal-can-start-barcelona-espanyol-flick",
     title: "Yamal is ready: he can start against Espanyol",
     subtitle: "Coach Hansi Flick gave Barcelona fans the good news one day before the derby.",
