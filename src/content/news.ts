@@ -22,6 +22,29 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "lamine-yamal-can-start-barcelona-espanyol-flick",
+    title: "Yamal is ready: he can start against Espanyol",
+    subtitle: "Coach Hansi Flick gave Barcelona fans the good news one day before the derby.",
+    category: "La Liga",
+    publishAt: "2027-01-01T19:23:00Z",
+    cover: "/players/yamal.jpg",
+    tags: ["Barcelona", "La Liga"],
+    body: `Lamine Yamal is fit again. Barcelona coach Hansi Flick said on Friday that the 19-year-old can start in Saturday's derby at Espanyol. He does not know yet how many minutes Yamal will play.
+
+Yamal hurt his right hamstring against Atletico Madrid on 2 December. He has missed four matches since then.
+
+## No New Year's party
+
+Barcelona trained on New Year's Day, and the players had to go to bed early the night before. Flick said a normal routine is better for the team. He also said that playing Espanyol is never easy.
+
+## Who is missing?
+
+- **Gerard Martin** is suspended after his red card against Real Sociedad.
+- **Frenkie de Jong**, **Andreas Christensen** and **Roony Bardghji** are out.
+
+Barcelona lead La Liga by eight points. Real Madrid play Getafe at home on Sunday.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50938487/flick-confirms-lamine-yamal-fit-barcelona-espanyol-derby"])}`,
+  },
+  {
     slug: "pogba-keane-neville-criticism-manchester-united-pochettino",
     title: "Pogba asks United legends to stop hurting the players",
     subtitle: "Coach Mauricio Pochettino does not fully agree with him.",
