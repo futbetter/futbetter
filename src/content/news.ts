@@ -22,6 +22,42 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "rayan-ait-nouri-manchester-city-january-exit",
+    title: "Man City are ready to let Ait-Nouri go",
+    subtitle: "Juventus, Roma and Atletico Madrid all like the left-back, Sky Sports reports.",
+    category: "Rumours",
+    publishAt: "2027-01-01T03:25:00Z",
+    cover: "/players/ait-nouri.jpg",
+    tags: ["Rumours", "Manchester City", "Juventus"],
+    body: `Rayan Ait-Nouri could leave Manchester City this month. Sky Sports reports that the club is open to it. City would rather sell him, but a loan is also possible. No club has confirmed anything.
+
+## Who wants him?
+
+Sky Sports names three clubs: Juventus, Roma and Atletico Madrid. Juventus need a left-back because Juan Cabal is injured, and they would prefer a loan.
+
+## Why he may go
+
+The 25-year-old from Algeria joined City from Wolves in the summer of 2025. This season coach Enzo Maresca has hardly used him: he has five appearances and none of them in the Premier League. His contract runs until 2030, so City do not have to hurry.
+
+The transfer window in England is open from today until 1 February.${source(["Yahoo Sports", "https://sports.yahoo.com/soccer/articles/sky-sports-man-city-ready-175000841.html"], ["AfricaSoccer", "https://africasoccer.com/manchester-city-open-to-selling-rayan-ait-nouri-in-january-transfer-window/"])}`,
+  },
+  {
+    slug: "maxi-araujo-nottingham-forest-sporting-talks",
+    title: "Forest want Maxi Araujo, a player Man United also like",
+    subtitle: "The Telegraph reports talks with Sporting over a 40 million pound deal.",
+    category: "Rumours",
+    publishAt: "2027-01-01T03:24:00Z",
+    cover: "/players/forest-sporting.jpg",
+    tags: ["Rumours", "Nottingham Forest", "Manchester United"],
+    body: `Nottingham Forest are trying to sign Maxi Araujo from Sporting in Lisbon. The Telegraph reports talks over a deal worth about 40 million pounds. Neither club has confirmed it.
+
+Araujo is 26 and plays for Uruguay. He plays on the left side, and Goal says Forest coach Oliver Glasner wants a left wing-back. Goal puts his release clause at 67 million pounds, but Sporting could accept less.
+
+## What about Man United?
+
+Araujo was on United's list too. Goal reports that they now want to wait until the summer, because Patrick Dorgu is playing well on that side. In January they will look first for a striker and a centre-back.${source(["Goal", "https://www.goal.com/en/news/man-utd-maxi-araujo-nottingham-forest-mauricio-pochettino/blt7bc803b11ddc1ef3"], ["The False 9", "https://thefalse9.com/2026/12/transfer-news-today-1-january-2027.html"])}`,
+  },
+  {
     slug: "lukaku-celta-vigo-fenerbahce-january-talks",
     title: "Lukaku says yes to Celta, reports say",
     subtitle: "The Belgian striker would take less money to play in La Liga. Fenerbahce still have to agree.",
