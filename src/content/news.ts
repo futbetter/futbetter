@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "pogba-keane-neville-criticism-manchester-united-pochettino",
+    title: "Pogba asks United legends to stop hurting the players",
+    subtitle: "Coach Mauricio Pochettino does not fully agree with him.",
+    category: "Premier League",
+    publishAt: "2027-01-01T15:25:00Z",
+    cover: "/players/pogba.jpg",
+    tags: ["Manchester United", "Premier League"],
+    body: `Paul Pogba wants Manchester United's old stars to be kinder to the team. Gary Neville, Roy Keane and Wayne Rooney now work in the media, and they have been very critical this season. United were last in the table on Christmas Day.
+
+Pogba talked about it at a sports event in Dubai. He played for United himself until 2022. He said the players see these men as legends, so their hard words hurt a lot. "It killed us," he said about his own time at the club.
+
+## Pochettino's answer
+
+United's coach thanked Pogba for his support. But he said his players must accept criticism from former players when they do not play well, and then move on.
+
+## New players must fit the future
+
+Pochettino also spoke about January. He does not want signings who only help for a few months. New players must be good for the team today and for the next years too.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50937693/manchester-united-criticism-club-ex-stars-pochettino"])}`,
+  },
+  {
+    slug: "wesley-fofana-stays-chelsea-xabi-alonso-apology",
+    title: "Fofana says sorry and stays at Chelsea",
+    subtitle: "Coach Xabi Alonso says the defender will not leave in January.",
+    category: "Premier League",
+    publishAt: "2027-01-01T15:24:00Z",
+    cover: "/players/chelsea.jpg",
+    tags: ["Chelsea", "Premier League"],
+    body: `Wesley Fofana will stay at Chelsea. Coach Xabi Alonso was asked if the defender could leave in January, and he said it is "not in the plans".
+
+## What happened?
+
+In November Fofana gave an interview without the club's permission. In it he seemed to joke about his missed penalty, the one that put Chelsea out of the Carabao Cup against Liverpool. Fans were angry and booed him in two matches.
+
+On Monday he said sorry. He explained that his message was wrong, but that he never wanted to disrespect the club, the fans or his teammates.
+
+## What is next?
+
+Alonso called the apology a very important step. He says Chelsea need Fofana and that his time to play will come. The 26-year-old was on the bench for the 4-0 win at Ipswich but did not play.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50937581/wesley-fofana-xabi-alonso-chelsea-apology"], ["Goal", "https://www.goal.com/en-gb/news/wesley-fofana-chelsea-exit-xabi-alonso-apology/blt65fba4972f713e36"])}`,
+  },
+  {
     slug: "rio-ngumoha-bayern-munich-liverpool-contact",
     title: "Bayern tell Liverpool they want Rio Ngumoha",
     subtitle: "The winger is 18. He may still choose to sign a new contract at Liverpool.",

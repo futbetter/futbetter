@@ -280,5 +280,14 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Mauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-3_(cropped).jpg"
     }
+  ],
+  "/players/pogba.jpg": [
+    {
+      "what": "Paul Pogba in Cannes, May 2025",
+      "artist": "Gilzetbase",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Paul_Pogba_Cannes_2025.jpg"
+    }
   ]
 }
