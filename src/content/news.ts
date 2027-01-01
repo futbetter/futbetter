@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "rio-ngumoha-bayern-munich-liverpool-contact",
+    title: "Bayern tell Liverpool they want Rio Ngumoha",
+    subtitle: "The winger is 18. He may still choose to sign a new contract at Liverpool.",
+    category: "Rumours",
+    publishAt: "2027-01-01T11:26:00Z",
+    cover: "/players/ngumoha.jpg",
+    tags: ["Rumours", "Liverpool", "Bayern Munich"],
+    body: `Bayern Munich have told Liverpool that they want to sign Rio Ngumoha. German journalist Florian Plettenberg reports that the clubs are in direct contact, and that Bayern would like the winger this month or in the summer. Neither club has confirmed it.
+
+## Is it close?
+
+No. Plettenberg also says there is no agreement between the player and Bayern. Ngumoha, 18, has been talking with Liverpool about a new contract for a few months. If he signs it, the move is off, and Plettenberg thinks this is the most likely ending.
+
+ESPN says his contract at Liverpool has 18 months left.
+
+## Bayern have another name
+
+Bayern are also looking at Marcus Rashford. The report says Manchester United would only listen to a very good offer and do not want to loan him out.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50936180/transfer-rumors-news-barcelona-manchester-united-pavlidis"], ["Football365", "https://www.football365.com/news/rio-ngumoha-deal-on-bayern-munich-take-official-step-sign-liverpool-star"])}`,
+  },
+  {
+    slug: "pochettino-manchester-united-january-signings-new-energy",
+    title: "Pochettino: Man United still need new players",
+    subtitle: "Two wins in a row have not changed his plan for January.",
+    category: "Premier League",
+    publishAt: "2027-01-01T11:25:00Z",
+    cover: "/players/pochettino.jpg",
+    tags: ["Manchester United", "Premier League"],
+    body: `Manchester United have left the bottom three, but coach Mauricio Pochettino still wants new players this month. He says the club is working hard on it. He wants a better balance in the team and "new energy".
+
+## A better end to a bad year
+
+United were last in the table on Christmas Day. Then they beat Nottingham Forest 2-0 and Sunderland 2-0. They are now 15th, four points above the bottom three. It was the first time this season that they won two matches in a row, and their first two league matches without conceding a goal.
+
+Before that, Pochettino had lost five of his first six league matches.
+
+## A hard January
+
+United visit third-placed Brighton on Saturday. After that they meet Newcastle, Aston Villa and Liverpool in the league, Chelsea in the FA Cup, and Bayern Munich and Villarreal in the Champions League.${source(["Jamaica Observer", "https://jamaicaobserver.com/2027/01/01/man-utd-must-still-strengthen-january-warns-pochettino"])}`,
+  },
+  {
     slug: "haaland-gives-beckham-manchester-city-shirt",
     title: "Haaland gave Beckham a Man City shirt",
     subtitle: "The Manchester United legend was not very happy with his present.",

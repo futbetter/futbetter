@@ -262,5 +262,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Harry_Maguire_2023_(cropped).jpg"
     }
+  ],
+  "/players/ngumoha.jpg": [
+    {
+      "what": "Rio Ngumoha with Liverpool, January 2026",
+      "artist": "Timmy96",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(4).jpg"
+    }
+  ],
+  "/players/pochettino.jpg": [
+    {
+      "what": "Mauricio Pochettino with the United States, March 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-3_(cropped).jpg"
+    }
   ]
 }
