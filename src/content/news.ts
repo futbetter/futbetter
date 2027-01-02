@@ -22,6 +22,31 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "mourinho-no-january-signings-real-madrid-endrick-vinicius",
+    title: "Mourinho: Real Madrid will not buy anyone in January",
+    subtitle: "He has lost several players to injury, but he will not ask the club for new ones.",
+    category: "La Liga",
+    publishAt: "2027-01-02T11:25:00Z",
+    cover: "/players/mourinho.jpg",
+    tags: ["Real Madrid", "La Liga"],
+    body: `Real Madrid have many injured players, but Jose Mourinho does not want new ones. "I will not ask the club for anything," the coach said on Saturday, one day before the home match with Getafe. He is happy with the group he has.
+
+He also said Vinicius Junior will stay this month. Arsenal had been linked with the winger.
+
+## Who is out?
+
+- **Endrick** will be away for a long time after breaking his foot. Mourinho said the young striker is very sad, and that he was never going to leave in January.
+- **Thibaut Courtois** has a sprained ankle. Andriy Lunin will play in goal, and Mourinho trusts him fully.
+- **Trent Alexander-Arnold** needs about three more weeks.
+- **Rodrygo** is training but will miss the next three matches.
+
+## A chance for a young player
+
+Jorge Cestero moves up from the second team. He takes the place of Thiago Pitarch, who has left for another Spanish club.
+
+Real are second, eight points behind Barcelona.${source(["Goal", "https://www.goal.com/en-za/news/mourinho-real-madrid-player-is-devastated-and-this-is-our-stance-on-the-winter-transfer-window/blt8cf17387e1d19720"], ["Comuniate", "https://www.comuniate.com/en/noticias/40060/mourinho-on-militao-rudiger-courtois-lunin-trent-rodrygo-vinicius-mbappe"])}`,
+  },
+  {
     slug: "garnacho-roma-chelsea-aston-villa-loan-talks",
     title: "Garnacho wants to leave Villa, and Roma are waiting",
     subtitle: "Chelsea and Roma are talking about a loan. The money is still a problem.",
