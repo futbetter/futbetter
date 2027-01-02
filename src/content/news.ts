@@ -22,6 +22,45 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "bukayo-saka-close-return-arsenal-ipswich",
+    title: "Saka could be back for Arsenal today",
+    subtitle: "He has been out for more than two months, but Mikel Arteta says the injury is gone.",
+    category: "Injuries",
+    publishAt: "2027-01-02T03:23:00Z",
+    cover: "/players/saka.jpg",
+    tags: ["Injuries", "Arsenal", "Premier League"],
+    body: `Bukayo Saka may play for Arsenal again on Saturday. Coach Mikel Arteta said the winger is "very close" and that his injury is healed. Arsenal play Ipswich Town at home at 15:00 UTC.
+
+Saka hurt his thigh in the Champions League match at Bayern Munich in October. He has not played since then. In the last few days he trained with the team again, and Arteta said he looks sharp and confident.
+
+It is not certain yet. Arteta wanted to see him finish two more training sessions first.
+
+## Rice is tired
+
+Arteta also explained why he took Declan Rice off near the end at Fulham on Wednesday. Rice was finding it hard to finish the match. Arteta said he wants to play every minute and is a very important player.
+
+Arsenal are six points clear at the top. Ipswich are last.${source(["Sky Sports", "https://www.skysports.com/football/news/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday"], ["Arseblog News", "https://arseblog.news/2027/01/arteta-ipswich-presser-dec-2026/"])}`,
+  },
+  {
+    slug: "van-dijk-doubt-kerkez-ill-liverpool-coventry",
+    title: "Liverpool: Van Dijk still not ready, Kerkez was ill",
+    subtitle: "Coach Andoni Iraola has several problems before the match with Coventry.",
+    category: "Injuries",
+    publishAt: "2027-01-02T03:22:00Z",
+    cover: "/players/kerkez-van-dijk.jpg",
+    tags: ["Injuries", "Liverpool", "Premier League"],
+    body: `Virgil van Dijk will probably miss Liverpool's home match against Coventry City on Saturday. The captain has a knee problem and is not training fully with the team. Coach Andoni Iraola said it is "very difficult" for him to play.
+
+## The other players
+
+- **Bradley Barcola** left the pitch with pain at Aston Villa. He told the coach it was only a strong cramp, so it does not look serious.
+- **Milos Kerkez** was at home with a temperature.
+- **Victor Munoz** was ill too.
+- **Cody Gakpo** has a chance to play, but Iraola could not promise it.
+
+Liverpool won 5-2 at Villa on Wednesday. Coventry are 17th and have not won any of their last five matches.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50937712/federico-chiesa-liverpool-leave"], ["The False 9", "https://thefalse9.com/2027/01/liverpool-news-today-2-january-2027.html"])}`,
+  },
+  {
     slug: "kenan-yildiz-arsenal-psg-juventus-100-million",
     title: "Arsenal join the race for Yildiz, but he likes PSG more",
     subtitle: "Juventus want at least 100 million euros, Italian newspapers say.",
