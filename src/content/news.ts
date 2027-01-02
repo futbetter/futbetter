@@ -22,6 +22,29 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "garnacho-roma-chelsea-aston-villa-loan-talks",
+    title: "Garnacho wants to leave Villa, and Roma are waiting",
+    subtitle: "Chelsea and Roma are talking about a loan. The money is still a problem.",
+    category: "Rumours",
+    publishAt: "2027-01-02T07:24:00Z",
+    cover: "/players/chelsea-roma.jpg",
+    tags: ["Rumours", "Chelsea", "AS Roma"],
+    body: `Alejandro Garnacho could move to Rome this month. Transfer reporter Fabrizio Romano says Roma have started talks with Chelsea about the 22-year-old winger. Nothing is agreed, and no club has announced a move.
+
+## It went wrong at Villa
+
+Garnacho belongs to Chelsea but is on loan at Aston Villa. He played only seven times there, always as a substitute, and has not played since 31 October. Villa coach Unai Emery said after Christmas: "It's clear he wants to leave."
+
+## What do Chelsea want?
+
+Here the reports do not agree:
+
+- Corriere dello Sport says Chelsea want Roma to pay almost 50 million euros if they qualify for a European cup this season.
+- Sports Mole says the payment would depend on how many matches he plays.
+
+Roma would like to borrow him first and decide later if they buy him. Before that, his loan at Villa must end early.${source(["Flashscore", "https://www.flashscore.com/news/soccer-premier-league-roma-open-talks-with-chelsea-over-garnacho-as-aston-villa-loan-nears-end/xd2pv5Rb/"], ["SoccerNews", "https://www.soccernews.com/chelsea-alejandro-garnacho-roma-loan-european-qualification/411034/"])}`,
+  },
+  {
     slug: "bukayo-saka-close-return-arsenal-ipswich",
     title: "Saka could be back for Arsenal today",
     subtitle: "He has been out for more than two months, but Mikel Arteta says the injury is gone.",
