@@ -298,5 +298,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mourinho_20250206_(1).jpg"
     }
+  ],
+  "/players/benitez.jpg": [
+    {
+      "what": "Rafael Benítez, December 2012",
+      "artist": "Doha Stadium Plus Qatar",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Rafael_Ben%C3%ADtez.jpg"
+    }
+  ],
+  "/players/alisson.jpg": [
+    {
+      "what": "Alisson Becker with Brazil, June 2026",
+      "artist": "Bryan Berlin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Alisson_Becker_Brazil_V_Morocco_13_June_2026-65_(cropped).jpg"
+    }
   ]
 }

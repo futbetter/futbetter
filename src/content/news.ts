@@ -22,6 +22,46 @@ const source = (...links: [string, string][]) =>
 
 export const PREPARED_NEWS: PreparedArticle[] = [
   {
+    slug: "rafael-benitez-new-ipswich-town-manager",
+    title: "Surprise: Rafa Benitez is the new Ipswich coach",
+    subtitle: "The man who won the Champions League with Liverpool must now save the last team in the table.",
+    category: "Premier League",
+    publishAt: "2027-01-02T15:25:00Z",
+    cover: "/players/benitez.jpg",
+    tags: ["Ipswich Town", "Premier League"],
+    body: `Rafael Benitez is back in the Premier League. Ipswich Town announced on Saturday that the 66-year-old Spaniard is their new coach. His contract runs until the summer of 2029.
+
+He takes the place of Gary O'Neil, who lost his job in December after a 4-0 defeat at Brighton.
+
+## A very hard job
+
+Ipswich are last, three points from safety. They had not won any of their last 12 league matches before Saturday, when they visited Arsenal. Benitez planned to watch that match. His first one in charge is at home to Coventry City on Wednesday.
+
+## Who is he?
+
+Benitez won the Champions League with Liverpool in 2005. He has also coached Real Madrid, Newcastle and Everton. Everton was his last job in England, and it ended in January 2022. He had been without a club since Panathinaikos let him go in May.
+
+Many people did not expect this. Ipswich had also talked with Carlos Corberan and looked at England assistant Anthony Barry.${source(["ESPN", "https://www.espn.com/soccer/story/_/id/50944002/ipswich-town-appoint-rafael-benitez-new-manager"], ["Sky Sports", "https://www.skysports.com/football/news/13626924/rafa-benitez-appointed-ipswich-head-coach-on-contract-until-2029-following-gary-oneil-sacking"])}`,
+  },
+  {
+    slug: "alisson-becker-new-liverpool-contract-talks",
+    title: "Alisson and Liverpool are talking about a new contract",
+    subtitle: "The goalkeeper could leave for free in the summer, but the talks are going well.",
+    category: "Rumours",
+    publishAt: "2027-01-02T15:24:00Z",
+    cover: "/players/alisson.jpg",
+    tags: ["Rumours", "Liverpool", "Premier League"],
+    body: `Alisson Becker may stay at Liverpool after all. Transfer reporter Fabrizio Romano says the talks about a new contract are "going well" and that there is a good chance of a deal early this year. Liverpool have not announced anything yet.
+
+The Brazilian goalkeeper is 34. His contract ends this summer, so without a new one he could leave for free.
+
+## Who else wants him?
+
+Romano says Juventus tried to sign him last summer. Inter Milan have been linked too, but Romano says they are not talking to him and like Gianluigi Donnarumma of Manchester City more. Clubs in Saudi Arabia have also shown interest.
+
+If Alisson leaves one day, Liverpool already have Giorgi Mamardashvili, the goalkeeper of Georgia.${source(["Football365", "https://www.football365.com/news/romano-predicts-liverpool-here-we-go-soon-bid-launched-second-deal-midfielder-wants-move"], ["CaughtOffside", "https://www.caughtoffside.com/2027/01/02/liverpool-could-agree-new-alisson-becker-contract-soon-romano/"])}`,
+  },
+  {
     slug: "mourinho-no-january-signings-real-madrid-endrick-vinicius",
     title: "Mourinho: Real Madrid will not buy anyone in January",
     subtitle: "He has lost several players to injury, but he will not ask the club for new ones.",
